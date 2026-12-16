@@ -1,0 +1,2155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow">
+  <title>5. Sınıf Okuma Kuralları Mikro-Atölyesi — Yâsîn Suresi Aktif Kural Pratiği</title>
+  <link rel="stylesheet" href="fonts/kuran-font.css" />
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #f0f9ff 0%, #eef2ff 55%, #ecfdf5 100%);
+      --card-bg: #ffffff;
+      --primary: #0f5c5c;
+      --primary-mid: #0d9488;
+      --primary-light: #e6f4f1;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --success: #059669;
+      --success-light: #d1fae5;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --ar-font: 'Scheherazade New', 'Amiri', 'Traditional Arabic', serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: hidden; scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      margin: 0;
+      padding: 18px 14px 56px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.5;
+    }
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ÜST BAR */
+    .top-bar {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 16px 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      border: 2px solid #99f6e4;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: linear-gradient(135deg, #0f5c5c, #0d9488);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 25px; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
+      flex-shrink: 0;
+    }
+    .brand h1 { margin: 0; font-size: 18.5px; font-weight: 800; color: #0f172a; line-height: 1.25; }
+    .brand p { margin: 3px 0 0; font-size: 12.5px; color: var(--text-muted); font-weight: 600; }
+    .mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    /* BUTONLAR (MİNİMUM 44PX DOKUNMATİK ALAN) */
+    .btn {
+      border: none; border-radius: 12px; padding: 10px 15px; min-height: 44px;
+      font-size: 13.5px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.12s, background 0.15s, box-shadow 0.15s;
+      font-family: inherit;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .btn-primary { background: #0d9488; color: #fff; box-shadow: 0 4px 10px rgba(13, 148, 136, 0.25); }
+    .btn-primary:hover:not(:disabled) { background: #0f766e; }
+    .btn-success { background: #059669; color: #fff; box-shadow: 0 4px 10px rgba(5, 150, 105, 0.24); }
+    .btn-success:hover:not(:disabled) { background: #047857; }
+    .btn-quiz { background: #f59e0b; color: #fff; box-shadow: 0 4px 10px rgba(245, 158, 11, 0.25); }
+    .btn-quiz:hover:not(:disabled) { background: #d97706; }
+    .btn-indigo { background: #4f46e5; color: #fff; box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25); }
+    .btn-indigo:hover:not(:disabled) { background: #4338ca; }
+    .btn-soft { background: #f1f5f9; color: #334155; border: 1.5px solid #cbd5e1; }
+    .btn-soft:hover:not(:disabled) { background: #e2e8f0; }
+    .btn-danger { background: #e11d48; color: #fff; box-shadow: 0 4px 10px rgba(225, 29, 72, 0.24); }
+    .btn-danger:hover:not(:disabled) { background: #be123c; }
+    .btn-repair { background: #fff1f2; color: #be123c; border: 1.5px solid #fda4af; }
+    .btn-repair:hover:not(:disabled) { background: #ffe4e6; }
+
+    .err-count-dot {
+      background: #e11d48; color: #fff; font-size: 11px; font-weight: 800;
+      padding: 2px 7px; border-radius: 999px; min-width: 22px; text-align: center;
+    }
+    .err-count-dot.zero { background: #10b981; }
+
+    /* TAMAMLAMA DURUM ÇUBUĞU */
+    .status-banner {
+      background: #fffbeb;
+      border: 2px solid #fcd34d;
+      border-radius: 16px;
+      padding: 11px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #92400e;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .status-banner.done {
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+      border-color: #10b981;
+      color: #065f46;
+    }
+    .overall-prog-wrap {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex: 1; min-width: 220px;
+    }
+    .prog-track {
+      flex: 1; min-width: 140px; max-width: 260px; height: 11px;
+      background: rgba(15, 23, 42, 0.1); border-radius: 999px; overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #0d9488, #059669);
+      border-radius: 999px; transition: width 0.35s ease;
+    }
+
+    /* KURAL RENK ANAHTARI ÇUBUĞU */
+    .legend-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      background: #fefce8; border: 1.5px solid #fde047; border-radius: 14px; padding: 9px 14px;
+    }
+    .legend-label { font-size: 12.5px; font-weight: 800; color: #854d0e; margin-right: 4px; }
+    .legend-chip {
+      border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 5px; border: 1.5px solid transparent;
+    }
+    .lc-kalin  { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+    .lc-peltek { background: #d1fae5; border-color: #10b981; color: #065f46; }
+    .lc-med    { background: #ede9fe; border-color: #8b5cf6; color: #5b21b6; }
+    .lc-sedde  { background: #ffedd5; border-color: #f97316; color: #9a3412; }
+
+    /* KURAL RENK KATMANLARI (YÂSÎN STANDARDI) */
+    .r-kalin  { color: #b91c1c; }
+    .r-peltek { color: #047857; text-decoration: underline wavy #10b981; text-underline-offset: 8px; }
+    .r-med    { color: #6d28d9; }
+    .r-sedde  { color: #c2410c; }
+    .r-kalin.r-peltek { color: #047857; background: #fee2e2; border-radius: 6px; }
+    .r-kalin.r-med { color: #9333ea; text-decoration: underline dotted #dc2626; text-underline-offset: 8px; }
+    .r-kalin.r-sedde { color: #b91c1c; text-decoration: underline solid #ea580c; text-underline-offset: 8px; }
+
+    /* SORU HEDEF VURGUSU (CEVABI ELE VERMEDEN SADECE HEDEFİ GÖSTERİR) */
+    .target-focus {
+      color: #0369a1;
+      background: rgba(254, 240, 138, 0.78);
+      text-decoration: underline solid #0284c7;
+      text-underline-offset: 9px;
+    }
+
+    /* BÖLÜM AYIRAÇLARI */
+    .section-divider { margin: 8px 0 2px; display: flex; align-items: center; gap: 14px; }
+    .section-divider::before, .section-divider::after {
+      content: ''; flex: 1; height: 3px; border-radius: 99px;
+      background: linear-gradient(90deg, transparent, #cbd5e1, transparent);
+    }
+    .divider-pill {
+      background: linear-gradient(135deg, #0f5c5c, #0d9488);
+      color: #fff; font-size: 13px; font-weight: 800; padding: 6px 16px;
+      border-radius: 999px; letter-spacing: 0.3px;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25); white-space: nowrap;
+    }
+    .divider-pill.repair-pill {
+      background: linear-gradient(135deg, #e11d48, #f59e0b);
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+    }
+
+    /* ATÖLYE ALANI */
+    .workshop-arena {
+      background: #ffffff; border-radius: 24px; padding: 20px;
+      border: 2px solid #99f6e4; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .arena-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; border-bottom: 2px dashed #e2e8f0; padding-bottom: 14px;
+    }
+    .arena-title h2 { margin: 0; font-size: 19px; font-weight: 800; color: #0f172a; }
+    .arena-title p { margin: 3px 0 0; font-size: 13px; color: var(--text-muted); font-weight: 600; }
+
+    /* ROZETLER */
+    .badges-bar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .badge-chip {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 800;
+      padding: 5px 10px; border-radius: 999px; background: #f1f5f9; color: #94a3b8;
+      border: 1.5px solid #e2e8f0; transition: 0.25s;
+    }
+    .badge-chip.earned { background: #fef3c7; color: #b45309; border-color: #f59e0b; }
+    .badge-chip.master.earned {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff; border-color: #c2410c;
+    }
+
+    /* 4 SEKME KARTI */
+    .game-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    @media (max-width: 900px) { .game-tabs { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .game-tabs { grid-template-columns: 1fr; } }
+    .game-tab {
+      background: #f8fafc; border: 2px solid #e2e8f0; border-bottom: 4px solid #cbd5e1;
+      border-radius: 16px; padding: 12px 13px; min-height: 68px; text-align: left; cursor: pointer;
+      transition: 0.15s; display: flex; align-items: center; gap: 10px; position: relative;
+      font-family: inherit;
+    }
+    .game-tab:hover { border-color: #14b8a6; background: #f0fdfa; }
+    .game-tab.active {
+      background: linear-gradient(135deg, #f0fdfa, #eff6ff);
+      border-color: #0d9488; border-bottom-color: #0f766e;
+      box-shadow: 0 6px 14px rgba(13, 148, 136, 0.14);
+    }
+    .game-tab.tab-done { border-color: #6ee7b7; }
+    .game-tab-icon { font-size: 26px; line-height: 1; flex-shrink: 0; }
+    .game-tab-info { min-width: 0; flex: 1; }
+    .game-tab-info strong { display: block; font-size: 13.5px; color: #0f172a; line-height: 1.25; }
+    .game-tab-info span { display: block; font-size: 11.5px; color: #64748b; font-weight: 700; margin-top: 3px; }
+    .tab-pct-pill {
+      display: inline-block; margin-top: 4px; font-size: 11px; font-weight: 800;
+      padding: 2px 8px; border-radius: 999px; background: #e2e8f0; color: #475569;
+    }
+    .tab-pct-pill.done { background: #d1fae5; color: #065f46; }
+
+    /* SEKME PANELİ */
+    .game-panel {
+      display: none; background: #f8fafc; border: 2px solid #e2e8f0;
+      border-radius: 20px; padding: 18px; flex-direction: column; gap: 14px;
+    }
+    .game-panel.active { display: flex; }
+
+    /* MİKRO KURAL ÖZETİ KARTI */
+    .micro-rule-card {
+      background: linear-gradient(135deg, #f0fdfa, #eff6ff);
+      border: 2px solid #99f6e4; border-left: 6px solid #0f5c5c;
+      border-radius: 16px; padding: 13px 16px;
+      font-size: 13.5px; color: #1e293b; line-height: 1.65;
+    }
+    .micro-rule-card.amber {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border-color: #fde68a; border-left-color: #d97706;
+    }
+    .micro-rule-card.purple {
+      background: linear-gradient(135deg, #f5f3ff, #eef2ff);
+      border-color: #ddd6fe; border-left-color: #6d28d9;
+    }
+    .micro-rule-card.blue {
+      background: linear-gradient(135deg, #eff6ff, #f0f9ff);
+      border-color: #bfdbfe; border-left-color: #0284c7;
+    }
+    .micro-rule-title {
+      font-weight: 800; font-size: 14.5px; color: #0f172a; margin-bottom: 5px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .ar-inline {
+      font-family: var(--ar-font); font-size: 26px; font-weight: 700;
+      color: #0f172a; padding: 0 4px; direction: rtl; display: inline-block; line-height: 1.4;
+    }
+
+    /* DURUM ÇUBUĞU */
+    .game-status-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; background: #ffffff; padding: 10px 15px; border-radius: 14px;
+      border: 1.5px solid #e2e8f0; font-size: 13.5px; font-weight: 800; color: #334155;
+    }
+    .stat-pills-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .stat-pill { background: #f1f5f9; padding: 5px 11px; border-radius: 10px; color: #0f766e; font-size: 13px; }
+
+    /* ETKİLEŞİMLİ SAHNE */
+    .stage-center { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; }
+    .question-prompt {
+      font-size: 15.5px; font-weight: 800; color: #0f5c5c; text-align: center; max-width: 780px;
+    }
+    .big-prompt-card {
+      min-width: min(100%, 300px); max-width: 100%;
+      padding: 18px 30px; background: #ffffff;
+      border: 3px solid #14b8a6; border-bottom: 6px solid #0d9488; border-radius: 24px;
+      text-align: center; box-shadow: 0 10px 22px rgba(13, 148, 136, 0.11);
+      transition: border-color 0.2s;
+    }
+    .big-prompt-card.state-ok { border-color: #10b981; border-bottom-color: #059669; background: #f0fdf9; }
+    .big-prompt-card.state-err { border-color: #f87171; border-bottom-color: #dc2626; background: #fef2f2; }
+    .big-prompt-card .ar-show {
+      font-family: var(--ar-font); font-size: clamp(44px, 8vw, 64px);
+      line-height: 2.0; color: #0f172a; direction: rtl; unicode-bidi: isolate;
+      word-spacing: 6px;
+    }
+    .ref-tag {
+      display: inline-block; margin-top: 2px; font-size: 12px; font-weight: 700;
+      color: #64748b; background: #f1f5f9; padding: 3px 10px; border-radius: 999px;
+    }
+
+    /* SEÇENEK BUTONLARI */
+    .opt-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%; max-width: 780px; }
+    .opt-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; max-width: 820px; }
+    .opt-grid-1 { display: grid; grid-template-columns: 1fr; gap: 10px; width: 100%; max-width: 760px; }
+    @media (max-width: 680px) {
+      .opt-grid-2, .opt-grid-3 { grid-template-columns: 1fr; }
+    }
+    .opt-btn {
+      background: #ffffff; border: 2px solid #cbd5e1; border-bottom: 5px solid #94a3b8;
+      border-radius: 16px; padding: 14px 16px; min-height: 58px;
+      font-size: 15px; font-weight: 800; color: #1e293b; cursor: pointer;
+      transition: 0.14s; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 4px; text-align: center; font-family: inherit;
+    }
+    .opt-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: #14b8a6; background: #f0fdfa; }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn .opt-sub { font-size: 12px; font-weight: 600; color: #64748b; }
+    .opt-btn.ok {
+      background: #ecfdf5 !important; border-color: #10b981 !important;
+      border-bottom-color: #059669 !important; color: #065f46 !important;
+    }
+    .opt-btn.err {
+      background: #fef2f2 !important; border-color: #ef4444 !important;
+      border-bottom-color: #b91c1c !important; color: #991b1b !important;
+      animation: shake 0.35s;
+    }
+
+    /* PEDAGOJİK "NEDEN?" KUTUSU */
+    .why-box {
+      width: 100%; max-width: 800px; border-radius: 16px; padding: 14px 18px;
+      font-size: 14.5px; font-weight: 700; line-height: 1.55;
+      display: flex; flex-direction: column; gap: 8px;
+      animation: fadeUp 0.22s ease;
+    }
+    .why-box.good { background: #ecfdf5; border: 2px solid #6ee7b7; color: #065f46; }
+    .why-box.bad  { background: #fff1f2; border: 2px solid #fda4af; color: #9f1239; }
+    .why-box.info { background: #eff6ff; border: 2px solid #93c5fd; color: #1e3a8a; }
+    .why-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .why-footer { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin-top: 2px; }
+
+    /* SEKME 4: HECE PARÇALAMA KARTLARI */
+    .syllable-strip {
+      width: 100%; max-width: 840px;
+      background: #ffffff; border: 2px dashed #99f6e4; border-radius: 20px;
+      padding: 16px; display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 12px; direction: rtl;
+    }
+    .syl-card {
+      min-width: 112px; padding: 10px 14px; border-radius: 16px;
+      border: 2px solid #cbd5e1; border-bottom: 4px solid #94a3b8;
+      background: #f8fafc; text-align: center; transition: 0.22s;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      direction: ltr;
+    }
+    .syl-card.hidden-syl {
+      background: #f1f5f9; border-style: dashed; border-color: #cbd5e1;
+      color: #94a3b8; justify-content: center; min-height: 106px;
+    }
+    .syl-card.revealed {
+      background: #ffffff; border-color: #14b8a6; border-bottom-color: #0d9488;
+      box-shadow: 0 6px 14px rgba(13, 148, 136, 0.12);
+      animation: popIn 0.24s ease;
+    }
+    .syl-card.tag-kalin.revealed  { border-color: #ef4444; background: #fff5f5; }
+    .syl-card.tag-peltek.revealed { border-color: #10b981; background: #f0fdf9; }
+    .syl-card.tag-med.revealed    { border-color: #8b5cf6; background: #faf5ff; }
+    .syl-card.tag-sedde.revealed  { border-color: #f97316; background: #fff7ed; }
+    .syl-card.tag-cezim.revealed  { border-color: #0284c7; background: #f0f9ff; }
+    .syl-ar {
+      font-family: var(--ar-font); font-size: 40px; line-height: 1.85;
+      color: #0f172a; direction: rtl; unicode-bidi: isolate;
+    }
+    .syl-tr { font-size: 13px; font-weight: 800; color: #0f5c5c; }
+    .syl-note {
+      font-size: 11px; font-weight: 700; color: #475569;
+      background: rgba(241, 245, 249, 0.9); padding: 2px 8px; border-radius: 999px;
+    }
+    .stage-b-box {
+      width: 100%; max-width: 780px; background: #ffffff;
+      border: 2px solid #e2e8f0; border-radius: 18px; padding: 14px 16px;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .stage-b-box.ready {
+      border-color: #10b981; background: linear-gradient(135deg, #f0fdf9, #ffffff);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.14);
+    }
+    .stage-b-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; width: 100%; }
+    .stage-b-actions .btn { flex: 1 1 220px; }
+
+    .word-dots-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; width: 100%;
+    }
+    .word-dot-btn {
+      border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+      border-radius: 10px; padding: 5px 10px; min-height: 36px; font-size: 12px;
+      font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      font-family: inherit;
+    }
+    .word-dot-btn.current { border-color: #0d9488; background: #f0fdfa; color: #0f5c5c; box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.18); }
+    .word-dot-btn.easy { border-color: #10b981; background: #ecfdf5; color: #065f46; }
+    .word-dot-btn.hard { border-color: #fb7185; background: #fff1f2; color: #be123c; }
+
+    /* SONUÇ KARTI */
+    .result-card {
+      background: #ffffff; border: 2px solid #a7f3d0; border-radius: 20px;
+      padding: 22px; text-align: center; display: flex; flex-direction: column;
+      align-items: center; gap: 12px; width: 100%;
+    }
+    .result-card.warn { border-color: #fcd34d; background: #fffbeb; }
+    .result-card h3 { margin: 0; font-size: 20px; color: #065f46; }
+    .result-card.warn h3 { color: #92400e; }
+
+    /* MİNİ TAMİR İSTASYONU */
+    .repair-arena {
+      background: #ffffff; border-radius: 24px; padding: 20px;
+      border: 2px solid #fecdd3; box-shadow: 0 10px 28px rgba(225, 29, 72, 0.06);
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .repair-summary {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; background: #fff1f2; border: 1.5px solid #fecdd3; border-radius: 16px; padding: 13px 16px;
+    }
+    .repair-summary.clean { background: #ecfdf5; border-color: #a7f3d0; }
+    .mistake-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+    .mistake-card {
+      background: #fff; border: 2px solid #fda4af; border-bottom: 4px solid #e11d48;
+      border-radius: 18px; padding: 14px 12px; display: flex; flex-direction: column;
+      align-items: center; gap: 6px; text-align: center; position: relative; cursor: pointer;
+      transition: 0.15s;
+    }
+    .mistake-card:hover { background: #fff1f2; transform: translateY(-2px); }
+    .mistake-count {
+      position: absolute; top: 8px; right: 8px; background: #ffe4e6; color: #be123c;
+      font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+    }
+    .mistake-tab-tag {
+      background: #ffe4e6; color: #9f1239; font-size: 11px; font-weight: 800;
+      padding: 3px 9px; border-radius: 999px;
+    }
+    .mistake-ar {
+      font-family: var(--ar-font); font-size: 36px; line-height: 1.9;
+      color: #0f172a; direction: rtl; unicode-bidi: isolate;
+    }
+    .repair-stage {
+      background: #f8fafc; border: 2px solid #fda4af; border-radius: 20px;
+      padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 14px;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* MOBİL UYUMLULUK (375px TAŞMA ÖNLEME) */
+    @media (max-width: 600px) {
+      body { padding: 12px 10px 44px; }
+      .top-bar, .workshop-arena, .repair-arena { padding: 14px; border-radius: 18px; }
+      .game-panel { padding: 13px; border-radius: 16px; }
+      .brand h1 { font-size: 16px; }
+      .big-prompt-card { padding: 14px 16px; width: 100%; }
+      .syl-card { min-width: 96px; padding: 8px 10px; }
+      .syl-ar { font-size: 34px; }
+      .divider-pill { font-size: 11.5px; padding: 5px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- ÜST BAR -->
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-icon">🔬</div>
+      <div>
+        <h1>5. Sınıf Okuma Kuralları Mikro-Atölyesi</h1>
+        <p>Yâsîn Suresi Kelimeleriyle Aktif Kural Pratiği • 4 Laboratuvar &amp; Mini Tamir İstasyonu</p>
+      </div>
+    </div>
+    <div class="mode-tabs">
+      <button type="button" class="btn btn-soft" style="background:#ccfbf1;color:#0f766e;border-color:#5eead4;" onclick="document.getElementById('atolyeAlani').scrollIntoView()">🔬 4 Mikro-Atölye</button>
+      <button type="button" class="btn btn-repair" onclick="document.getElementById('tamirAlani').scrollIntoView()">🛠️ Mini Tamir <span class="err-count-dot zero" id="topErrCount">0</span></button>
+    </div>
+  </header>
+
+  <!-- GENEL TAMAMLANMA DURUM ÇUBUĞU -->
+  <div class="status-banner" id="k5LockStatusBar">
+    <div class="overall-prog-wrap">
+      <span id="statusBannerText">🎯 4 sekmenin tamamında en az %80 başarıya ulaşınca modül tamamlanır!</span>
+      <div class="prog-track"><div class="prog-fill" id="overallProgFill"></div></div>
+      <strong id="overallProgPct">%0</strong>
+    </div>
+    <button type="button" class="btn btn-soft" style="min-height:38px;padding:6px 12px;font-size:12.5px;" id="btnSoundToggle" onclick="toggleSound()">🔔 Ses: Açık</button>
+  </div>
+
+  <!-- KURAL RENK ANAHTARI -->
+  <div class="legend-bar">
+    <span class="legend-label">🎨 Yâsîn Kural Renkleri:</span>
+    <span class="legend-chip lc-kalin">🔴 Kalın Harf</span>
+    <span class="legend-chip lc-peltek">🟢 Peltek Harf (Altı Dalgalı)</span>
+    <span class="legend-chip lc-med">🟣 Med / Uzatma</span>
+    <span class="legend-chip lc-sedde">🟠 Şedde / Lafzatullah</span>
+  </div>
+
+  <!-- BÖLÜM 1: 4 MİKRO-ATÖLYE -->
+  <div class="section-divider" id="atolyeAlani">
+    <span class="divider-pill">🔬 4 MİKRO-ATÖLYE • YÂSÎN SURESİ AKTİF KURAL PRATİĞİ</span>
+  </div>
+
+  <section class="workshop-arena">
+    <div class="arena-header">
+      <div class="arena-title">
+        <h2>🏆 Atölye Görevleri ve Rozetler</h2>
+        <p>Her sekmede en az <strong>%80</strong> başarıya ulaşarak rozetini kazan; 4 rozetin tamamını toplayınca modül <strong>Tamamlandı (✅)</strong> olur!</p>
+      </div>
+      <div class="badges-bar">
+        <span class="badge-chip" id="badgeT1">🔬 Râ &amp; Lafzatullah</span>
+        <span class="badge-chip" id="badgeT2">〰️ Med–Kasır</span>
+        <span class="badge-chip" id="badgeT3">⏸️ Vakıf–Vasl</span>
+        <span class="badge-chip" id="badgeT4">🧩 Hece &amp; Kelime</span>
+        <span class="badge-chip master" id="badgeMaster">👑 Okuma Kuralları Ustası</span>
+      </div>
+    </div>
+
+    <!-- 4 SEKME BUTONU -->
+    <div class="game-tabs" role="tablist">
+      <button type="button" class="game-tab active" id="tabBtn1" role="tab" onclick="switchTab(1)">
+        <span class="game-tab-icon">🔬</span>
+        <span class="game-tab-info">
+          <strong>1. İnce / Kalın Râ &amp; Lafzatullah</strong>
+          <span>10 Yâsîn örneği • En az 8/10 (%80)</span>
+          <span class="tab-pct-pill" id="tabPct1">En İyi: %0</span>
+        </span>
+      </button>
+      <button type="button" class="game-tab" id="tabBtn2" role="tab" onclick="switchTab(2)">
+        <span class="game-tab-icon">〰️</span>
+        <span class="game-tab-info">
+          <strong>2. Med – Kasır Dengesi</strong>
+          <span>8 Yâsîn örneği • En az 7/8 (%88)</span>
+          <span class="tab-pct-pill" id="tabPct2">En İyi: %0</span>
+        </span>
+      </button>
+      <button type="button" class="game-tab" id="tabBtn3" role="tab" onclick="switchTab(3)">
+        <span class="game-tab-icon">⏸️</span>
+        <span class="game-tab-info">
+          <strong>3. Durak ve Geçiş (Vakıf–Vasl)</strong>
+          <span>8 durum kartı • En az 7/8 (%88)</span>
+          <span class="tab-pct-pill" id="tabPct3">En İyi: %0</span>
+        </span>
+      </button>
+      <button type="button" class="game-tab" id="tabBtn4" role="tab" onclick="switchTab(4)">
+        <span class="game-tab-icon">🧩</span>
+        <span class="game-tab-info">
+          <strong>4. Zor Kelime &amp; Hece Parçalama</strong>
+          <span>8 uzun kelime • En az 7/8 (%88)</span>
+          <span class="tab-pct-pill" id="tabPct4">Rahat: 0/8</span>
+        </span>
+      </button>
+    </div>
+
+    <!-- SEKME 1 PANELİ -->
+    <div class="game-panel active" id="panel1">
+      <div class="micro-rule-card">
+        <div class="micro-rule-title">📌 Mikro Kural Özeti — İnce / Kalın Râ &amp; Lafzatullah</div>
+        <strong>Lafzatullah (<span class="ar-inline r-sedde">اللّٰه</span>):</strong> Önceki harfin harekesi <strong>üstün (َ)</strong> veya <strong>ötre (ُ)</strong> ise <strong style="color:#b91c1c;">kalın</strong>, <strong>esre (ِ)</strong> ise <strong style="color:#0f766e;">ince</strong> okunur.<br>
+        <strong>Râ (<span class="ar-inline">ر</span>) Harfi:</strong> Üstün/ötreli râ <strong>kalın</strong>, esreli râ <strong>ince</strong> okunur; <strong>cezimli (<span class="ar-inline">رْ</span>)</strong> olduğunda bir önceki harfe bakılır (üstün/ötre → kalın, esre → ince).
+      </div>
+      <div class="game-status-bar">
+        <span id="t1Progress">Soru: 1 / 10</span>
+        <div class="stat-pills-row">
+          <span class="stat-pill" id="t1Score">Doğru: 0</span>
+          <span class="stat-pill" id="t1Streak">🔥 Seri: 0</span>
+          <button type="button" class="btn btn-soft" style="min-height:38px;padding:5px 11px;font-size:12.5px;" onclick="startQuizTab(1)">🔄 Yeni Tur</button>
+        </div>
+      </div>
+      <div id="t1Body"></div>
+    </div>
+
+    <!-- SEKME 2 PANELİ -->
+    <div class="game-panel" id="panel2">
+      <div class="micro-rule-card purple">
+        <div class="micro-rule-title">📌 Mikro Kural Özeti — Med – Kasır (Uzatma Dengesi)</div>
+        <strong>4 Elif (<span class="ar-inline r-med">ٓ</span>):</strong> Dalgalı med işareti bulunan yerler (meddi muttasıl / munfasıl) <strong style="color:#6d28d9;">4 elif</strong> çekilir.<br>
+        <strong>1 Elif:</strong> Tabiî med harfleri (<span class="ar-inline">ا، و، ي</span>) ve öncesi–sonrası harekeli zamir (<span class="ar-inline">اِنَّهُ</span>) <strong>1 elif</strong> uzatılır.<br>
+        <strong>Kısa (Uzatılmaz):</strong> Sonraki cezimli lâm-ı tarife geçerken (<span class="ar-inline">فِي الْخَلْقِ</span>) veya zamirden önce cezim varsa (<span class="ar-inline">وَاِلَيْهِ</span>) <strong>kısa</strong> okunur.
+      </div>
+      <div class="game-status-bar">
+        <span id="t2Progress">Soru: 1 / 8</span>
+        <div class="stat-pills-row">
+          <span class="stat-pill" id="t2Score">Doğru: 0</span>
+          <span class="stat-pill" id="t2Streak">🔥 Seri: 0</span>
+          <button type="button" class="btn btn-soft" style="min-height:38px;padding:5px 11px;font-size:12.5px;" onclick="startQuizTab(2)">🔄 Yeni Tur</button>
+        </div>
+      </div>
+      <div id="t2Body"></div>
+    </div>
+
+    <!-- SEKME 3 PANELİ -->
+    <div class="game-panel" id="panel3">
+      <div class="micro-rule-card blue">
+        <div class="micro-rule-title">📌 Mikro Kural Özeti — Durak ve Geçiş (Vakıf–Vasl)</div>
+        <strong>Durak İşaretleri:</strong> <strong style="color:#b91c1c;">م</strong> kesin duraktır; <strong>ط</strong> mutlak duraktır (durulur); <strong>ج</strong> durmak da geçmek de câizdir; ayet sonu <strong>لا</strong> anlamın sürdüğünü bildirir.<br>
+        <strong>Duruşta Son Harf:</strong> Yuvarlak te <strong>ة → هْ</strong>, iki üstün <strong>رًا → رَا</strong> (1 elif), zamir <strong>هُ → هْ</strong> olur; <strong>ق، ط، ب، ج، د</strong> üzerinde durulunca <strong>kalkale</strong> yapılır.
+      </div>
+      <div class="game-status-bar">
+        <span id="t3Progress">Kart: 1 / 8</span>
+        <div class="stat-pills-row">
+          <span class="stat-pill" id="t3Score">Doğru: 0</span>
+          <span class="stat-pill" id="t3Streak">🔥 Seri: 0</span>
+          <button type="button" class="btn btn-soft" style="min-height:38px;padding:5px 11px;font-size:12.5px;" onclick="startQuizTab(3)">🔄 Yeni Tur</button>
+        </div>
+      </div>
+      <div id="t3Body"></div>
+    </div>
+
+    <!-- SEKME 4 PANELİ -->
+    <div class="game-panel" id="panel4">
+      <div class="micro-rule-card amber">
+        <div class="micro-rule-title">📌 Mikro Kural Özeti — Zor Kelime Isınma &amp; Hece Parçalama</div>
+        <strong>Aşama A (Parçala &amp; Oku):</strong> Uzun Yâsîn kelimelerini gözünle yorulmadan çözmek için <strong>"🧩 Hece Hece Göster"</strong> butonuna bas; her hecenin rengini ve kuralını görerek sesli oku.<br>
+        <strong>Aşama B (Kendini Değerlendir):</strong> Akıcı okuduğun kelimeyi <strong>"✅ Rahat Okudum"</strong> diye işaretle; takıldıklarını <strong>"🔧 Zorlandım (Tamire Ekle)"</strong> ile kumbaraya gönder.
+      </div>
+      <div class="game-status-bar">
+        <span id="t4Progress">Kelime: 1 / 8</span>
+        <div class="stat-pills-row">
+          <span class="stat-pill" id="t4EasyCount">✅ Rahat Okunan: 0 / 8</span>
+          <button type="button" class="btn btn-soft" style="min-height:38px;padding:5px 11px;font-size:12.5px;" onclick="resetTab4View()">🔄 1. Kelimeye Dön</button>
+        </div>
+      </div>
+      <div class="word-dots-bar" id="t4Dots"></div>
+      <div id="t4Body"></div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 2: MİNİ TAMİR İSTASYONU -->
+  <div class="section-divider" id="tamirAlani">
+    <span class="divider-pill repair-pill">🛠️ MİNİ TAMİR İSTASYONU • HATALARI PEKİŞTİRME KUMBARASI</span>
+  </div>
+
+  <section class="repair-arena">
+    <div class="arena-header" style="border-bottom-color:#fecdd3;">
+      <div class="arena-title">
+        <h2>🔧 Zorlandığın Sorular ve Kelimeler Kumbarası</h2>
+        <p>4 sekmede yanlış yaptığın sorular veya "Zorlandım" dediğin uzun kelimeler burada toplanır. Tekrar çözüp tamir ederek kumbarayı tertemiz yap!</p>
+      </div>
+      <div class="badges-bar">
+        <span class="badge-chip" id="badgeRepair">🛠️ Tamir Ustası (<span id="repairedTotal">0</span>)</span>
+        <button type="button" class="btn btn-soft" style="min-height:38px;padding:6px 12px;font-size:12px;" onclick="clearAllMistakes()">🧹 Kumbarayı Temizle</button>
+      </div>
+    </div>
+    <div id="repairBody"></div>
+  </section>
+</div>
+
+<script>
+/* =========================================================
+   1. SABİTLER, DEPOLAMA ANAHTARLARI VE TELEMETRİ KÖPRÜSÜ
+   ========================================================= */
+const MOD_ID = 'm26';
+const MOD_TITLE = '5. Sınıf Okuma Kuralları Mikro-Atölyesi';
+const STATE_KEY = 'kuran5_okuma_atolyesi_state_v1';
+const MISTAKES_KEY = 'kuran5_okuma_atolyesi_mistakes_v1';
+const LOCK_KEY = 'kuran5_game_lock_v1';
+const MOD_RESET_KEY = 'kuran5_mod_reset_epoch_' + MOD_ID;
+const ACTIVE_STUDENT_KEY = 'kuran5_active_student_no';
+const PROFILE_PREFIX = 'kuran5_profil_';
+const PASS_THRESHOLD = 80;
+
+let soundEnabled = true;
+let audioCtx = null;
+let activeTab = 1;
+let lastCompletedState = false;
+let toastShown = false;
+
+function sendTelemetry(eventName, extra) {
+  try {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage(Object.assign({
+        type: 'kuran5_telemetry',
+        event: eventName,
+        moduleId: MOD_ID
+      }, extra || {}), '*');
+    }
+  } catch (e) {}
+}
+
+/* =========================================================
+   2. WEB AUDIO API YUMUŞAK BİLDİRİM TONLARI (SES DOSYASIZ)
+   ========================================================= */
+function playSfx(type) {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    const now = audioCtx.currentTime;
+
+    if (type === 'ok') {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'sine'; o.connect(g); g.connect(audioCtx.destination);
+      o.frequency.setValueAtTime(523.25, now);
+      o.frequency.setValueAtTime(659.25, now + 0.085);
+      g.gain.setValueAtTime(0.09, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      o.start(now); o.stop(now + 0.30);
+    } else if (type === 'err') {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'triangle'; o.connect(g); g.connect(audioCtx.destination);
+      o.frequency.setValueAtTime(245, now);
+      o.frequency.linearRampToValueAtTime(175, now + 0.22);
+      g.gain.setValueAtTime(0.09, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      o.start(now); o.stop(now + 0.26);
+    } else if (type === 'step') {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'sine'; o.connect(g); g.connect(audioCtx.destination);
+      o.frequency.setValueAtTime(440, now);
+      o.frequency.exponentialRampToValueAtTime(554.37, now + 0.09);
+      g.gain.setValueAtTime(0.06, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      o.start(now); o.stop(now + 0.15);
+    } else if (type === 'win') {
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = 'sine'; o.connect(g); g.connect(audioCtx.destination);
+        o.frequency.setValueAtTime(freq, now + i * 0.09);
+        g.gain.setValueAtTime(0.085, now + i * 0.09);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.24);
+        o.start(now + i * 0.09); o.stop(now + i * 0.09 + 0.26);
+      });
+    }
+  } catch (e) {}
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById('btnSoundToggle');
+  btn.textContent = soundEnabled ? '🔔 Ses: Açık' : '🔕 Ses: Kapalı';
+  if (soundEnabled) playSfx('step');
+}
+
+/* =========================================================
+   3. 4 MİKRO-ATÖLYE İÇERİK HAVUZLARI (YÂSÎN SURESİ ÖRNEKLERİ)
+   ========================================================= */
+const TAB1_ITEMS = [
+  {
+    id: 'r01',
+    ar: 'بِسْمِ اللّٰهِ',
+    targetHtml: 'بِسْمِ <span class="target-focus">اللّٰهِ</span>',
+    coloredHtml: 'بِسْمِ <span class="r-sedde">اللّٰهِ</span>',
+    ref: 'Besmele',
+    prompt: 'İşaretli Lafzatullah (اللّٰهِ) ince mi okunur, kalın mı?',
+    answer: 'ince',
+    neden: 'Lafzatullah\'tan önceki harf (مِ) esreli olduğu için ince okunur.'
+  },
+  {
+    id: 'r02',
+    ar: 'مِنْ دُونِ اللّٰهِ',
+    targetHtml: 'مِنْ دُونِ <span class="target-focus">اللّٰهِ</span>',
+    coloredHtml: 'مِنْ <span class="r-med">دُو</span>نِ <span class="r-sedde">اللّٰهِ</span>',
+    ref: 'Yâsîn 23 / 74. Ayet',
+    prompt: 'İşaretli Lafzatullah (اللّٰهِ) ince mi okunur, kalın mı?',
+    answer: 'ince',
+    neden: 'Lafzatullah\'tan önceki harf (نِ) esreli olduğu için ince okunur.'
+  },
+  {
+    id: 'r03',
+    ar: 'وَاللّٰهُ',
+    targetHtml: 'وَ<span class="target-focus">اللّٰهُ</span>',
+    coloredHtml: 'وَ<span class="r-kalin r-sedde">اللّٰهُ</span>',
+    ref: 'Kur\'an-ı Kerim Örneği',
+    prompt: 'İşaretli Lafzatullah (اللّٰهُ) ince mi okunur, kalın mı?',
+    answer: 'kalin',
+    neden: 'Lafzatullah\'tan önceki harf (وَ) üstünlü olduğu için kalın okunur.'
+  },
+  {
+    id: 'r04',
+    ar: 'رَسُولُ اللّٰهِ',
+    targetHtml: 'رَسُولُ <span class="target-focus">اللّٰهِ</span>',
+    coloredHtml: '<span class="r-kalin">رَ</span><span class="r-med">سُو</span>لُ <span class="r-kalin r-sedde">اللّٰهِ</span>',
+    ref: 'Kur\'an-ı Kerim Örneği',
+    prompt: 'İşaretli Lafzatullah (اللّٰهِ) ince mi okunur, kalın mı?',
+    answer: 'kalin',
+    neden: 'Lafzatullah\'tan önceki harf (لُ) ötreli olduğu için kalın okunur.'
+  },
+  {
+    id: 'r05',
+    ar: 'نُعَمِّرْهُ',
+    targetHtml: 'نُعَمِّ<span class="target-focus">رْ</span>هُ',
+    coloredHtml: 'نُعَ<span class="r-sedde">مِّ</span>رْهُ',
+    ref: 'Yâsîn 68. Ayet',
+    prompt: 'İşaretli cezimli Râ (رْ) harfi ince mi okunur, kalın mı?',
+    answer: 'ince',
+    neden: 'Cezimli râ (رْ) harfinden önceki harf (مِّ) esreli olduğu için ince okunur.'
+  },
+  {
+    id: 'r06',
+    ar: 'الْكَافِرٖينَ',
+    targetHtml: 'الْكَافِ<span class="target-focus">رٖ</span>ينَ',
+    coloredHtml: 'الْ<span class="r-med">كَا</span>فِ<span class="r-med">رٖي</span>نَ',
+    ref: 'Yâsîn 70. Ayet',
+    prompt: 'İşaretli Râ (رٖ) harfi ince mi okunur, kalın mı?',
+    answer: 'ince',
+    neden: 'Râ harfinin kendi harekesi esre (رٖ) olduğu için ince okunur.'
+  },
+  {
+    id: 'r07',
+    ar: 'الشَّجَرِ',
+    targetHtml: 'الشَّجَ<span class="target-focus">رِ</span>',
+    coloredHtml: 'ا<span class="r-sedde">لشَّ</span>جَرِ',
+    ref: 'Yâsîn 80. Ayet',
+    prompt: 'İşaretli Râ (رِ) harfi geçerken ince mi okunur, kalın mı?',
+    answer: 'ince',
+    neden: 'Râ harfinin kendi harekesi esre (رِ) olduğu için ince okunur.'
+  },
+  {
+    id: 'r08',
+    ar: 'تُرْجَعُونَ',
+    targetHtml: 'تُ<span class="target-focus">رْ</span>جَعُونَ',
+    coloredHtml: 'تُ<span class="r-kalin">رْ</span>جَ<span class="r-med">عُو</span>نَ',
+    ref: 'Yâsîn 22 / 83. Ayet',
+    prompt: 'İşaretli cezimli Râ (رْ) harfi ince mi okunur, kalın mı?',
+    answer: 'kalin',
+    neden: 'Cezimli râ (رْ) harfinden önceki harf (تُ) ötreli olduğu için kalın okunur.'
+  },
+  {
+    id: 'r09',
+    ar: 'رَحٖيمٍ',
+    targetHtml: '<span class="target-focus">رَ</span>حٖيمٍ',
+    coloredHtml: '<span class="r-kalin">رَ</span><span class="r-med">حٖي</span>مٍ',
+    ref: 'Yâsîn 58. Ayet',
+    prompt: 'İşaretli Râ (رَ) harfi ince mi okunur, kalın mı?',
+    answer: 'kalin',
+    neden: 'Râ harfinin kendi harekesi üstün (رَ) olduğu için kalın okunur.'
+  },
+  {
+    id: 'r10',
+    ar: 'اَرْجُلُهُمْ',
+    targetHtml: 'اَ<span class="target-focus">رْ</span>جُلُهُمْ',
+    coloredHtml: 'اَ<span class="r-kalin">رْ</span>جُلُهُمْ',
+    ref: 'Yâsîn 65. Ayet',
+    prompt: 'İşaretli cezimli Râ (رْ) harfi ince mi okunur, kalın mı?',
+    answer: 'kalin',
+    neden: 'Cezimli râ (رْ) harfinden önceki harf (اَ) üstünlü olduğu için kalın okunur.'
+  }
+];
+
+const TAB1_CHOICES = [
+  { val: 'ince', label: '🌿 İnce Okunur', sub: 'Öncesi esre / Esreli râ' },
+  { val: 'kalin', label: '🔴 Kalın Okunur', sub: 'Öncesi üstün–ötre / Üstün–ötreli râ' }
+];
+
+const TAB2_ITEMS = [
+  {
+    id: 'm01',
+    ar: 'الْاَرَٓائِكِ',
+    targetHtml: 'الْاَ<span class="target-focus">رَٓا</span>ئِكِ',
+    coloredHtml: 'الْاَ<span class="r-kalin r-med">رَٓا</span>ئِكِ',
+    ref: 'Yâsîn 56. Ayet',
+    prompt: 'İşaretli "رَٓا" bölümü ne kadar uzatılır?',
+    answer: '4elif',
+    neden: 'Med harfinden sonra aynı kelimede hemze (ئِ) geldiği için meddi muttasıl olur ve 4 elif uzatılır.'
+  },
+  {
+    id: 'm02',
+    ar: 'بَنٖٓي اٰدَمَ',
+    targetHtml: 'بَ<span class="target-focus">نٖٓي</span> اٰدَمَ',
+    coloredHtml: 'بَ<span class="r-med">نٖٓي</span> <span class="r-med">اٰ</span>دَمَ',
+    ref: 'Yâsîn 60. Ayet',
+    prompt: 'İşaretli "نٖٓي" bölümü geçerken ne kadar uzatılır?',
+    answer: '4elif',
+    neden: 'Med harfinden sonra ayrı kelimede hemze (اٰ) geldiği için meddi munfasıl olur ve 4 elif uzatılır.'
+  },
+  {
+    id: 'm03',
+    ar: 'اِنَّمَٓا',
+    targetHtml: 'اِنَّ<span class="target-focus">مَٓا</span>',
+    coloredHtml: 'اِ<span class="r-sedde">نَّ</span><span class="r-med">مَٓا</span>',
+    ref: 'Yâsîn 82. Ayet',
+    prompt: 'İşaretli "مَٓا" bölümü üzerindeki (~) işareti nedeniyle ne kadar uzatılır?',
+    answer: '4elif',
+    neden: 'Üzerindeki uzun med işareti (~) sonraki hemze sebebiyle meddi munfasıl (4 elif) yapılacağını gösterir.'
+  },
+  {
+    id: 'm04',
+    ar: 'عَلٰٓى',
+    targetHtml: 'عَ<span class="target-focus">لٰٓى</span>',
+    coloredHtml: 'عَ<span class="r-med">لٰٓى</span>',
+    ref: 'Yâsîn 7 / 65. Ayet',
+    prompt: 'İşaretli "لٰٓى" bölümü ne kadar uzatılır?',
+    answer: '4elif',
+    neden: 'Çeker üzerindeki dalgalı med işareti (~) nedeniyle 4 elif miktarı uzun çekilir.'
+  },
+  {
+    id: 'm05',
+    ar: 'فٖيهَا',
+    targetHtml: '<span class="target-focus">فٖي</span>هَا',
+    coloredHtml: '<span class="r-med">فٖي</span><span class="r-med">هَا</span>',
+    ref: 'Yâsîn 34 / 57. Ayet',
+    prompt: 'İşaretli "فٖي" bölümü ne kadar uzatılır?',
+    answer: '1elif',
+    neden: 'Ye med harfinden sonra hemze veya sükûn olmadığı için tabiî med (1 elif) yapılır.'
+  },
+  {
+    id: 'm06',
+    ar: 'اِنَّهُ',
+    targetHtml: 'اِنَّ<span class="target-focus">هُ</span>',
+    coloredHtml: 'اِ<span class="r-sedde">نَّ</span><span class="r-med">هُ</span>',
+    ref: 'Yâsîn 60. Ayet',
+    prompt: 'İşaretli zamir "هُ" harfi geçerken ne kadar uzatılır?',
+    answer: '1elif',
+    neden: 'Zamir (هُ) harfinin öncesi ve sonrası harekeli olduğu için 1 elif miktarı uzatılır.'
+  },
+  {
+    id: 'm07',
+    ar: 'فِي الْخَلْقِ',
+    targetHtml: '<span class="target-focus">فِي</span> الْخَلْقِ',
+    coloredHtml: 'فِي الْ<span class="r-kalin">خَ</span>لْ<span class="r-kalin">قِ</span>',
+    ref: 'Yâsîn / Lâm-ı Tarif Geçişi',
+    prompt: 'İşaretli "فِي" kelimesi lâm-ı tarife (الْ) geçerken nasıl okunur?',
+    answer: 'kisa',
+    neden: 'Sonraki kelimedeki cezimli lâm-ı tarife doğrudan bağlandığı için uzatılmadan kısa ("fil-halkı") okunur.'
+  },
+  {
+    id: 'm08',
+    ar: 'وَاِلَيْهِ',
+    targetHtml: 'وَاِلَيْ<span class="target-focus">هِ</span>',
+    coloredHtml: 'وَاِلَيْهِ',
+    ref: 'Yâsîn 22 / 83. Ayet',
+    prompt: 'İşaretli zamir "هِ" harfi nasıl okunur?',
+    answer: 'kisa',
+    neden: 'Zamir (هِ) harfinden önceki harf (يْ) cezimli olduğu için zamir uzatılmadan kısa okunur.'
+  }
+];
+
+const TAB2_CHOICES = [
+  { val: 'kisa',  label: '⚡ Kısa (Uzatılmaz)', sub: 'Geçişte / Cezim sonrası' },
+  { val: '1elif', label: '〰️ 1 Elif', sub: 'Tabiî med / Harekeli zamir' },
+  { val: '4elif', label: '🟣 4 Elif (~)', sub: 'Muttasıl / Munfasıl uzun med' }
+];
+
+const TAB3_ITEMS = [
+  {
+    id: 'v01',
+    ar: 'قَوْلُهُمْ م',
+    targetHtml: 'قَوْلُهُمْ <span class="target-focus">م</span>',
+    coloredHtml: '<span class="r-kalin">قَ</span>وْلُهُمْ <span class="r-kalin">م</span>',
+    ref: 'Yâsîn 76. Ayet',
+    prompt: 'Kelimenin yanındaki "م" (Mîm) durak işareti bize ne söyler?',
+    answer: 'lazim',
+    choices: [
+      { val: 'lazim', label: 'Lâzım duraktır; anlamın bozulmaması için kesinlikle durulur.' },
+      { val: 'gec', label: 'Durmak yasaktır; nefes almadan mutlaka geçilir.' },
+      { val: 'uzat', label: 'Son harfin 4 elif uzatılacağını gösterir.' }
+    ],
+    neden: 'م (Vakf-ı Lâzım) işareti geçildiğinde anlam karışabileceği için burada durulması gerektiğini bildirir.'
+  },
+  {
+    id: 'v02',
+    ar: 'الشَّيْطَانَ ج',
+    targetHtml: 'الشَّيْطَانَ <span class="target-focus">ج</span>',
+    coloredHtml: 'ا<span class="r-sedde">لشَّ</span>يْ<span class="r-kalin r-med">طَا</span>نَ <span class="r-med">ج</span>',
+    ref: 'Yâsîn 60. Ayet',
+    prompt: 'Buradaki "ج" (Câiz) durak işaretinde nasıl okunur?',
+    answer: 'caiz',
+    choices: [
+      { val: 'caiz', label: 'Câiz duraktır; durmak da geçmek de uygundur.' },
+      { val: 'yasak', label: 'Kesinlikle durulmaz, mutlaka geçilir.' },
+      { val: 'kalkale', label: 'Son harf kalkale ile okunur.' }
+    ],
+    neden: 'ج (Vakf-ı Câiz) işareti nefes durumuna göre durmanın da geçmenin de uygun olduğunu gösterir.'
+  },
+  {
+    id: 'v03',
+    ar: 'مَرَّةٍ ط',
+    targetHtml: 'مَرَّ<span class="target-focus">ةٍ</span> ط',
+    coloredHtml: 'مَ<span class="r-kalin r-sedde">رَّ</span>ةٍ ط',
+    ref: 'Yâsîn 79. Ayet',
+    prompt: '"ط" durağında durulduğunda yuvarlak te (ةٍ) nasıl okunur?',
+    answer: 'he',
+    choices: [
+      { val: 'he', label: 'Cezimli "he" (هْ) sesine dönüşür ("merreh").' },
+      { val: 'te', label: 'Cezimli "te" (تْ) sesine dönüşür ("merret").' },
+      { val: 'tenvin', label: 'Tenvin aynen okunur ("merretin").' }
+    ],
+    neden: 'Duruşta kelime sonundaki yuvarlak te (ة) daima cezimli he (هْ) harfine dönüşerek okunur.'
+  },
+  {
+    id: 'v04',
+    ar: 'كَثٖيرًا ط',
+    targetHtml: 'كَثٖي<span class="target-focus">رًا</span> ط',
+    coloredHtml: 'كَ<span class="r-peltek r-med">ثٖي</span><span class="r-kalin r-med">رًا</span> ط',
+    ref: 'Yâsîn 62. Ayet',
+    prompt: '"ط" durağında durulduğunda iki üstünlü son hece (رًا) nasıl okunur?',
+    answer: 'ra1',
+    choices: [
+      { val: 'ra1', label: 'Tenvin düşer, "رَا" diye 1 elif uzatılarak durulur ("kesîrâ").' },
+      { val: 'rcezim', label: 'Cezimli "رْ" olarak kısa kesilir ("kesîr").' },
+      { val: 'ran', label: 'Tenvinli "ran" diye durulur.' }
+    ],
+    neden: 'İki üstün (fethateyn) ile biten kelimelerde durulunca tenvin tek üstün ve elifle 1 elif uzatılarak (meddi ıvaz) bırakılır.'
+  },
+  {
+    id: 'v05',
+    ar: 'الْخَلْقِ ط',
+    targetHtml: 'الْخَلْ<span class="target-focus">قِ</span> ط',
+    coloredHtml: 'الْ<span class="r-kalin">خَ</span>لْ<span class="r-kalin">قِ</span> ط',
+    ref: 'Yâsîn 79. Ayet',
+    prompt: '"ط" durağında durulduğunda son harf olan "قِ" nasıl bırakılır?',
+    answer: 'kalkale',
+    choices: [
+      { val: 'kalkale', label: 'Cezimli "قْ" yapılıp kalkale (vurgulu sekme) ile bırakılır.' },
+      { val: 'esre', label: 'Esre harekesi okunarak durulur.' },
+      { val: 'uzat', label: '1 elif uzatılarak durulur.' }
+    ],
+    neden: 'ق (Kaf) kalkale harflerindendir (قُطْبُ جَدٍّ); duruşta cezimli kaldığı için kalkaleli bırakılır.'
+  },
+  {
+    id: 'v06',
+    ar: 'وَمَشَارِبُ ط',
+    targetHtml: 'وَمَشَارِ<span class="target-focus">بُ</span> ط',
+    coloredHtml: 'وَمَ<span class="r-med">شَا</span>رِ<span class="r-sedde">بُ</span> ط',
+    ref: 'Yâsîn 73. Ayet',
+    prompt: '"ط" durağında durulduğunda son harf olan "بُ" nasıl bırakılır?',
+    answer: 'kalkale',
+    choices: [
+      { val: 'kalkale', label: 'Cezimli "بْ" yapılıp kalkale ile bırakılır.' },
+      { val: 'otre', label: 'Ötre harekesi uzatılarak "bû" diye durulur.' },
+      { val: 'he', label: 'He (هْ) sesine çevrilir.' }
+    ],
+    neden: 'ب (Be) kalkale harflerindendir; duruşta harekesi düşüp cezimli (بْ) kaldığında kalkale yapılır.'
+  },
+  {
+    id: 'v07',
+    ar: 'لَهُ ط',
+    targetHtml: 'لَ<span class="target-focus">هُ</span> ط',
+    coloredHtml: 'لَهُ ط',
+    ref: 'Yâsîn 69. Ayet',
+    prompt: '"ط" durağında durulduğunda zamir "هُ" nasıl okunur?',
+    answer: 'cezimhe',
+    choices: [
+      { val: 'cezimhe', label: 'Uzatması ve harekesi düşer, cezimli "هْ" ("leh") diye durulur.' },
+      { val: 'uzathe', label: 'Zamir 1 elif uzatılarak "lehû" diye durulur.' }
+    ],
+    neden: 'Duruşta zamirin (هُ) harekesi düşüp sükûnla (هْ) durulduğu için uzatma yapılmaz.'
+  },
+  {
+    id: 'v08',
+    ar: 'وَالْقُرْاٰنِ الْحَكٖيمِ لا',
+    targetHtml: 'وَالْقُرْاٰنِ الْحَكٖيمِ <span class="target-focus">لا</span>',
+    coloredHtml: 'وَالْ<span class="r-kalin">قُ</span><span class="r-kalin">رْ</span><span class="r-med">اٰ</span>نِ الْحَ<span class="r-med">كٖي</span>مِ <span class="r-kalin">لا</span>',
+    ref: 'Yâsîn 2. Ayet Sonu',
+    prompt: 'Ayet sonundaki "لا" (Lâ) işareti bize ne anlatır?',
+    answer: 'devam',
+    choices: [
+      { val: 'devam', label: 'Anlam sonraki ayetle devam eder; geçmek güzeldir, nefes yetmezse ayet sonu olduğu için durulabilir.' },
+      { val: 'atla', label: 'Bu ayet okunmadan bir sonrakine atlanır.' },
+      { val: 'sadeceuzat', label: 'Ayet sonunda her zaman 4 elif uzatılır.' }
+    ],
+    neden: 'Ayet sonundaki لا (Lâ) işareti anlam bağlantısının sonraki ayette sürdüğünü hatırlatır.'
+  }
+];
+
+const TAB4_WORDS = [
+  {
+    id: 'w01',
+    ar: 'وَذَلَّلْنَاهَا',
+    coloredHtml: 'وَ<span class="r-peltek">ذَ</span><span class="r-sedde">لَّ</span>لْ<span class="r-med">نَا</span><span class="r-med">هَا</span>',
+    ref: 'Yâsîn 72. Ayet',
+    summary: '🟢 ذ peltek, 🟠 لَّ şeddeli tutulur; 🟣 نَا ve هَا 1\'er elif uzatılır.',
+    neden: 'Peltek ذ ile şeddeli لَّ birleştiğinde dil ucunu yumuşak tutup iki lâmı birbirine karıştırmadan (zel-lel) ayırmak okumayı kolaylaştırır.',
+    syllables: [
+      { html: 'وَ', tr: 've', note: 'İnce • Kısa', tag: 'normal' },
+      { html: '<span class="r-peltek">ذَ</span><span class="r-sedde">لَّ</span>لْ', tr: 'zel-lel', note: '🟢 Peltek + 🟠 Şedde', tag: 'peltek' },
+      { html: '<span class="r-med">نَا</span>', tr: 'nâ', note: '🟣 1 Elif Med', tag: 'med' },
+      { html: '<span class="r-med">هَا</span>', tr: 'hâ', note: '🟣 1 Elif Med', tag: 'med' }
+    ]
+  },
+  {
+    id: 'w02',
+    ar: 'وَتُكَلِّمُنَٓا',
+    coloredHtml: 'وَتُكَ<span class="r-sedde">لِّ</span>مُ<span class="r-med">نَٓا</span>',
+    ref: 'Yâsîn 65. Ayet',
+    summary: '🟠 لِّ şeddeli ve esreli tutulur; 🟣 نَٓا dalgalı med (~) ile 4 elif uzatılır.',
+    neden: 'Şeddeli لِّ hecesini belirgin tutup sondaki dalgalı meddi (~) 4 elif çekmek kelimenin ritmini tam oturtur.',
+    syllables: [
+      { html: 'وَ', tr: 've', note: 'İnce • Kısa', tag: 'normal' },
+      { html: 'تُ', tr: 'tü', note: 'İnce Ötre', tag: 'normal' },
+      { html: 'كَ<span class="r-sedde">لِّ</span>', tr: 'kel-li', note: '🟠 Şedde', tag: 'sedde' },
+      { html: 'مُ', tr: 'mü', note: 'İnce Ötre', tag: 'normal' },
+      { html: '<span class="r-med">نَٓا</span>', tr: 'nâââ', note: '🟣 4 Elif (~)', tag: 'med' }
+    ]
+  },
+  {
+    id: 'w03',
+    ar: 'لَمَسَخْنَاهُمْ',
+    coloredHtml: 'لَمَسَ<span class="r-kalin">خْ</span><span class="r-med">نَا</span>هُمْ',
+    ref: 'Yâsîn 67. Ayet',
+    summary: '🔴 خْ kalın ve cezimli okunur; 🟣 نَا 1 elif uzatılır, هُمْ cezimle biter.',
+    neden: 'İnce سَ harfinden hemen sonra kalın خْ harfine geçerken kalınlığı korumak doğru telaffuzu sağlar.',
+    syllables: [
+      { html: 'لَ', tr: 'le', note: 'İnce • Kısa', tag: 'normal' },
+      { html: 'مَ', tr: 'me', note: 'İnce • Kısa', tag: 'normal' },
+      { html: 'سَ<span class="r-kalin">خْ</span>', tr: 'sah', note: '🔴 Kalın Cezim', tag: 'kalin' },
+      { html: '<span class="r-med">نَا</span>', tr: 'nâ', note: '🟣 1 Elif Med', tag: 'med' },
+      { html: 'هُمْ', tr: 'hüm', note: '🔵 Cezimli مْ', tag: 'cezim' }
+    ]
+  },
+  {
+    id: 'w04',
+    ar: 'فَاسْتَبَقُوا',
+    coloredHtml: 'فَاسْتَبَ<span class="r-kalin r-med">قُوا</span>',
+    ref: 'Yâsîn 66. Ayet',
+    summary: '🔵 Elif okunmadan فَ doğrudan سْ harfine bağlanır; 🔴 قُوا kalın ve uzun okunur.',
+    neden: 'Aradaki harekesiz elif vasıl hemzesidir; atlanıp "fes-te-be-kû" diye akıcı geçilir.',
+    syllables: [
+      { html: 'فَاسْ', tr: 'fes', note: '🔵 Vasıl + Cezim', tag: 'cezim' },
+      { html: 'تَ', tr: 'te', note: 'İnce • Kısa', tag: 'normal' },
+      { html: 'بَ', tr: 'be', note: 'İnce • Kısa', tag: 'normal' },
+      { html: '<span class="r-kalin r-med">قُوا</span>', tr: 'kû', note: '🔴 Kalın + 🟣 Med', tag: 'kalin' }
+    ]
+  },
+  {
+    id: 'w05',
+    ar: 'يَسْتَطٖيعُونَ',
+    coloredHtml: 'يَسْتَ<span class="r-kalin r-med">طٖي</span><span class="r-med">عُو</span>نَ',
+    ref: 'Yâsîn 50 / 67. Ayet',
+    summary: '🔴 طٖ kalın harf olup 🟣 ي ile 1 elif uzatılır; ardından عُو 1 elif çekilir.',
+    neden: 'İnce تَ ile hemen arkasındaki kalın طٖ seslerini birbirinden ayırmak bu kelimenin püf noktasıdır.',
+    syllables: [
+      { html: 'يَسْ', tr: 'yes', note: '🔵 Cezimli سْ', tag: 'cezim' },
+      { html: 'تَ', tr: 'te', note: 'İnce تَ', tag: 'normal' },
+      { html: '<span class="r-kalin r-med">طٖي</span>', tr: 'tî', note: '🔴 Kalın + 🟣 Med', tag: 'kalin' },
+      { html: '<span class="r-med">عُو</span>', tr: 'û', note: '🟣 1 Elif Med', tag: 'med' },
+      { html: 'نَ', tr: 'ne', note: 'İnce • Kısa', tag: 'normal' }
+    ]
+  },
+  {
+    id: 'w06',
+    ar: 'مُتَّكِؤُ۫نَ',
+    coloredHtml: 'مُ<span class="r-sedde">تَّ</span>كِ<span class="r-med">ؤُ۫</span>نَ',
+    ref: 'Yâsîn 56. Ayet',
+    summary: '🟠 تَّ şeddeli tutulur; 🟣 ؤُ۫ üzerindeki küçük vav/çeker işaretiyle 1 elif uzatılır.',
+    neden: 'Hemze (ؤُ) ile küçük vav (۫) birleştiğinde "û" diye 1 elif uzatmak okunuşu akıcı hâle getirir.',
+    syllables: [
+      { html: 'مُ<span class="r-sedde">تَّ</span>', tr: 'müt-te', note: '🟠 Şedde', tag: 'sedde' },
+      { html: 'كِ', tr: 'ki', note: 'İnce Esre', tag: 'normal' },
+      { html: '<span class="r-med">ؤُ۫</span>', tr: 'û', note: '🟣 1 Elif Med', tag: 'med' },
+      { html: 'نَ', tr: 'ne', note: 'İnce • Kısa', tag: 'normal' }
+    ]
+  },
+  {
+    id: 'w07',
+    ar: 'اَفْوَاهِهِمْ',
+    coloredHtml: 'اَفْ<span class="r-med">وَا</span>هِهِمْ',
+    ref: 'Yâsîn 65. Ayet',
+    summary: '🔵 فْ cezimli, 🟣 وَا 1 elif uzun; art arda gelen iki هِ harfi net ve ince okunur.',
+    neden: 'Son kısımdaki iki "he" harfini (hi-him) yutmadan tane tane okumak en sık yapılan hatayı önler.',
+    syllables: [
+      { html: 'اَفْ', tr: 'ef', note: '🔵 Cezimli فْ', tag: 'cezim' },
+      { html: '<span class="r-med">وَا</span>', tr: 'vâ', note: '🟣 1 Elif Med', tag: 'med' },
+      { html: 'هِ', tr: 'hi', note: '1. İnce هِ', tag: 'normal' },
+      { html: 'هِمْ', tr: 'him', note: '2. هِ + Cezim', tag: 'cezim' }
+    ]
+  },
+  {
+    id: 'w08',
+    ar: 'الْمُجْرِمُونَ',
+    coloredHtml: 'الْمُجْرِ<span class="r-med">مُو</span>نَ',
+    ref: 'Yâsîn 59. Ayet',
+    summary: '🔵 جْ cezimli kalkale yapılır, رِ esreli olduğu için ince okunur; 🟣 مُو uzatılır.',
+    neden: 'Cezimli جْ harfini kalkale ile hafifçe vurgulayıp esreli رِ harfini ince okumak bu kelimenin ana kuralıdır.',
+    syllables: [
+      { html: 'الْ', tr: 'el', note: '🔵 Lâm-ı Tarif', tag: 'cezim' },
+      { html: 'مُجْ', tr: 'müc', note: '🔵 جْ Kalkale', tag: 'cezim' },
+      { html: 'رِ', tr: 'ri', note: '🌿 İnce Esreli Râ', tag: 'normal' },
+      { html: '<span class="r-med">مُو</span>', tr: 'mû', note: '🟣 1 Elif Med', tag: 'med' },
+      { html: 'نَ', tr: 'ne', note: 'İnce • Kısa', tag: 'normal' }
+    ]
+  }
+];
+
+/* =========================================================
+   4. KALICI DURUM (LOCALSTORAGE) VE YARDIMCILAR
+   ========================================================= */
+function defaultState() {
+  return {
+    bestPct: { t1: 0, t2: 0, t3: 0, t4: 0 },
+    badges: { t1: false, t2: false, t3: false, t4: false, repairedCount: 0 },
+    t4Easy: []
+  };
+}
+
+let appState = defaultState();
+let mistakesStore = {};
+
+function loadLocalData() {
+  appState = defaultState();
+  try {
+    const raw = JSON.parse(localStorage.getItem(STATE_KEY) || 'null');
+    if (raw && typeof raw === 'object') {
+      if (raw.bestPct) Object.assign(appState.bestPct, raw.bestPct);
+      if (raw.badges) Object.assign(appState.badges, raw.badges);
+      if (Array.isArray(raw.t4Easy)) appState.t4Easy = Array.from(new Set(raw.t4Easy));
+    }
+  } catch (e) {}
+  try {
+    const rawM = JSON.parse(localStorage.getItem(MISTAKES_KEY) || '{}');
+    mistakesStore = (rawM && typeof rawM === 'object') ? rawM : {};
+  } catch (e) {
+    mistakesStore = {};
+  }
+}
+
+function saveAppState() {
+  // Sekme 4 yüzdesini t4Easy üzerinden güncel tut
+  const t4Pct = Math.round((appState.t4Easy.length / TAB4_WORDS.length) * 100);
+  appState.bestPct.t4 = Math.max(appState.bestPct.t4 || 0, t4Pct);
+  if (appState.bestPct.t4 >= PASS_THRESHOLD) appState.badges.t4 = true;
+  if ((appState.bestPct.t1 || 0) >= PASS_THRESHOLD) appState.badges.t1 = true;
+  if ((appState.bestPct.t2 || 0) >= PASS_THRESHOLD) appState.badges.t2 = true;
+  if ((appState.bestPct.t3 || 0) >= PASS_THRESHOLD) appState.badges.t3 = true;
+
+  try { localStorage.setItem(STATE_KEY, JSON.stringify(appState)); } catch (e) {}
+  renderBadgesAndTabs();
+  syncCompletion(false);
+}
+
+function saveMistakes() {
+  try { localStorage.setItem(MISTAKES_KEY, JSON.stringify(mistakesStore)); } catch (e) {}
+  renderRepairSection();
+  syncCompletion(false);
+}
+
+function recordMistake(tabNum, itemId) {
+  const key = `t${tabNum}_${itemId}`;
+  if (!mistakesStore[key]) {
+    mistakesStore[key] = { key, tab: tabNum, itemId, count: 0 };
+  }
+  mistakesStore[key].count += 1;
+  saveMistakes();
+}
+
+function clearAllMistakes() {
+  if (!Object.keys(mistakesStore).length) return;
+  mistakesStore = {};
+  repairSession = null;
+  saveMistakes();
+}
+
+function shuffleArr(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function getTabItemById(tabNum, itemId) {
+  if (tabNum === 1) return TAB1_ITEMS.find(x => x.id === itemId);
+  if (tabNum === 2) return TAB2_ITEMS.find(x => x.id === itemId);
+  if (tabNum === 3) return TAB3_ITEMS.find(x => x.id === itemId);
+  if (tabNum === 4) return TAB4_WORDS.find(x => x.id === itemId);
+  return null;
+}
+
+function getTabMetaLabel(tabNum) {
+  return {
+    1: '🔬 Râ & Lafzatullah',
+    2: '〰️ Med – Kasır',
+    3: '⏸️ Vakıf – Vasl',
+    4: '🧩 Zor Kelime'
+  }[tabNum] || 'Atölye';
+}
+
+/* =========================================================
+   5. SEKME GEÇİŞİ VE ROZET GÖRÜNÜMÜ
+   ========================================================= */
+function switchTab(n) {
+  activeTab = n;
+  [1, 2, 3, 4].forEach(i => {
+    document.getElementById('tabBtn' + i).classList.toggle('active', i === n);
+    document.getElementById('panel' + i).classList.toggle('active', i === n);
+  });
+  if (n <= 3 && !quizSessions[n].started) startQuizTab(n);
+  if (n === 4) renderTab4();
+}
+
+function renderBadgesAndTabs() {
+  const b = appState.badges;
+  const p = appState.bestPct;
+  const allDone = !!(b.t1 && b.t2 && b.t3 && b.t4);
+
+  document.getElementById('badgeT1').classList.toggle('earned', !!b.t1);
+  document.getElementById('badgeT2').classList.toggle('earned', !!b.t2);
+  document.getElementById('badgeT3').classList.toggle('earned', !!b.t3);
+  document.getElementById('badgeT4').classList.toggle('earned', !!b.t4);
+  document.getElementById('badgeMaster').classList.toggle('earned', allDone);
+
+  document.getElementById('repairedTotal').textContent = b.repairedCount || 0;
+  document.getElementById('badgeRepair').classList.toggle('earned', (b.repairedCount || 0) > 0);
+
+  [1, 2, 3].forEach(i => {
+    const key = 't' + i;
+    const pill = document.getElementById('tabPct' + i);
+    const tabBtn = document.getElementById('tabBtn' + i);
+    const done = !!b[key];
+    pill.textContent = done ? `✅ %${p[key]}` : `En İyi: %${p[key] || 0}`;
+    pill.classList.toggle('done', done);
+    tabBtn.classList.toggle('tab-done', done);
+  });
+
+  const t4EasyLen = appState.t4Easy.length;
+  const t4Pct = Math.round((t4EasyLen / TAB4_WORDS.length) * 100);
+  const pill4 = document.getElementById('tabPct4');
+  const tabBtn4 = document.getElementById('tabBtn4');
+  pill4.textContent = b.t4 ? `✅ ${t4EasyLen}/${TAB4_WORDS.length} (%${Math.max(p.t4 || 0, t4Pct)})` : `Rahat: ${t4EasyLen}/${TAB4_WORDS.length}`;
+  pill4.classList.toggle('done', !!b.t4);
+  tabBtn4.classList.toggle('tab-done', !!b.t4);
+}
+
+/* =========================================================
+   6. SEKME 1, 2 VE 3 — ETKİLEŞİMLİ KURAL TESTLERİ
+   ========================================================= */
+const quizSessions = {
+  1: { started: false, items: [], pos: 0, score: 0, streak: 0, answered: false },
+  2: { started: false, items: [], pos: 0, score: 0, streak: 0, answered: false },
+  3: { started: false, items: [], pos: 0, score: 0, streak: 0, answered: false }
+};
+
+function startQuizTab(tabNum) {
+  const source = tabNum === 1 ? TAB1_ITEMS : (tabNum === 2 ? TAB2_ITEMS : TAB3_ITEMS);
+  const items = shuffleArr(source).map(item => {
+    if (tabNum === 3) {
+      return Object.assign({}, item, { shuffledChoices: shuffleArr(item.choices) });
+    }
+    return item;
+  });
+  quizSessions[tabNum] = { started: true, items, pos: 0, score: 0, streak: 0, answered: false };
+  renderQuizTab(tabNum);
+}
+
+function renderQuizTab(tabNum) {
+  const s = quizSessions[tabNum];
+  const total = s.items.length;
+  document.getElementById(`t${tabNum}Score`).textContent = `Doğru: ${s.score}`;
+  document.getElementById(`t${tabNum}Streak`).textContent = `🔥 Seri: ${s.streak}`;
+
+  const body = document.getElementById(`t${tabNum}Body`);
+
+  if (s.pos >= total) {
+    const pct = Math.round((s.score / total) * 100);
+    const passed = pct >= PASS_THRESHOLD;
+    const key = 't' + tabNum;
+    const prevBest = appState.bestPct[key] || 0;
+    const wasEarned = !!appState.badges[key];
+    appState.bestPct[key] = Math.max(prevBest, pct);
+    if (passed) appState.badges[key] = true;
+    saveAppState();
+
+    if (passed && !wasEarned) playSfx('win');
+    else if (passed) playSfx('ok');
+
+    document.getElementById(`t${tabNum}Progress`).textContent = `Tamamlandı (${total}/${total})`;
+    const nextTabNum = tabNum < 4 ? tabNum + 1 : null;
+    const minNeed = Math.ceil((PASS_THRESHOLD / 100) * total);
+
+    body.innerHTML = `
+      <div class="result-card ${passed ? '' : 'warn'}">
+        <h3>${passed ? `🎉 Harika! ${getTabMetaLabel(tabNum)} Rozetini Kazandın!` : '👏 Turu Tamamladın — Biraz Daha Pratik!'}</h3>
+        <div style="font-size:15.5px;font-weight:700;color:#334155;">
+          ${total} soruda <strong>${s.score}</strong> doğru yaptın (<strong>%${pct}</strong>).
+          ${passed ? 'Bu sekme için ≥%80 hedefini başarıyla geçtin ✅' : `Rozet için en az <strong>${minNeed} / ${total} (%80+)</strong> gerekir.`}
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px;">
+          <button type="button" class="btn btn-primary" onclick="startQuizTab(${tabNum})">🔄 Yeni Tur Başlat</button>
+          ${nextTabNum ? `<button type="button" class="btn btn-quiz" onclick="switchTab(${nextTabNum})">➡️ ${nextTabNum}. Sekmeye Geç</button>` : ''}
+          ${Object.keys(mistakesStore).length ? `<button type="button" class="btn btn-repair" onclick="document.getElementById('tamirAlani').scrollIntoView()">🛠️ Hataları Tamir Et</button>` : ''}
+        </div>
+      </div>`;
+    return;
+  }
+
+  const q = s.items[s.pos];
+  s.answered = false;
+  const labelPrefix = tabNum === 3 ? 'Kart' : 'Soru';
+  document.getElementById(`t${tabNum}Progress`).textContent = `${labelPrefix}: ${s.pos + 1} / ${total}`;
+
+  let choicesHtml = '';
+  if (tabNum === 1) {
+    choicesHtml = `
+      <div class="opt-grid-2" id="t1Opts">
+        ${TAB1_CHOICES.map(ch => `
+          <button type="button" class="opt-btn" data-val="${ch.val}" onclick="answerQuiz(${tabNum}, '${ch.val}', this)">
+            <span>${ch.label}</span>
+            <span class="opt-sub">${ch.sub}</span>
+          </button>`).join('')}
+      </div>`;
+  } else if (tabNum === 2) {
+    choicesHtml = `
+      <div class="opt-grid-3" id="t2Opts">
+        ${TAB2_CHOICES.map(ch => `
+          <button type="button" class="opt-btn" data-val="${ch.val}" onclick="answerQuiz(${tabNum}, '${ch.val}', this)">
+            <span>${ch.label}</span>
+            <span class="opt-sub">${ch.sub}</span>
+          </button>`).join('')}
+      </div>`;
+  } else {
+    choicesHtml = `
+      <div class="opt-grid-1" id="t3Opts">
+        ${q.shuffledChoices.map(ch => `
+          <button type="button" class="opt-btn" data-val="${ch.val}" onclick="answerQuiz(${tabNum}, '${ch.val}', this)">
+            <span>${ch.label}</span>
+          </button>`).join('')}
+      </div>`;
+  }
+
+  body.innerHTML = `
+    <div class="stage-center">
+      <div class="question-prompt">${q.prompt}</div>
+      <div class="big-prompt-card" id="t${tabNum}Card">
+        <div class="ar-show" id="t${tabNum}Ar">${q.targetHtml}</div>
+        <span class="ref-tag">📖 ${q.ref}</span>
+      </div>
+      ${choicesHtml}
+      <div id="t${tabNum}WhySlot" style="width:100%;display:flex;justify-content:center;"></div>
+    </div>`;
+}
+
+function answerQuiz(tabNum, chosenVal, btnEl) {
+  const s = quizSessions[tabNum];
+  if (s.answered) return;
+  s.answered = true;
+  sendTelemetry('interaction');
+
+  const q = s.items[s.pos];
+  const isOk = (chosenVal === q.answer);
+  const optsWrap = document.getElementById(`t${tabNum}Opts`);
+  const card = document.getElementById(`t${tabNum}Card`);
+  const arEl = document.getElementById(`t${tabNum}Ar`);
+
+  // Cevap sonrası kural renkli gösterime geç
+  if (arEl) arEl.innerHTML = q.coloredHtml;
+
+  if (optsWrap) {
+    optsWrap.querySelectorAll('.opt-btn').forEach(b => {
+      b.disabled = true;
+      if (b.getAttribute('data-val') === q.answer) {
+        b.classList.add('ok');
+      }
+    });
+  }
+
+  if (isOk) {
+    s.score += 1;
+    s.streak += 1;
+    if (card) card.classList.add('state-ok');
+    playSfx('ok');
+  } else {
+    s.streak = 0;
+    if (btnEl) btnEl.classList.add('err');
+    if (card) card.classList.add('state-err');
+    playSfx('err');
+    recordMistake(tabNum, q.id);
+  }
+
+  document.getElementById(`t${tabNum}Score`).textContent = `Doğru: ${s.score}`;
+  document.getElementById(`t${tabNum}Streak`).textContent = `🔥 Seri: ${s.streak}`;
+
+  const isLast = (s.pos + 1 >= s.items.length);
+  const whySlot = document.getElementById(`t${tabNum}WhySlot`);
+  whySlot.innerHTML = `
+    <div class="why-box ${isOk ? 'good' : 'bad'}">
+      <div class="why-head">
+        <span>${isOk ? '✅ Doğru Cevap!' : '❌ Dikkat! Bu soru Mini Tamir İstasyonu\'na eklendi.'}</span>
+      </div>
+      <div><strong>💡 Neden?</strong> ${q.neden}</div>
+      <div class="why-footer">
+        <button type="button" class="btn ${isOk ? 'btn-success' : 'btn-primary'}" onclick="nextQuizStep(${tabNum})">
+          ${isLast ? '🏁 Tur Sonucunu Gör' : '➡️ Sonraki Soru'}
+        </button>
+      </div>
+    </div>`;
+}
+
+function nextQuizStep(tabNum) {
+  quizSessions[tabNum].pos += 1;
+  renderQuizTab(tabNum);
+}
+
+/* =========================================================
+   7. SEKME 4 — ZOR KELİME ISINMA & HECE PARÇALAMA KARTLARI
+   ========================================================= */
+let t4Pos = 0;
+let t4Revealed = 0;
+let t4LastFeedback = null; // { type: 'easy' | 'hard', text: string }
+
+function resetTab4View() {
+  t4Pos = 0;
+  t4Revealed = 0;
+  t4LastFeedback = null;
+  renderTab4();
+}
+
+function selectTab4Word(idx) {
+  t4Pos = idx;
+  t4Revealed = 0;
+  t4LastFeedback = null;
+  renderTab4();
+}
+
+function renderTab4() {
+  const total = TAB4_WORDS.length;
+  const easySet = new Set(appState.t4Easy);
+  const word = TAB4_WORDS[t4Pos] || TAB4_WORDS[0];
+  const allRevealed = t4Revealed >= word.syllables.length;
+
+  document.getElementById('t4Progress').textContent = `Kelime: ${t4Pos + 1} / ${total}`;
+  document.getElementById('t4EasyCount').textContent = `✅ Rahat Okunan: ${easySet.size} / ${total}`;
+
+  // Üst kelime seçici noktalar
+  const dotsWrap = document.getElementById('t4Dots');
+  dotsWrap.innerHTML = TAB4_WORDS.map((w, idx) => {
+    const isEasy = easySet.has(w.id);
+    const isHard = !!mistakesStore['t4_' + w.id];
+    const cls = (idx === t4Pos ? 'current ' : '') + (isEasy ? 'easy' : (isHard ? 'hard' : ''));
+    const ico = isEasy ? '✅' : (isHard ? '🔧' : `${idx + 1}.`);
+    return `<button type="button" class="word-dot-btn ${cls}" onclick="selectTab4Word(${idx})">
+      <span>${ico}</span>
+      <span style="font-family:var(--ar-font);font-size:21px;line-height:1.2;direction:rtl;">${w.ar}</span>
+    </button>`;
+  }).join('');
+
+  const sylHtml = word.syllables.map((sy, idx) => {
+    const shown = idx < t4Revealed;
+    if (!shown) {
+      return `
+        <div class="syl-card hidden-syl">
+          <div style="font-size:20px;">🔒</div>
+          <div style="font-size:11.5px;font-weight:800;">${idx + 1}. Hece</div>
+        </div>`;
+    }
+    return `
+      <div class="syl-card revealed tag-${sy.tag}">
+        <div class="syl-ar">${sy.html}</div>
+        <div class="syl-tr">${sy.tr}</div>
+        <div class="syl-note">${sy.note}</div>
+      </div>`;
+  }).join('');
+
+  const body = document.getElementById('t4Body');
+  body.innerHTML = `
+    <div class="stage-center">
+      <div class="big-prompt-card ${easySet.has(word.id) ? 'state-ok' : ''}">
+        <div class="ar-show">${allRevealed ? word.coloredHtml : word.ar}</div>
+        <span class="ref-tag">📖 ${word.ref}</span>
+      </div>
+
+      <!-- AŞAMA A: PARÇALA & OKU -->
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;">
+        <button type="button" class="btn btn-indigo" onclick="revealNextSyllable()" ${allRevealed ? 'disabled' : ''}>
+          🧩 Hece Hece Göster (${t4Revealed} / ${word.syllables.length})
+        </button>
+        ${!allRevealed ? `<button type="button" class="btn btn-soft" onclick="revealAllSyllables()">✨ Tüm Heceleri Aç</button>` : ''}
+      </div>
+
+      <div class="syllable-strip">${sylHtml}</div>
+
+      ${allRevealed ? `
+        <div class="why-box info">
+          <div><strong>🎯 Kritik Kural Vurgusu:</strong> ${word.summary}</div>
+          <div><strong>💡 Neden?</strong> ${word.neden}</div>
+        </div>` : ''}
+
+      <!-- AŞAMA B: TAMAMLA -->
+      <div class="stage-b-box ${allRevealed ? 'ready' : ''}">
+        <div style="font-size:13.5px;font-weight:800;color:#0f172a;text-align:center;">
+          ${allRevealed
+            ? '📣 Aşama B: Heceleri birleştirip kelimeyi sesli oku ve durumunu seç:'
+            : '👀 Önce yukarıdaki "Hece Hece Göster" butonuyla heceleri açıp sesli oku, sonra aşağıdan işaretle:'}
+        </div>
+        <div class="stage-b-actions">
+          <button type="button" class="btn btn-success" onclick="markTab4Word('easy')">✅ Bu Kelimeyi Rahat Okudum</button>
+          <button type="button" class="btn btn-repair" onclick="markTab4Word('hard')">🔧 Zorlandım (Tamire Ekle)</button>
+        </div>
+      </div>
+
+      ${t4LastFeedback ? `
+        <div class="why-box ${t4LastFeedback.type === 'easy' ? 'good' : 'bad'}">
+          <div>${t4LastFeedback.text}</div>
+          <div class="why-footer">
+            <button type="button" class="btn btn-primary" onclick="goNextTab4Word()">
+              ${t4Pos + 1 < total ? '➡️ Sonraki Zor Kelime' : '🔁 1. Kelimeye Dön'}
+            </button>
+          </div>
+        </div>` : ''}
+    </div>`;
+}
+
+function revealNextSyllable() {
+  const word = TAB4_WORDS[t4Pos];
+  if (!word) return;
+  if (t4Revealed < word.syllables.length) {
+    t4Revealed += 1;
+    playSfx('step');
+    sendTelemetry('interaction');
+    renderTab4();
+  }
+}
+
+function revealAllSyllables() {
+  const word = TAB4_WORDS[t4Pos];
+  if (!word) return;
+  t4Revealed = word.syllables.length;
+  playSfx('step');
+  sendTelemetry('interaction');
+  renderTab4();
+}
+
+function markTab4Word(kind) {
+  const word = TAB4_WORDS[t4Pos];
+  if (!word) return;
+  sendTelemetry('interaction');
+  const wasBadgeEarned = !!appState.badges.t4;
+
+  if (kind === 'easy') {
+    if (!appState.t4Easy.includes(word.id)) {
+      appState.t4Easy.push(word.id);
+    }
+    // Eğer tamir kumbarasında varsa artık rahat okuduğu için oradan da temizle
+    if (mistakesStore['t4_' + word.id]) {
+      delete mistakesStore['t4_' + word.id];
+      try { localStorage.setItem(MISTAKES_KEY, JSON.stringify(mistakesStore)); } catch (e) {}
+      renderRepairSection();
+    }
+    t4Revealed = word.syllables.length;
+    saveAppState();
+    const justEarned = !wasBadgeEarned && !!appState.badges.t4;
+    playSfx(justEarned ? 'win' : 'ok');
+    t4LastFeedback = {
+      type: 'easy',
+      text: justEarned
+        ? `🎉 Harika! "${word.ar}" kaydedildi ve Hece & Kelime Şampiyonu rozetini (≥%80) kazandın! (${word.neden})`
+        : `✅ Süper! "${word.ar}" rahat okunan kelimelere eklendi. ${word.neden}`
+    };
+  } else {
+    recordMistake(4, word.id);
+    sendTelemetry('tamir');
+    playSfx('err');
+    t4Revealed = word.syllables.length;
+    t4LastFeedback = {
+      type: 'hard',
+      text: `🔧 "${word.ar}" Mini Tamir İstasyonu'na eklendi. ${word.neden}`
+    };
+  }
+  renderTab4();
+}
+
+function goNextTab4Word() {
+  t4Pos = (t4Pos + 1) % TAB4_WORDS.length;
+  t4Revealed = 0;
+  t4LastFeedback = null;
+  renderTab4();
+}
+
+/* =========================================================
+   8. 🛠️ MİNİ TAMİR İSTASYONU (4 SEKMEDEN GELEN TÜM HATALAR)
+   ========================================================= */
+let repairSession = null;
+
+function updateErrorBadgeDot() {
+  const count = Object.keys(mistakesStore).length;
+  const dot = document.getElementById('topErrCount');
+  if (!dot) return;
+  dot.textContent = count;
+  dot.classList.toggle('zero', count === 0);
+}
+
+function renderRepairSection() {
+  const entries = Object.values(mistakesStore).sort((a, b) => b.count - a.count);
+  updateErrorBadgeDot();
+
+  const body = document.getElementById('repairBody');
+  if (entries.length === 0) {
+    repairSession = null;
+    body.innerHTML = `
+      <div class="repair-summary clean">
+        <div style="font-size:14.5px;font-weight:800;color:#065f46;">✨ Harika! Mini Tamir kumbaran tertemiz.</div>
+        <div style="font-size:13px;color:#047857;font-weight:600;">İlk 3 sekmede yanlış yaptığın sorular veya 4. sekmede "Zorlandım" dediğin kelimeler otomatik olarak burada toplanır.</div>
+      </div>`;
+    return;
+  }
+
+  if (repairSession) {
+    renderRepairStage();
+    return;
+  }
+
+  body.innerHTML = `
+    <div class="repair-summary">
+      <div>
+        <strong style="color:#9f1239;font-size:15px;">🛠️ Tamir Bekleyen ${entries.length} Öğe Var</strong>
+        <div style="font-size:12.5px;color:#be123c;margin-top:2px;">Herhangi bir karta tıkla veya "Tamir Görevini Başlat" ile hepsini sırayla çözüp kumbaradan temizle!</div>
+      </div>
+      <button type="button" class="btn btn-danger" onclick="startRepairSession()">🚀 Tamir Görevini Başlat</button>
+    </div>
+    <div class="mistake-grid">
+      ${entries.map(e => {
+        const item = getTabItemById(e.tab, e.itemId);
+        if (!item) return '';
+        return `
+          <div class="mistake-card" onclick="startRepairSingle('${e.key}')">
+            <span class="mistake-count">${e.count}x</span>
+            <span class="mistake-tab-tag">${getTabMetaLabel(e.tab)}</span>
+            <div class="mistake-ar">${item.ar}</div>
+            <div style="font-size:12px;color:#475569;font-weight:700;">🔧 Tekrar Çözmek İçin Tıkla</div>
+          </div>`;
+      }).join('')}
+    </div>`;
+}
+
+function startRepairSession() {
+  const keys = Object.keys(mistakesStore);
+  if (!keys.length) return;
+  sendTelemetry('tamir');
+  repairSession = { queue: shuffleArr(keys), pos: 0, fixed: 0, locked: false, sylRevealed: 0 };
+  renderRepairStage();
+}
+
+function startRepairSingle(key) {
+  if (!mistakesStore[key]) return;
+  sendTelemetry('tamir');
+  repairSession = { queue: [key], pos: 0, fixed: 0, locked: false, sylRevealed: 0 };
+  renderRepairStage();
+}
+
+function renderRepairStage() {
+  const body = document.getElementById('repairBody');
+  if (!repairSession || repairSession.pos >= repairSession.queue.length) {
+    const fixed = repairSession ? repairSession.fixed : 0;
+    repairSession = null;
+    playSfx('win');
+    body.innerHTML = `
+      <div class="result-card">
+        <h3>🎉 Tamir Görevi Tamamlandı!</h3>
+        <div style="font-size:15px;font-weight:700;color:#334155;"><strong>${fixed}</strong> öğeyi başarıyla tamir edip kumbaradan temizledin!</div>
+        <button type="button" class="btn btn-primary" onclick="renderRepairSection()">🔧 Tamir İstasyonuna Dön</button>
+      </div>`;
+    return;
+  }
+
+  const key = repairSession.queue[repairSession.pos];
+  const entry = mistakesStore[key];
+  if (!entry) {
+    repairSession.pos += 1;
+    renderRepairStage();
+    return;
+  }
+  const item = getTabItemById(entry.tab, entry.itemId);
+  if (!item) {
+    delete mistakesStore[key];
+    repairSession.pos += 1;
+    renderRepairStage();
+    return;
+  }
+
+  repairSession.locked = false;
+
+  // Sekme 4 zor kelime tamiri
+  if (entry.tab === 4) {
+    const allOpen = repairSession.sylRevealed >= item.syllables.length;
+    const sylHtml = item.syllables.map((sy, idx) => {
+      if (idx >= repairSession.sylRevealed) {
+        return `<div class="syl-card hidden-syl"><div style="font-size:18px;">🔒</div><div style="font-size:11px;font-weight:800;">${idx + 1}. Hece</div></div>`;
+      }
+      return `<div class="syl-card revealed tag-${sy.tag}"><div class="syl-ar">${sy.html}</div><div class="syl-tr">${sy.tr}</div><div class="syl-note">${sy.note}</div></div>`;
+    }).join('');
+
+    body.innerHTML = `
+      <div class="repair-stage">
+        <div style="font-size:14px;font-weight:800;color:#be123c;text-align:center;">
+          🛠️ Tamir ${repairSession.pos + 1} / ${repairSession.queue.length} • ${getTabMetaLabel(4)} — Heceleri aç, dikkatlice oku ve tamir et!
+        </div>
+        <div class="big-prompt-card">
+          <div class="ar-show">${allOpen ? item.coloredHtml : item.ar}</div>
+          <span class="ref-tag">📖 ${item.ref}</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+          <button type="button" class="btn btn-indigo" onclick="repairRevealNextSyl()" ${allOpen ? 'disabled' : ''}>
+            🧩 Hece Hece Göster (${repairSession.sylRevealed} / ${item.syllables.length})
+          </button>
+          ${!allOpen ? `<button type="button" class="btn btn-soft" onclick="repairRevealAllSyl()">✨ Tümünü Aç</button>` : ''}
+        </div>
+        <div class="syllable-strip">${sylHtml}</div>
+        ${allOpen ? `<div class="why-box info"><div><strong>🎯 Kural:</strong> ${item.summary}</div><div><strong>💡 Neden?</strong> ${item.neden}</div></div>` : ''}
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+          <button type="button" class="btn btn-success" onclick="completeWordRepair('${key}', '${item.id}')">✅ Şimdi Rahat Okudum (Tamir Et)</button>
+          <button type="button" class="btn btn-soft" onclick="repairSession=null;renderRepairSection()">← Listeye Dön</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  // Sekme 1, 2, 3 kural sorusu tamiri
+  let choices = [];
+  let gridCls = 'opt-grid-2';
+  if (entry.tab === 1) { choices = TAB1_CHOICES; gridCls = 'opt-grid-2'; }
+  else if (entry.tab === 2) { choices = TAB2_CHOICES; gridCls = 'opt-grid-3'; }
+  else { choices = shuffleArr(item.choices); gridCls = 'opt-grid-1'; }
+
+  body.innerHTML = `
+    <div class="repair-stage">
+      <div style="font-size:14px;font-weight:800;color:#be123c;text-align:center;">
+        🛠️ Tamir Sorusu ${repairSession.pos + 1} / ${repairSession.queue.length} • ${getTabMetaLabel(entry.tab)}
+      </div>
+      <div class="question-prompt">${item.prompt}</div>
+      <div class="big-prompt-card" id="repairCard">
+        <div class="ar-show" id="repairAr">${item.targetHtml}</div>
+        <span class="ref-tag">📖 ${item.ref}</span>
+      </div>
+      <div class="${gridCls}" id="repairOpts">
+        ${choices.map(ch => `
+          <button type="button" class="opt-btn" data-val="${ch.val}" onclick="checkQuizRepair('${key}', '${ch.val}', this)">
+            <span>${ch.label}</span>
+            ${ch.sub ? `<span class="opt-sub">${ch.sub}</span>` : ''}
+          </button>`).join('')}
+      </div>
+      <div id="repairFbSlot" style="width:100%;display:flex;justify-content:center;"></div>
+      <button type="button" class="btn btn-soft" style="min-height:38px;font-size:12.5px;" onclick="repairSession=null;renderRepairSection()">← Listeye Dön</button>
+    </div>`;
+}
+
+function repairRevealNextSyl() {
+  if (!repairSession) return;
+  const key = repairSession.queue[repairSession.pos];
+  const entry = mistakesStore[key];
+  const item = entry ? getTabItemById(4, entry.itemId) : null;
+  if (!item) return;
+  if (repairSession.sylRevealed < item.syllables.length) {
+    repairSession.sylRevealed += 1;
+    playSfx('step');
+    sendTelemetry('tamir');
+    renderRepairStage();
+  }
+}
+
+function repairRevealAllSyl() {
+  if (!repairSession) return;
+  const key = repairSession.queue[repairSession.pos];
+  const entry = mistakesStore[key];
+  const item = entry ? getTabItemById(4, entry.itemId) : null;
+  if (!item) return;
+  repairSession.sylRevealed = item.syllables.length;
+  playSfx('step');
+  sendTelemetry('tamir');
+  renderRepairStage();
+}
+
+function completeWordRepair(key, wordId) {
+  if (!repairSession) return;
+  delete mistakesStore[key];
+  if (!appState.t4Easy.includes(wordId)) {
+    appState.t4Easy.push(wordId);
+  }
+  appState.badges.repairedCount = (appState.badges.repairedCount || 0) + 1;
+  repairSession.fixed += 1;
+  repairSession.pos += 1;
+  repairSession.sylRevealed = 0;
+  playSfx('ok');
+  sendTelemetry('tamir');
+  try { localStorage.setItem(MISTAKES_KEY, JSON.stringify(mistakesStore)); } catch (e) {}
+  updateErrorBadgeDot();
+  saveAppState();
+  renderTab4();
+  renderRepairStage();
+}
+
+function checkQuizRepair(key, chosenVal, btnEl) {
+  if (!repairSession || repairSession.locked) return;
+  const entry = mistakesStore[key];
+  const item = entry ? getTabItemById(entry.tab, entry.itemId) : null;
+  if (!item) return;
+
+  sendTelemetry('tamir');
+  const fbSlot = document.getElementById('repairFbSlot');
+
+  if (chosenVal === item.answer) {
+    repairSession.locked = true;
+    btnEl.classList.add('ok');
+    const arEl = document.getElementById('repairAr');
+    const card = document.getElementById('repairCard');
+    if (arEl) arEl.innerHTML = item.coloredHtml;
+    if (card) card.classList.add('state-ok');
+    document.querySelectorAll('#repairOpts .opt-btn').forEach(b => b.disabled = true);
+
+    playSfx('ok');
+    delete mistakesStore[key];
+    try { localStorage.setItem(MISTAKES_KEY, JSON.stringify(mistakesStore)); } catch (e) {}
+    updateErrorBadgeDot();
+    appState.badges.repairedCount = (appState.badges.repairedCount || 0) + 1;
+    repairSession.fixed += 1;
+    saveAppState();
+
+    fbSlot.innerHTML = `
+      <div class="why-box good">
+        <div><strong>✅ Tamir Edildi!</strong> Bu soru kumbaradan temizlendi.</div>
+        <div><strong>💡 Neden?</strong> ${item.neden}</div>
+        <div class="why-footer">
+          <button type="button" class="btn btn-success" onclick="advanceRepair()">➡️ Devam Et</button>
+        </div>
+      </div>`;
+  } else {
+    btnEl.classList.add('err');
+    playSfx('err');
+    fbSlot.innerHTML = `
+      <div class="why-box bad">
+        <div>❌ Tekrar düşün ve kuralı kontrol ederek yeniden seç!</div>
+      </div>`;
+  }
+}
+
+function advanceRepair() {
+  if (!repairSession) return;
+  repairSession.pos += 1;
+  repairSession.sylRevealed = 0;
+  renderRepairStage();
+}
+
+/* =========================================================
+   9. %80 SEKME BAZLI PUANLAMA, PROFİL & PORTAL SENKRONU
+   ========================================================= */
+function evaluateCompletion() {
+  const b = appState.badges;
+  const p = appState.bestPct;
+  const tabsMeta = [
+    { key: 't1', label: '1. Sekme (Râ & Lafzatullah)' },
+    { key: 't2', label: '2. Sekme (Med – Kasır)' },
+    { key: 't3', label: '3. Sekme (Durak ve Geçiş)' },
+    { key: 't4', label: '4. Sekme (Zor Kelime & Hece)' }
+  ];
+
+  const missing = [];
+  let scoreAcc = 0;
+  let doneTabs = 0;
+
+  tabsMeta.forEach(tm => {
+    const isDone = !!b[tm.key];
+    const best = Math.max(0, Math.min(100, Math.round(p[tm.key] || 0)));
+    if (isDone) {
+      doneTabs += 1;
+      scoreAcc += 25;
+    } else {
+      scoreAcc += Math.min(19, Math.floor((best / PASS_THRESHOLD) * 19));
+      missing.push(`${tm.label}: En az %80 başarıya ulaş (Şu an: %${best})`);
+    }
+  });
+
+  const allCompleted = (doneTabs === 4);
+  const percent = allCompleted ? 100 : Math.min(79, scoreAcc);
+  return { completed: allCompleted, percent, doneTabs, missing: allCompleted ? [] : missing };
+}
+
+function readLockStore() {
+  try {
+    const raw = localStorage.getItem(LOCK_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        if (!parsed.modules) parsed.modules = {};
+        return parsed;
+      }
+    }
+  } catch (e) {}
+  return { selectedGroup: null, resetEpoch: 0, modules: {} };
+}
+
+function syncDirectToActiveStudentProfile(st) {
+  // Yeni sekmede bağımsız açıldığında dahi aktif kuran5_profil_<no> profilini güncel tut
+  try {
+    const activeNo = localStorage.getItem(ACTIVE_STUDENT_KEY);
+    if (!activeNo) return;
+    const pKey = PROFILE_PREFIX + String(activeNo).trim();
+    const raw = localStorage.getItem(pKey);
+    if (!raw) return;
+    const prof = JSON.parse(raw);
+    if (!prof || typeof prof !== 'object') return;
+    if (!prof.items) prof.items = {};
+    if (!prof.items[MOD_ID]) {
+      prof.items[MOD_ID] = { visits: 1, seconds: 0, audioPlays: 0, interactions: 0, tamirCount: 0, done: false, lastAccess: null };
+    }
+    const nowStr = new Date().toLocaleString('tr-TR');
+    prof.items[MOD_ID].lastAccess = nowStr;
+    if (st.completed) prof.items[MOD_ID].done = true;
+
+    if (!prof.lockState) prof.lockState = { modules: {} };
+    if (!prof.lockState.modules) prof.lockState.modules = {};
+    prof.lockState.modules[MOD_ID] = {
+      completed: st.completed,
+      percent: st.percent,
+      missing: st.missing,
+      title: MOD_TITLE,
+      updatedAt: nowStr,
+      ts: Date.now()
+    };
+
+    if (!prof.moduleStorage) prof.moduleStorage = {};
+    const sRaw = localStorage.getItem(STATE_KEY);
+    const mRaw = localStorage.getItem(MISTAKES_KEY);
+    if (sRaw !== null) prof.moduleStorage[STATE_KEY] = sRaw;
+    if (mRaw !== null) prof.moduleStorage[MISTAKES_KEY] = mRaw;
+    prof.lastSavedAt = nowStr;
+
+    localStorage.setItem(pKey, JSON.stringify(prof));
+  } catch (e) {}
+}
+
+function renderStatusBar(st) {
+  const bar = document.getElementById('k5LockStatusBar');
+  const txt = document.getElementById('statusBannerText');
+  const fill = document.getElementById('overallProgFill');
+  const pctEl = document.getElementById('overallProgPct');
+
+  bar.classList.toggle('done', st.completed);
+  fill.style.width = st.percent + '%';
+  pctEl.textContent = '%' + st.percent;
+
+  if (st.completed) {
+    txt.innerHTML = '🏆 <strong>Tamamlandı (✅)!</strong> 4 sekmenin tamamında ≥%80 başarı sağladın — profiline kaydedildi!';
+  } else {
+    txt.innerHTML = `🎯 <strong>${st.doneTabs} / 4 sekme tamamlandı</strong> — Her sekmede ≥%80 başarıya ulaşınca modül <strong>Tamamlandı (✅)</strong> olur.`;
+  }
+}
+
+function syncCompletion(isInitial) {
+  const st = evaluateCompletion();
+  renderStatusBar(st);
+
+  try {
+    const store = readLockStore();
+    store.modules[MOD_ID] = {
+      completed: st.completed,
+      percent: st.percent,
+      missing: st.missing,
+      title: MOD_TITLE,
+      updatedAt: new Date().toLocaleString('tr-TR')
+    };
+    localStorage.setItem(LOCK_KEY, JSON.stringify(store));
+  } catch (e) {}
+
+  // İframe dışındaysa doğrudan aktif öğrenci profiline de yaz
+  if (window.parent === window) {
+    syncDirectToActiveStudentProfile(st);
+  }
+
+  try {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'kuran5_telemetry',
+        event: 'module_progress',
+        moduleId: MOD_ID,
+        title: MOD_TITLE,
+        completed: st.completed,
+        percent: st.percent,
+        missing: st.missing
+      }, '*');
+      if (st.completed && (!lastCompletedState || isInitial)) {
+        window.parent.postMessage({
+          type: 'kuran5_telemetry',
+          event: 'module_completed',
+          moduleId: MOD_ID,
+          title: MOD_TITLE,
+          completed: true,
+          percent: 100,
+          missing: []
+        }, '*');
+      }
+    }
+  } catch (e) {}
+
+  if (st.completed && !lastCompletedState && !isInitial && !toastShown) {
+    toastShown = true;
+    playSfx('win');
+    const toast = document.createElement('div');
+    toast.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#059669;color:#fff;padding:13px 22px;border-radius:14px;font-weight:800;font-size:14px;box-shadow:0 12px 30px rgba(5,150,105,0.42);z-index:9999;text-align:center;max-width:92vw;';
+    toast.textContent = '👑 Tebrikler! 4 sekmenin tamamında ≥%80 başarı sağladın — Okuma Kuralları Mikro-Atölyesi Tamamlandı (✅)!';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 4800);
+  }
+  lastCompletedState = st.completed;
+}
+
+function applyTeacherResetIfNeeded(forceEpoch) {
+  try {
+    const store = readLockStore();
+    const targetEpoch = typeof forceEpoch === 'number' ? forceEpoch : (store.resetEpoch || 0);
+    const myEpoch = parseInt(localStorage.getItem(MOD_RESET_KEY) || '0', 10) || 0;
+    if (targetEpoch > myEpoch) {
+      localStorage.setItem(MOD_RESET_KEY, String(targetEpoch));
+      localStorage.removeItem(STATE_KEY);
+      localStorage.removeItem(MISTAKES_KEY);
+      appState = defaultState();
+      mistakesStore = {};
+      repairSession = null;
+      lastCompletedState = false;
+      toastShown = false;
+      renderBadgesAndTabs();
+      startQuizTab(1);
+      quizSessions[2].started = false;
+      quizSessions[3].started = false;
+      t4Pos = 0; t4Revealed = 0; t4LastFeedback = null;
+      renderTab4();
+      renderRepairSection();
+    }
+  } catch (e) {}
+}
+
+window.addEventListener('message', function(ev) {
+  if (!ev.data || typeof ev.data !== 'object') return;
+  if (ev.data.type === 'kuran5_lock_reset') {
+    applyTeacherResetIfNeeded(ev.data.resetEpoch || Date.now());
+    syncCompletion(false);
+  } else if (ev.data.type === 'kuran5_lock_query') {
+    syncCompletion(true);
+  }
+});
+
+/* =========================================================
+   10. BAŞLATMA
+   ========================================================= */
+loadLocalData();
+applyTeacherResetIfNeeded();
+renderBadgesAndTabs();
+startQuizTab(1);
+renderTab4();
+renderRepairSection();
+syncCompletion(true);
+</script>
+</body>
+</html>

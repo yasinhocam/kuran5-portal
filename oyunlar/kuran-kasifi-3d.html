@@ -1,0 +1,2544 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="robots" content="noindex, nofollow">
+  <title>Kur'an Kaşifi 3D: 4 Dünya Büyük Macera (5. Sınıf)</title>
+  <!-- Arapça hareke, cezim, şedde, tenvin ve asar/çeker işaretlerinin net görünmesi için fontlar -->
+  <link rel="stylesheet" href="../fonts/kuran-font.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    /* =========================================================
+       1. TEMEL STİL VE 3D PİXAR ESİNTİLİ ARAYÜZ DEĞİŞKENLERİ
+       ========================================================= */
+    :root {
+      --gold: #facc15;
+      --gold-dark: #b45309;
+      --royal: #7e22ce;
+      --blue: #0284c7;
+      --green: #16a34a;
+      --danger: #dc2626;
+      --text-dark: #0f172a;
+      --ar-font: 'Scheherazade New', 'Amiri', 'Traditional Arabic', serif;
+      --arabic-font: 'Scheherazade New', 'Amiri', 'Traditional Arabic', serif;
+      --ui-font: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--ui-font);
+      background: #1b1f4b;
+      color: var(--text-dark);
+      touch-action: none;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 1;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 180;
+    }
+
+    /* Çevrimdışı Fallback Ekranı (Three.js yüklenemezse) */
+    #offline-fallback {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: linear-gradient(135deg, #1b1f4b, #3a2359);
+      color: #ffffff;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+    #offline-fallback .fb-card {
+      max-width: 520px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 3px solid #facc15;
+      border-radius: 24px;
+      padding: 28px;
+    }
+
+    /* =========================================================
+       2. ÜST HUD ÇUBUĞU, MİNİ PUSULA VE BİLDİRİM TOSTU
+       ========================================================= */
+    .hud-top {
+      position: fixed;
+      top: 10px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      z-index: 20;
+      pointer-events: none;
+      flex-wrap: wrap;
+    }
+    .hud-top > * { pointer-events: auto; }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: clamp(0.78rem, 1.35vw, 0.96rem);
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 2.5px solid rgba(255, 255, 255, 0.82);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.34);
+    }
+
+    .hud-pill.world-w1 { background: linear-gradient(135deg, #16a34a, #0284c7); border-color: #bbf7d0; }
+    .hud-pill.world-w2 { background: linear-gradient(135deg, #0284c7, #4f46e5); border-color: #bae6fd; }
+    .hud-pill.world-w3 { background: linear-gradient(135deg, #d97706, #b45309); border-color: #fef08a; }
+    .hud-pill.world-w4 { background: linear-gradient(135deg, #7e22ce, #4c1d95); border-color: #fde047; }
+    .hud-pill.key-unlocked { background: linear-gradient(135deg, #f59e0b, #ea580c); border-color: #fef08a; }
+    .hud-pill.key-locked { opacity: 0.78; }
+
+    .hud-btn {
+      position: relative;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 2.5px solid #fef08a;
+      background: rgba(255, 255, 255, 0.95);
+      color: #0f172a;
+      font-family: var(--ui-font);
+      font-weight: 900;
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.34);
+      transition: transform 0.1s ease;
+    }
+    .hud-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(15, 23, 42, 0.34); }
+
+    .badge-count {
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 999px;
+      display: none;
+    }
+    .badge-count.show { display: inline-block; }
+
+    /* Mini Pusula */
+    .compass-bar {
+      position: fixed;
+      top: 58px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(6px);
+      color: #fef08a;
+      border: 2px solid #facc15;
+      border-radius: 999px;
+      padding: 5px 16px;
+      font-weight: 900;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 18;
+      pointer-events: none;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+      white-space: nowrap;
+    }
+
+    #compass-arrow { display: inline-block; font-size: 1.05rem; transition: transform 0.1s linear; }
+
+    /* Bildirim Tostu */
+    .toast {
+      position: fixed;
+      top: 100px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.85);
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fef08a;
+      border: 3px solid #facc15;
+      padding: 9px 22px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: clamp(0.88rem, 1.6vw, 1.1rem);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      z-index: 160;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      text-align: center;
+      max-width: 92vw;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) scale(1); }
+
+    /* =========================================================
+       3. DOKUNMATİK / AKILLI TAHTA KONTROLLERİ
+       ========================================================= */
+    .joystick-zone {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.38);
+      border: 3px solid rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(4px);
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+
+    .joystick-knob {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fef08a, #f59e0b);
+      border: 3px solid #ffffff;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+
+    .action-btns {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      z-index: 25;
+    }
+
+    .act-btn {
+      border: 3px solid #ffffff;
+      border-radius: 999px;
+      color: #ffffff;
+      font-family: var(--ui-font);
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.42), 0 10px 20px rgba(0, 0, 0, 0.3);
+      transition: transform 0.1s ease;
+      touch-action: manipulation;
+    }
+    .act-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(15, 23, 42, 0.42); }
+
+    .btn-jump {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      font-size: 0.96rem;
+    }
+
+    .btn-interact {
+      padding: 12px 20px;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      font-size: 0.98rem;
+      display: none;
+      animation: pulseAct 0.8s infinite alternate;
+    }
+    .btn-interact.visible { display: inline-flex; align-items: center; gap: 6px; }
+
+    @keyframes pulseAct {
+      from { transform: scale(1); }
+      to   { transform: scale(1.06); }
+    }
+
+    .controls-hint {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.65);
+      color: #e2e8f0;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      z-index: 15;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    /* =========================================================
+       4. MODALLAR (HOŞGELDİN, SORU, DÜKKAN, REHBER, DEFTER, MEZUNİYET)
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(7px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 110;
+      padding: 10px;
+    }
+    .modal-backdrop.hidden { display: none; }
+
+    .modal-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 820px;
+      max-height: 94vh;
+      overflow-y: auto;
+      border-radius: 26px;
+      padding: clamp(16px, 2.5vw, 24px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      border: 4px solid #facc15;
+    }
+
+    .modal-title { text-align: center; font-size: clamp(1.3rem, 2.5vw, 1.88rem); font-weight: 900; color: #0f172a; margin-bottom: 4px; }
+    .modal-sub   { text-align: center; color: #64748b; font-weight: 700; font-size: 0.9rem; margin-bottom: 12px; }
+
+    .name-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .name-row label { font-weight: 900; font-size: 0.88rem; color: #334155; }
+    .name-input {
+      flex: 1;
+      min-width: 170px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      font-family: var(--ui-font);
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: #0f172a;
+      outline: none;
+    }
+    .name-input:focus { border-color: #7e22ce; }
+
+    /* 4 Dünya Seçim Kartları */
+    .worlds-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .world-card {
+      border-radius: 20px;
+      padding: 13px;
+      border: 3px solid #cbd5e1;
+      background: #f8fafc;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      text-align: left;
+      transition: transform 0.14s ease;
+    }
+    .world-card:hover { transform: translateY(-3px); }
+    .world-card.w1 { border-color: #22c55e; background: linear-gradient(160deg, #f0fdf4, #dcfce7); }
+    .world-card.w2 { border-color: #38bdf8; background: linear-gradient(160deg, #f0f9ff, #e0e7ff); }
+    .world-card.w3 { border-color: #f59e0b; background: linear-gradient(160deg, #fffbeb, #fef3c7); }
+    .world-card.w4 { border-color: #9333ea; background: linear-gradient(160deg, #faf5ff, #ede9fe); box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.28); }
+    .world-card.locked-world { opacity: 0.6; filter: grayscale(0.45); }
+    .world-card h3 { font-size: 1rem; font-weight: 900; color: #0f172a; }
+    .world-card p  { font-size: 0.78rem; font-weight: 700; color: #475569; line-height: 1.3; flex: 1; }
+    .world-stat {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: #0f172a;
+      align-self: flex-start;
+    }
+
+    .teacher-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #334155;
+    }
+
+    /* Soru Modalı (KOPYASIZ — HER ZAMAN TARAFSIZ BAŞLIK) */
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .neutral-chip {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 2px solid #7dd3fc;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+    .neutral-chip.boss-chip {
+      background: linear-gradient(135deg, #7e22ce, #4c1d95);
+      color: #fef08a;
+      border-color: #facc15;
+    }
+
+    .quiz-progress { font-weight: 900; font-size: 0.9rem; color: #b45309; }
+
+    .q-prompt {
+      font-size: clamp(1.04rem, 2.1vw, 1.32rem);
+      font-weight: 800;
+      color: #1e293b;
+      text-align: center;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+    .q-prompt strong { color: #dc2626; }
+
+    .arabic-display {
+      font-family: var(--arabic-font);
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: 2.55rem;
+      line-height: 2.2;
+      font-weight: 700;
+      color: #0f172a;
+      text-align: center;
+      margin: 2px 0 10px;
+      padding: 2px 10px;
+    }
+
+    .arabic-opt {
+      font-family: var(--arabic-font);
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: 2.1rem;
+      line-height: 1.85;
+      font-weight: 700;
+    }
+
+    .options-grid { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn {
+      position: relative;
+      width: 100%;
+      min-height: 56px;
+      border: none;
+      border-radius: 16px;
+      padding: 8px 48px 8px 18px;
+      color: #ffffff;
+      font-family: var(--ui-font);
+      font-size: clamp(1.02rem, 1.9vw, 1.32rem);
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 60%, #0369a1 100%);
+      box-shadow: 0 5px 0 #0c4a6e;
+      transition: transform 0.1s ease;
+    }
+    .opt-btn:active:not(.locked) { transform: translateY(3px); box-shadow: 0 2px 0 #0c4a6e; }
+    .opt-btn.correct-flash { background: linear-gradient(180deg, #22c55e, #16a34a) !important; box-shadow: 0 5px 0 #15803d !important; }
+    .opt-btn.wrong-flash   { background: linear-gradient(180deg, #ef4444, #b91c1c) !important; box-shadow: 0 5px 0 #7f1d1d !important; }
+    .opt-btn.locked { pointer-events: none; opacity: 0.82; }
+
+    .key-badge {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.26);
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rule-box {
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: #fef2f2;
+      border: 2.5px solid #fca5a5;
+      color: #991b1b;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .rule-box.show { display: block; }
+
+    /* Kostüm Dükkanı */
+    .shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .shop-item {
+      background: #f8fafc;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .shop-item.equipped { border-color: #16a34a; background: #f0fdf4; }
+    .shop-icon { font-size: 2.1rem; }
+    .shop-name { font-weight: 900; font-size: 0.9rem; color: #0f172a; }
+    .shop-btn {
+      width: 100%;
+      padding: 7px 10px;
+      border: none;
+      border-radius: 12px;
+      font-family: var(--ui-font);
+      font-weight: 900;
+      font-size: 0.82rem;
+      cursor: pointer;
+      color: #ffffff;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+    }
+    .shop-btn.equip { background: linear-gradient(135deg, #0284c7, #0369a1); }
+    .shop-btn.on    { background: linear-gradient(135deg, #16a34a, #15803d); }
+
+    /* 4 Sekmeli Kural Rehberi */
+    .tab-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    .tab-btn {
+      padding: 8px 6px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      font-family: var(--ui-font);
+      font-weight: 900;
+      font-size: 0.82rem;
+      color: #334155;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: #7e22ce; border-color: #6b21a8; color: #ffffff; }
+
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 9px; margin-bottom: 12px; }
+    .guide-card { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+    .guide-card h4 { font-size: 0.9rem; font-weight: 900; color: #6b21a8; }
+    .guide-desc { font-size: 0.8rem; font-weight: 700; color: #475569; line-height: 1.32; }
+    .guide-ex { font-family: var(--arabic-font); direction: rtl; font-size: 1.48rem; font-weight: 700; color: #0f172a; background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 9px; padding: 2px 8px; text-align: center; }
+
+    .note-item {
+      background: #fefce8;
+      border: 1.5px solid #fde047;
+      border-radius: 12px;
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Mezuniyet Sertifikası */
+    .cert-card {
+      background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%);
+      border: 4px double #d97706;
+      border-radius: 22px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      text-align: center;
+      box-shadow: inset 0 0 24px rgba(250, 204, 21, 0.35);
+    }
+    .cert-title { font-size: 1.25rem; font-weight: 900; color: #92400e; letter-spacing: 0.6px; }
+    .cert-name  { font-size: 1.75rem; font-weight: 900; color: #4c1d95; margin: 6px 0; }
+    .cert-desc  { font-size: 0.9rem; font-weight: 800; color: #475569; }
+
+    .grad-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .grad-box {
+      background: #ffffff;
+      border: 2px solid #fde047;
+      border-radius: 14px;
+      padding: 9px 6px;
+      text-align: center;
+    }
+    .grad-box strong { display: block; font-size: 1.18rem; color: #7e22ce; }
+    .grad-box span   { font-size: 0.74rem; font-weight: 800; color: #475569; }
+
+    .primary-cta {
+      width: 100%;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #ffffff;
+      font-family: var(--ui-font);
+      font-size: 1.06rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #15803d;
+    }
+    .primary-cta:active { transform: translateY(3px); box-shadow: 0 2px 0 #15803d; }
+
+    .secondary-cta {
+      width: 100%;
+      padding: 10px 16px;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 16px;
+      background: #f1f5f9;
+      color: #334155;
+      font-family: var(--ui-font);
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .mini-btn { background: #fee2e2; color: #b91c1c; border: none; border-radius: 999px; padding: 5px 12px; font-weight: 800; font-size: 0.78rem; cursor: pointer; }
+
+    @media (max-width: 720px) {
+      .worlds-grid { grid-template-columns: 1fr; }
+      .tab-row, .grad-stats { grid-template-columns: repeat(2, 1fr); }
+      .controls-hint, .key-badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Çevrimdışı Fallback -->
+  <div id="offline-fallback">
+    <div class="fb-card">
+      <div style="font-size:3rem; margin-bottom:8px;">📡</div>
+      <h2 style="margin-bottom:8px;">3D Grafik Motoru Yüklenemedi</h2>
+      <p style="font-size:0.95rem; line-height:1.5; color:#cbd5e1;">
+        Bu oyun Three.js 3D kütüphanesini kullanır. Lütfen internet bağlantınızı kontrol edip sayfayı yenileyin.
+      </p>
+    </div>
+  </div>
+
+  <!-- ÜST HUD -->
+  <div class="hud-top">
+    <div class="hud-group">
+      <span class="hud-pill world-w4" id="hud-world">🏰 4. Dünya: Dev Kale</span>
+      <span class="hud-pill" id="hud-cages">🐻 0 / 4</span>
+      <span class="hud-pill" id="hud-coins">🪙 0</span>
+      <span class="hud-pill key-locked" id="hud-key">👑 Kilitli</span>
+    </div>
+    <div class="hud-group">
+      <button class="hud-btn" id="btn-worlds">🗺️ Dünya Değiştir</button>
+      <button class="hud-btn" id="btn-shop">🎒 Dükkan</button>
+      <button class="hud-btn" id="btn-guide">📋 Rehber</button>
+      <button class="hud-btn" id="btn-notebook">📒 Defter <span class="badge-count" id="nb-badge">0</span></button>
+      <button class="hud-btn" id="btn-sound" title="Ses">🔊</button>
+    </div>
+  </div>
+
+  <!-- MİNİ PUSULA -->
+  <div class="compass-bar" id="compass-bar">
+    <span id="compass-arrow">🧭</span>
+    <span id="compass-text">Hedef aranıyor...</span>
+  </div>
+
+  <!-- BİLDİRİM TOSTU -->
+  <div class="toast" id="toast">🎉 Harika!</div>
+
+  <!-- DOKUNMATİK KONTROLLER -->
+  <div class="joystick-zone" id="joystick-zone">
+    <div class="joystick-knob" id="joystick-knob"></div>
+  </div>
+
+  <div class="action-btns">
+    <button type="button" class="act-btn btn-interact" id="btn-interact">🔑 AÇ / KONUŞ</button>
+    <button type="button" class="act-btn btn-jump" id="btn-jump">⬆️ Zıpla</button>
+  </div>
+
+  <div class="controls-hint">WASD / Ok Tuşları: Yürü • Boşluk: Zıpla • E / Enter: Etkileşim • Fare Sürükle: Kamerayı Döndür</div>
+
+  <!-- =========================================================
+       MODAL 1: HOŞ GELDİN & 4 DÜNYA SEÇİM EKRANI
+       ========================================================= -->
+  <div class="modal-backdrop" id="start-modal">
+    <div class="modal-card">
+      <h1 class="modal-title">🏰 Kur'an Kaşifi 3D: 4 Dünya Büyük Macera</h1>
+      <p class="modal-sub">5. Sınıf Kur'an-ı Kerim Okuma Kuralları • 3D Açık Dünya Keşif Oyunu</p>
+
+      <div class="name-row">
+        <label for="inp-name">🐻 Kaşif Adın:</label>
+        <input type="text" id="inp-name" class="name-input" value="Kur'an Kaşifi" maxlength="24" />
+      </div>
+
+      <div class="worlds-grid">
+        <button type="button" class="world-card w1" id="pick-w1">
+          <h3>🌿 1. Dünya: Yeşil Köy</h3>
+          <p>İnce, kalın, peltek, ayrı yazılan harfler ve harfin konumu.</p>
+          <span class="world-stat" id="stat-w1">🐻 0/4 • ⚔️ Altın Muhafız</span>
+        </button>
+
+        <button type="button" class="world-card w2" id="pick-w2">
+          <h3>❄️ 2. Dünya: Karlı Vadi</h3>
+          <p>Üstün (e/a), Esre (i/ı), Ötre (ü/u), Cezim ve Şedde.</p>
+          <span class="world-stat" id="stat-w2">🐻 0/4 • ❄️ Buz Muhafızı</span>
+        </button>
+
+        <button type="button" class="world-card w3" id="pick-w3">
+          <h3>🏜️ 3. Dünya: Altın Çöl</h3>
+          <p>Med harfleri (ا و ي), Asar/Çeker, Tenvin, Med ve Kasr.</p>
+          <span class="world-stat" id="stat-w3">🐻 0/4 • ☀️ Çöl Muhafızı</span>
+        </button>
+
+        <button type="button" class="world-card w4" id="pick-w4">
+          <h3>🏰 4. Dünya: Dev Kale (Büyük Final) ⭐</h3>
+          <p>Lafzatullah, Zamir, Hurûf-u Mukattaa ve Büyük Karma Final!</p>
+          <span class="world-stat" id="stat-w4">🐻 0/4 • 👑 Büyük Muhafız</span>
+        </button>
+      </div>
+
+      <div class="teacher-bar">
+        <label style="display:flex; align-items:center; gap:7px; cursor:pointer;">
+          <input type="checkbox" id="chk-teacher" checked style="width:17px; height:17px; accent-color:#7e22ce;" />
+          <span>🔓 Öğretmen Modu: Tüm Dünyaları Aç</span>
+        </label>
+        <button type="button" class="mini-btn" id="btn-reset">🗑️ İlerlemeyi Sıfırla</button>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <button type="button" class="secondary-cta" id="btn-start-guide">📋 Kural Rehberi</button>
+        <button type="button" class="primary-cta" id="btn-play-castle" style="background:linear-gradient(135deg,#9333ea,#6b21a8); box-shadow:0 5px 0 #4c1d95;">🏰 Dev Kale'de Başla!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: KOPYASIZ SORU PENCERESİ
+       ========================================================= -->
+  <div class="modal-backdrop hidden" id="quiz-modal" style="z-index:125;">
+    <div class="modal-card" style="max-width:630px;">
+      <div class="quiz-top">
+        <!-- ÖNEMLİ: Konu başlığı asla kopya vermez -->
+        <span class="neutral-chip" id="quiz-badge">📖 Kur'an Okuma Kuralları</span>
+        <span class="quiz-progress" id="quiz-progress">Soru 1 / 3 • ❤️❤️❤️</span>
+      </div>
+      <div class="q-prompt" id="q-prompt">Soru yükleniyor...</div>
+      <div class="arabic-display" id="q-arabic"></div>
+      <div class="options-grid" id="q-options">
+        <button class="opt-btn" data-idx="0"><span class="opt-label">-</span><span class="key-badge">1</span></button>
+        <button class="opt-btn" data-idx="1"><span class="opt-label">-</span><span class="key-badge">2</span></button>
+        <button class="opt-btn" data-idx="2"><span class="opt-label">-</span><span class="key-badge">3</span></button>
+      </div>
+      <div class="rule-box" id="q-rule-box"></div>
+      <button type="button" class="secondary-cta" id="btn-quiz-next" style="display:none; margin-top:10px;">➡️ Devam Et</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: KOSTÜM DÜKKANI (7 ADET 3D AKSESUAR)
+       ========================================================= -->
+  <div class="modal-backdrop hidden" id="shop-modal" style="z-index:130;">
+    <div class="modal-card">
+      <h2 class="modal-title">🎒 Kostüm Dükkanı</h2>
+      <p class="modal-sub" id="shop-coins-txt">Toplam Altının: 🪙 0</p>
+      <div class="shop-grid" id="shop-grid"></div>
+      <button type="button" class="primary-cta" id="btn-close-shop">✅ Sahaya Dön</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 4: 📋 KURAL REHBERİ (4 SEKMELİ ÖZET)
+       ========================================================= -->
+  <div class="modal-backdrop hidden" id="guide-modal" style="z-index:135;">
+    <div class="modal-card">
+      <h2 class="modal-title">📋 Kural Rehberi (5. Sınıf)</h2>
+      <p class="modal-sub">Tüm 4 dünyanın Kur'an-ı Kerim okuma kuralları özeti</p>
+
+      <div class="tab-row">
+        <button type="button" class="tab-btn" id="tab-w1">🌿 1. Dünya</button>
+        <button type="button" class="tab-btn" id="tab-w2">❄️ 2. Dünya</button>
+        <button type="button" class="tab-btn" id="tab-w3">🏜️ 3. Dünya</button>
+        <button type="button" class="tab-btn active" id="tab-w4">🏰 4. Dünya</button>
+      </div>
+
+      <div id="panel-w1" style="display:none;">
+        <div class="guide-grid">
+          <div class="guide-card">
+            <h4>Kalın Harfler (7 Harf)</h4>
+            <div class="guide-desc">Üstünde <b>"a"</b>, esrede <b>"ı"</b>, ötrede <b>"u"</b> sesiyle kalın okunur.</div>
+            <div class="guide-ex">خ ص ض ط ظ غ ق</div>
+          </div>
+          <div class="guide-card">
+            <h4>Peltek Harfler (3 Harf)</h4>
+            <div class="guide-desc">Dil ucu ön dişlere değdirilerek okunur. <b>ظ</b> hem kalın hem peltektir.</div>
+            <div class="guide-ex">ث - ذ - ظ</div>
+          </div>
+          <div class="guide-card">
+            <h4>Ayrı Yazılan Harfler (6 Harf)</h4>
+            <div class="guide-desc">Kendinden sonraki harfe birleşmeyen harflerdir.</div>
+            <div class="guide-ex">ا د ذ ر ز و</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-w2" style="display:none;">
+        <div class="guide-grid">
+          <div class="guide-card">
+            <h4>İnce &amp; Kalın Hareke Uyumu</h4>
+            <div class="guide-desc"><b>Üstün:</b> İnce "e" / Kalın "a" • <b>Esre:</b> İnce "i" / Kalın "ı" • <b>Ötre:</b> İnce "ü" / Kalın "u".</div>
+            <div class="guide-ex">كَ (ke) • قَ (ka) • سُ (sü) • قُ (ku)</div>
+          </div>
+          <div class="guide-card">
+            <h4>Cezim ( ْ ) ve Şedde ( ّ )</h4>
+            <div class="guide-desc"><b>Cezim:</b> Harfi önceki harfe bağlar. <b>Şedde:</b> Harfi iki kez okutur.</div>
+            <div class="guide-ex">قَدْ • مِنْهُمْ • رَبِّ • إِنَّ</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-w3" style="display:none;">
+        <div class="guide-grid">
+          <div class="guide-card">
+            <h4>Med Harfleri &amp; Asar/Çeker</h4>
+            <div class="guide-desc"><b>Med (ا و ي):</b> Harekesiz gelip 1 elif uzatır. <b>Asar ( ٰ ، ٖ ، ٗ ):</b> 1 elif uzatır.</div>
+            <div class="guide-ex">قَالَ • يَقُولُ • هٰذَا • بِهٖ</div>
+          </div>
+          <div class="guide-card">
+            <h4>Tenvin &amp; Med-Kasr</h4>
+            <div class="guide-desc"><b>Tenvin:</b> İnce -en/-in/-ün, kalın -an/-ın/-un. <b>Kasr:</b> Kısa okumak (أَنَا = e-ne).</div>
+            <div class="guide-ex">كِتَابًا • صِرَاطًا • أَنَا • أُولٰئِكَ</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-w4">
+        <div class="guide-grid">
+          <div class="guide-card">
+            <h4>1. Lafzatullah'ın Okunuşu (اللّٰه)</h4>
+            <div class="guide-desc">Önceki harf <b>üstün veya ötre</b> ise <b>kalın</b> (vallâhü), <b>esre</b> ise <b>ince</b> (billâhi) okunur.</div>
+            <div class="guide-ex">وَاللّٰهُ • رَسُولُ اللّٰهِ • بِسْمِ اللّٰهِ</div>
+          </div>
+          <div class="guide-card">
+            <h4>2. Zamir (ـهُ / ـهِ) Kuralı</h4>
+            <div class="guide-desc">Önceki harf <b>harekeli</b> ise uzar (لَهُ = le-hû); <b>cezimli veya medli</b> ise uzamaz (مِنْهُ, ف۪يهِ).</div>
+            <div class="guide-ex">لَهُ • بِه۪ • مِنْهُ • ف۪يهِ • عَلَيْهِ</div>
+          </div>
+          <div class="guide-card">
+            <h4>3. Hurûf-u Mukattaa</h4>
+            <div class="guide-desc">Sure başlarındaki kesik harflerdir; <b>kendi harf isimleriyle</b> uzatılarak okunur.</div>
+            <div class="guide-ex">الم • يس • طه • حم • ق • ن</div>
+          </div>
+          <div class="guide-card">
+            <h4>4. Büyük Karma Final</h4>
+            <div class="guide-desc">5. sınıf boyunca öğrenilen tüm kuralların bir arada uygulandığı final soruları!</div>
+            <div class="guide-ex">اَلْحَمْدُ لِلّٰهِ • كِتَابُهُ • كهيعص</div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="primary-cta" id="btn-close-guide">✅ Anladım, Kapat</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 5: 📒 KAŞİF DEFTERİ & 🔄 YANLIŞLARIMLA KISA ANTRENMAN
+       ========================================================= -->
+  <div class="modal-backdrop hidden" id="notebook-modal" style="z-index:136;">
+    <div class="modal-card">
+      <h2 class="modal-title">📒 Kaşif Defteri</h2>
+      <p class="modal-sub">Yanlış yaptığın sorular burada toplanır; antrenmanla hepsini doğru bilip defteri temizle!</p>
+      <div id="notes-list" style="display:flex; flex-direction:column; gap:8px; max-height:290px; overflow-y:auto; margin-bottom:12px;"></div>
+      <button type="button" class="primary-cta" id="btn-start-drill" style="display:none; background:linear-gradient(135deg,#f59e0b,#ea580c); box-shadow:0 5px 0 #c2410c; margin-bottom:8px;">🔄 Yanlışlarımla Kısa Antrenman</button>
+      <button type="button" class="secondary-cta" id="btn-close-notebook">✅ Kapat</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 6: BÖLÜM ZAFERİ & 🎓 MEZUNİYET SERTİFİKASI
+       ========================================================= -->
+  <div class="modal-backdrop hidden" id="victory-modal" style="z-index:145;">
+    <div class="modal-card" style="max-width:640px; text-align:center;">
+      <div id="vic-regular">
+        <div style="font-size:3.5rem; margin-bottom:6px;">🏆</div>
+        <h2 class="modal-title" id="vic-title">Bölüm Tamamlandı!</h2>
+        <p class="modal-sub" id="vic-sub" style="font-size:0.98rem; color:#334155;"></p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <button type="button" class="secondary-cta" id="btn-vic-stay">🗺️ Keşfe Devam Et</button>
+          <button type="button" class="primary-cta" id="btn-vic-next">➡️ Sonraki Dünya</button>
+        </div>
+      </div>
+
+      <!-- 🎓 5. SINIF KUR'AN KAŞİFİ MEZUNİYET EKRANI -->
+      <div id="vic-graduation" style="display:none;">
+        <div class="cert-card">
+          <div style="font-size:2.8rem; margin-bottom:4px;">🎓👑🏆</div>
+          <div class="cert-title">5. SINIF KUR'AN KAŞİFİ MEZUNİYET SERTİFİKASI</div>
+          <div class="cert-name" id="cert-student-name">Kur'an Kaşifi</div>
+          <div class="cert-desc">
+            4. Dünya: Dev Kale'deki Büyük Kale Muhafızı'nı yenerek <b>Kur'an Kaşifi Tacı</b>'nı kazandı ve 5. Sınıf Kur'an Okuma Kuralları macerasını başarıyla tamamladı!
+          </div>
+          <div class="grad-stats">
+            <div class="grad-box"><strong id="g-bears">0 / 16</strong><span>🐻 Kurtarılan Ayı</span></div>
+            <div class="grad-box"><strong id="g-bosses">0 / 4</strong><span>⚔️ Muhafız</span></div>
+            <div class="grad-box"><strong id="g-coins">🪙 0</strong><span>Toplam Altın</span></div>
+            <div class="grad-box"><strong id="g-acc">%100</strong><span>🎯 İsabet</span></div>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <button type="button" class="secondary-cta" id="btn-grad-stay">🏰 Kalede Gez</button>
+          <button type="button" class="primary-cta" id="btn-grad-worlds">🗺️ Dünya Seçimi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       1. WEB AUDIO API SES MOTORU (ÇEVRİMDIŞI)
+       ========================================================= */
+    const SoundFX = (() => {
+      let ctx = null, enabled = true;
+      function ensure() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+      }
+      function tone(f, d, t = 'sine', off = 0, v = 0.14) {
+        if (!enabled) return;
+        ensure();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator(), g = ctx.createGain(), now = ctx.currentTime + off;
+          osc.type = t; osc.frequency.setValueAtTime(f, now);
+          g.gain.setValueAtTime(v, now); g.gain.exponentialRampToValueAtTime(0.001, now + d);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now); osc.stop(now + d);
+        } catch (e) {}
+      }
+      return {
+        toggle() { enabled = !enabled; return enabled; },
+        coin()    { tone(987.7, 0.08, 'sine', 0, 0.14); tone(1318.5, 0.18, 'sine', 0.06, 0.15); },
+        jump()    { tone(260, 0.12, 'triangle', 0, 0.12); tone(460, 0.14, 'triangle', 0.05, 0.1); },
+        correct() { tone(587.3, 0.09, 'triangle', 0, 0.15); tone(880, 0.16, 'triangle', 0.07, 0.16); },
+        wrong()   { tone(210, 0.16, 'sawtooth', 0, 0.13); tone(145, 0.22, 'sawtooth', 0.1, 0.12); },
+        cage()    { [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.14, 'triangle', i * 0.07, 0.18)); },
+        portal()  { tone(392, 0.16, 'sine', 0, 0.16); tone(784, 0.28, 'triangle', 0.12, 0.18); },
+        win()     { [523, 659, 784, 1046, 784, 1046].forEach((f, i) => tone(f, i === 5 ? 0.45 : 0.12, 'triangle', i * 0.12, 0.2)); },
+        grad()    { [523, 659, 784, 1046, 1174, 1318, 1567].forEach((f, i) => tone(f, i === 6 ? 0.6 : 0.12, 'triangle', i * 0.11, 0.22)); }
+      };
+    })();
+
+    /* =========================================================
+       2. PEDAGOJİK SORU HAVUZLARI (KESİN İNCE/KALIN UYUMLU)
+          W1: 24 Soru | W2: 24 Soru | W3: 24 Soru | W4: 54 Soru
+       ========================================================= */
+    const WORLD1_QUESTIONS = [
+      { id: 'w1_1',  prompt: 'Bu harfin okunuş özelliği nedir?', arabic: 'ق', opts: ['Kalın', 'İnce', 'Peltek'], ans: 'Kalın', rule: 'ق (Kaf) kalın harftir; üstünde "a", esrede "ı", ötrede "u" okunur.' },
+      { id: 'w1_2',  prompt: 'Bu harfin okunuş özelliği nedir?', arabic: 'ص', opts: ['Kalın', 'İnce', 'Peltek'], ans: 'Kalın', rule: 'ص (Sad) kalın harftir.' },
+      { id: 'w1_3',  prompt: 'Bu harfin okunuş özelliği nedir?', arabic: 'ط', opts: ['Kalın', 'İnce', 'Peltek'], ans: 'Kalın', rule: 'ط (Tı) kalın harftir.' },
+      { id: 'w1_4',  prompt: 'Bu harfin okunuş özelliği nedir?', arabic: 'ض', opts: ['Kalın', 'İnce', 'Peltek'], ans: 'Kalın', rule: 'ض (Dad) kalın harftir.' },
+      { id: 'w1_5',  prompt: 'Bu harfin okunuş özelliği nedir?', arabic: 'خ', opts: ['Kalın', 'İnce', 'Peltek'], ans: 'Kalın', rule: 'خ (Hı) kalın harftir.' },
+      { id: 'w1_6',  prompt: 'Bu harfin okunuş özelliği nedir?', arabic: 'غ', opts: ['Kalın', 'İnce', 'Peltek'], ans: 'Kalın', rule: 'غ (Gayn) kalın harftir.' },
+      { id: 'w1_7',  prompt: 'Bu harfin okunuş özelliği nedir?', arabic: 'ظ', opts: ['Kalın ve Peltek', 'İnce ve Peltek', 'Sadece İnce'], ans: 'Kalın ve Peltek', rule: 'ظ (Zı) hem kalın hem peltek okunan tek harftir.' },
+      { id: 'w1_8',  prompt: 'Bu harfin okunuş özelliği nedir?', arabic: 'ث', opts: ['İnce ve Peltek', 'Kalın', 'Kalın ve Peltek'], ans: 'İnce ve Peltek', rule: 'ث (Se) ince ve peltek bir harftir.' },
+      { id: 'w1_9',  prompt: 'Bu harfin okunuş özelliği nedir?', arabic: 'ذ', opts: ['İnce ve Peltek', 'Kalın', 'Kalın ve Peltek'], ans: 'İnce ve Peltek', rule: 'ذ (Zel) ince ve peltek bir harftir.' },
+      { id: 'w1_10', prompt: 'Hangisi <strong>PELTEK</strong> harftir?', arabic: '', opts: ['ث', 'س', 'ص'], ans: 'ث', arOpts: true, rule: 'Peltek harfler 3 tanedir: ث - ذ - ظ.' },
+      { id: 'w1_11', prompt: 'Hangisi <strong>PELTEK</strong> harftir?', arabic: '', opts: ['ذ', 'ز', 'د'], ans: 'ذ', arOpts: true, rule: 'ذ (Zel) dil ucu ön dişlere değdirilerek peltek okunur.' },
+      { id: 'w1_12', prompt: 'Hangisi <strong>KALIN</strong> harftir?', arabic: '', opts: ['ق', 'ك', 'ت'], ans: 'ق', arOpts: true, rule: 'Kalın harfler 7 tanedir: خ ص ض ط ظ غ ق.' },
+      { id: 'w1_13', prompt: 'Hangisi <strong>İNCE</strong> harftir?', arabic: '', opts: ['س', 'ص', 'ط'], ans: 'س', arOpts: true, rule: 'س (Sin) ince harftir; ص ve ط kalındır.' },
+      { id: 'w1_14', prompt: 'Hangisi kendinden sonraki harfe <strong>BİRLEŞMEZ</strong>?', arabic: '', opts: ['د', 'ب', 'م'], ans: 'د', arOpts: true, rule: 'Ayrı yazılan 6 harf vardır: ا د ذ ر ز و.' },
+      { id: 'w1_15', prompt: 'Hangisi kendinden sonraki harfe <strong>BİRLEŞMEZ</strong>?', arabic: '', opts: ['و', 'ل', 'ن'], ans: 'و', arOpts: true, rule: 'و (Vav) kendinden sonraki harfe birleşmez.' },
+      { id: 'w1_16', prompt: 'Hangisi kendinden sonraki harfe <strong>BİRLEŞMEZ</strong>?', arabic: '', opts: ['ر', 'ع', 'ف'], ans: 'ر', arOpts: true, rule: 'ر (Ra) kendinden sonraki harfe birleşmez.' },
+      { id: 'w1_17', prompt: 'Hangisi kendinden sonraki harfe <strong>BİRLEŞMEZ</strong>?', arabic: '', opts: ['ز', 'س', 'ك'], ans: 'ز', arOpts: true, rule: 'ز (Ze) ayrı yazılan 6 harften biridir.' },
+      { id: 'w1_18', prompt: 'Hangisi kendinden sonraki harfe <strong>BİRLEŞİR</strong>?', arabic: '', opts: ['س', 'د', 'ر'], ans: 'س', arOpts: true, rule: 'س harfi hem sağdan hem soldan birleşir.' },
+      { id: 'w1_19', prompt: 'Bu kelimede kaç tane <strong>ayrı yazılan</strong> harf vardır?', arabic: 'دَارٌ', opts: ['3', '2', '1'], ans: '3', rule: 'دَارٌ kelimesindeki د، ا، ر harflerinin 3\'ü de ayrı yazılır.' },
+      { id: 'w1_20', prompt: 'Bu kelimede kaç tane <strong>ayrı yazılan</strong> harf vardır?', arabic: 'رَسُولٌ', opts: ['2', '1', '3'], ans: '2', rule: 'رَسُولٌ kelimesinde ر ve و (2 tane) ayrı yazılan harftir.' },
+      { id: 'w1_21', prompt: 'Bu kelimenin <strong>başındaki</strong> harf hangisidir?', arabic: 'كَتَبَ', opts: ['ك', 'ل', 'د'], ans: 'ك', arOpts: true, rule: 'ك (Kef) harfi kelime başında bu şekli alır.' },
+      { id: 'w1_22', prompt: 'Bu kelimenin <strong>ortasındaki</strong> harf hangisidir?', arabic: 'يَعْلَمُ', opts: ['ع', 'غ', 'ف'], ans: 'ع', arOpts: true, rule: 'Noktasız ve ortada kapalı üçgen gibi yazılan harf ع (Ayn) harfidir.' },
+      { id: 'w1_23', prompt: 'Bu kelimenin <strong>sonundaki</strong> harf hangisidir?', arabic: 'فَتَحَ', opts: ['ح', 'خ', 'ج'], ans: 'ح', arOpts: true, rule: 'Noktasız olan ح (Ha) harfidir.' },
+      { id: 'w1_24', prompt: 'Kendinden sonraki harfe birleşmeyen harfler kaç tanedir?', arabic: '', opts: ['6 harf', '5 harf', '7 harf'], ans: '6 harf', rule: 'Toplam 6 tanedir: ا د ذ ر ز و.' }
+    ];
+
+    const WORLD2_QUESTIONS = [
+      { id: 'w2_1',  prompt: 'Bu harfin harekesiyle doğru okunuşu hangisidir?', arabic: 'كَ', opts: ['ke', 'ka', 'ki'], ans: 'ke', rule: 'ك ince harftir; üstünde "e" sesiyle "ke" okunur.' },
+      { id: 'w2_2',  prompt: 'Bu harfin harekesiyle doğru okunuşu hangisidir?', arabic: 'قَ', opts: ['ka', 'ke', 'kı'], ans: 'ka', rule: 'ق kalın harftir; üstünde "a" sesiyle "ka" okunur.' },
+      { id: 'w2_3',  prompt: 'Bu harfin harekesiyle doğru okunuşu hangisidir?', arabic: 'صِ', opts: ['sı', 'si', 'sa'], ans: 'sı', rule: 'ص kalın harftir; esrede "ı" sesiyle "sı" okunur.' },
+      { id: 'w2_4',  prompt: 'Bu harfin harekesiyle doğru okunuşu hangisidir?', arabic: 'قُ', opts: ['ku', 'kü', 'kı'], ans: 'ku', rule: 'ق kalın harftir; ötrede "u" sesiyle "ku" okunur.' },
+      { id: 'w2_5',  prompt: 'Bu harfin harekesiyle doğru okunuşu hangisidir?', arabic: 'سُ', opts: ['sü', 'su', 'si'], ans: 'sü', rule: 'س ince harftir; ötrede "ü" sesiyle "sü" okunur.' },
+      { id: 'w2_6',  prompt: 'Bu harfin harekesiyle doğru okunuşu hangisidir?', arabic: 'رِ', opts: ['ri', 'rı', 'ra'], ans: 'ri', rule: 'ر harfi esre harekesinde ince okunur: "ri".' },
+      { id: 'w2_7',  prompt: 'Bu harfin harekesiyle doğru okunuşu hangisidir?', arabic: 'طَ', opts: ['ta', 'te', 'tı'], ans: 'ta', rule: 'ط kalın harftir; üstünde "a" sesiyle "ta" okunur.' },
+      { id: 'w2_8',  prompt: 'Bu harfin harekesiyle doğru okunuşu hangisidir?', arabic: 'عَ', opts: ['e', 'a', 'i'], ans: 'e', rule: 'ع ince harftir; üstün harekesinde "e" sesiyle okunur.' },
+      { id: 'w2_9',  prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'كُتِبَ', opts: ['kü-ti-be', 'ku-ti-be', 'kü-tı-ba'], ans: 'kü-ti-be', rule: 'ك، ت، ب ince harftir: ötrede "ü", esrede "i", üstünde "e".' },
+      { id: 'w2_10', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'خَلَقَ', opts: ['ha-le-ka', 'he-le-ke', 'ha-la-ka'], ans: 'ha-le-ka', rule: 'خ ve ق kalın ("ha", "ka"), ل ince ("le"): "ha-le-ka".' },
+      { id: 'w2_11', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'عَلِمَ', opts: ['e-li-me', 'a-li-me', 'e-lı-ma'], ans: 'e-li-me', rule: 'ع، ل، م ince harftir: "e-li-me" okunur.' },
+      { id: 'w2_12', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'فَتَحَ', opts: ['fe-te-he', 'fa-ta-ha', 'fe-te-ha'], ans: 'fe-te-he', rule: 'ف، ت، ح ince harftir; üstünde "e" ile "fe-te-he" okunur.' },
+      { id: 'w2_13', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'نَصَرَ', opts: ['ne-sa-ra', 'na-sa-ra', 'ne-se-re'], ans: 'ne-sa-ra', rule: 'ن ince ("ne"), ص ve üstünlü ر kalın ("sa", "ra"): "ne-sa-ra".' },
+      { id: 'w2_14', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'رُسُلُ', opts: ['ru-sü-lü', 'rü-sü-lü', 'ru-su-lu'], ans: 'ru-sü-lü', rule: 'Ötreli ر kalın ("ru"), س ve ل ince ("sü", "lü"): "ru-sü-lü".' },
+      { id: 'w2_15', prompt: 'Üzerine geldiği harfi <strong>iki kere</strong> okutan işaret hangisidir?', arabic: '', opts: ['Şedde ( ّ )', 'Cezim ( ْ )', 'Esre ( ِ )'], ans: 'Şedde ( ّ )', rule: 'Şedde, harfi önce cezimli sonra harekeli olarak iki kez okutur.' },
+      { id: 'w2_16', prompt: 'Harfi harekesiz bırakıp önceki harfe bağlayan işaret hangisidir?', arabic: '', opts: ['Cezim ( ْ )', 'Şedde ( ّ )', 'Ötre ( ُ )'], ans: 'Cezim ( ْ )', rule: 'Cezim ( ْ ) harfi harekesiz bırakır ve önceki harfe bağlar.' },
+      { id: 'w2_17', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'قَدْ', opts: ['kad', 'ked', 'kud'], ans: 'kad', rule: 'ق kalın harftir, üstünde "a" alır: "kad".' },
+      { id: 'w2_18', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'أَلَمْ', opts: ['e-lem', 'a-lam', 'e-lam'], ans: 'e-lem', rule: 'أ، ل، م ince harftir; cezimle "e-lem" okunur.' },
+      { id: 'w2_19', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'مِنْهُمْ', opts: ['min-hüm', 'min-hum', 'mın-hum'], ans: 'min-hüm', rule: 'ه ince harftir, ötrede "ü" sesiyle "min-hüm" okunur.' },
+      { id: 'w2_20', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'رَبِّ', opts: ['rab-bi', 'reb-bi', 'ra-bi'], ans: 'rab-bi', rule: 'Üstünlü ر kalın ("ra"), şeddeli ب iki kez okunur: "rab-bi".' },
+      { id: 'w2_21', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'إِنَّ', opts: ['in-ne', 'i-ne', 'in-na'], ans: 'in-ne', rule: 'ن ince harftir; şedde ve üstünle "in-ne" okunur.' },
+      { id: 'w2_22', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'ثُمَّ', opts: ['süm-me', 'sum-me', 'süm-ma'], ans: 'süm-me', rule: 'ث ve م ince harftir; ötrede "ü", üstünde "e": "süm-me".' },
+      { id: 'w2_23', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'كُلُّ', opts: ['kül-lü', 'kul-lu', 'kü-lü'], ans: 'kül-lü', rule: 'ك ve ل ince harftir; ötrede "ü" ile "kül-lü" okunur.' },
+      { id: 'w2_24', prompt: 'Hangi kelimede <strong>Şedde ( ّ )</strong> işareti vardır?', arabic: '', opts: ['تَبَّتْ', 'قَدْ', 'مِنْ'], ans: 'تَبَّتْ', arOpts: true, rule: 'تَبَّتْ kelimesinde ب harfinin üzerinde şedde ( ّ ) vardır.' }
+    ];
+
+    const WORLD3_QUESTIONS = [
+      { id: 'w3_1',  prompt: 'Med (uzatma) harfleri hangileridir?', arabic: '', opts: ['ا - و - ي', 'ب - ت - ث', 'د - ر - ز'], ans: 'ا - و - ي', arOpts: true, rule: 'Med harfleri 3 tanedir: Elif (ا), Vav (و) ve Ya (ي).' },
+      { id: 'w3_2',  prompt: 'Hangi kelimede <strong>Med (uzatma)</strong> harfi vardır?', arabic: '', opts: ['قَالَ', 'وَلَدَ', 'كَتَبَ'], ans: 'قَالَ', arOpts: true, rule: 'قَالَ kelimesinde harekesiz Elif (ا) üstünü 1 elif uzatır.' },
+      { id: 'w3_3',  prompt: 'Hangi kelimede <strong>Med (uzatma)</strong> harfi vardır?', arabic: '', opts: ['يَقُولُ', 'وَجَدَ', 'يَدُ'], ans: 'يَقُولُ', arOpts: true, rule: 'يَقُولُ kelimesinde harekesiz Vav (و) ötreyi uzatır.' },
+      { id: 'w3_4',  prompt: 'Hangi kelimede <strong>Med (uzatma)</strong> harfi vardır?', arabic: '', opts: ['قِيلَ', 'يَوْمَ', 'عَلِمَ'], ans: 'قِيلَ', arOpts: true, rule: 'قِيلَ kelimesinde harekesiz Ya (ي) esreyi uzatır.' },
+      { id: 'w3_5',  prompt: 'Hangi kelimede <strong>Med harfi YOKTUR</strong>? (Dikkat!)', arabic: '', opts: ['وَعَدَ', 'قَالَ', 'نُورٌ'], ans: 'وَعَدَ', arOpts: true, rule: 'وَعَدَ kelimesindeki و harekeli olduğu için med yapmaz.' },
+      { id: 'w3_6',  prompt: 'Hangi kelimede <strong>Med harfi YOKTUR</strong>? (Dikkat!)', arabic: '', opts: ['يَوْمَ', 'قِيلَ', 'سَمِيعٌ'], ans: 'يَوْمَ', arOpts: true, rule: 'يَوْمَ kelimesinde ي harekeli, و cezimli olduğu için med yapmaz.' },
+      { id: 'w3_7',  prompt: 'Harfin üzerindeki dik üstün olan <strong>Asar / Çeker ( ٰ )</strong> ne yapar?', arabic: 'هٰذَا', opts: ['Harfi 1 elif uzatır', 'Harfi iki kere okutur', 'Harfi kısaltır'], ans: 'Harfi 1 elif uzatır', rule: 'Dik üstün (asar/çeker) işareti Elif (ا) gibi 1 elif uzatır.' },
+      { id: 'w3_8',  prompt: 'Asar (çeker) işaretli bu kelimenin doğru okunuşu hangisidir?', arabic: 'هٰذَا', opts: ['hâ-zâ', 'he-ze', 'hî-zî'], ans: 'hâ-zâ', rule: 'هٰذَا kelimesinde ه üzerinde asar ( ٰ ) olduğu için "hâ-zâ" uzatılır.' },
+      { id: 'w3_9',  prompt: 'Asar (çeker) işaretli bu kelimenin doğru okunuşu hangisidir?', arabic: 'ذٰلِكَ', opts: ['zâ-li-ke', 'ze-li-ke', 'zî-li-ke'], ans: 'zâ-li-ke', rule: 'ذٰلِكَ kelimesinde ذ harfi çeker ile uzatılır: "zâ-li-ke".' },
+      { id: 'w3_10', prompt: 'Asar (çeker) işaretli bu kelimenin doğru okunuşu hangisidir?', arabic: 'رَحْمٰنِ', opts: ['rah-mâ-ni', 'reh-me-ni', 'rah-me-nı'], ans: 'rah-mâ-ni', rule: 'Üstünlü ر kalın ("rah"), م çeker ile uzar ("mâ"), ن ince ("ni").' },
+      { id: 'w3_11', prompt: 'Harfin altındaki <strong>esre çeker ( ٖ )</strong> harfi nasıl okutur?', arabic: 'بِهٖ', opts: ['Uzatılarak (bi-hî)', 'Kısa (bi-hi)', 'Kalın (bı-hı)'], ans: 'Uzatılarak (bi-hî)', rule: 'Esre çeker ( ٖ ), Ya (ي) med harfi gibi 1 elif uzatır: "bi-hî".' },
+      { id: 'w3_12', prompt: 'Harfin üzerindeki <strong>ötre çeker ( ٗ )</strong> harfi nasıl okutur?', arabic: 'لَهٗ', opts: ['Uzatılarak (le-hû)', 'Kısa (le-hü)', 'Kalın (la-hu)'], ans: 'Uzatılarak (le-hû)', rule: 'Ötre çeker ( ٗ ), Vav (و) med harfi gibi 1 elif uzatır: "le-hû".' },
+      { id: 'w3_13', prompt: 'Kelime sonuna <strong>"n"</strong> sesi ekleyen çift harekelere ne denir?', arabic: '', opts: ['Tenvin', 'Cezim', 'Şedde'], ans: 'Tenvin', rule: 'İki üstün ( ً ), iki esre ( ٍ ) ve iki ötre ( ٌ ) tenvindir.' },
+      { id: 'w3_14', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'كِتَابًا', opts: ['ki-tâ-ben', 'ki-tâ-ban', 'kı-tâ-ban'], ans: 'ki-tâ-ben', rule: 'ب ince harftir; iki üstünde "-en" ile "ki-tâ-ben" okunur.' },
+      { id: 'w3_15', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'صِرَاطًا', opts: ['sı-râ-tan', 'si-râ-ten', 'sı-râ-ten'], ans: 'sı-râ-tan', rule: 'ص ve ط kalın harftir; iki üstünde "-an" ile "sı-râ-tan" okunur.' },
+      { id: 'w3_16', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'مُسْلِمٌ', opts: ['müs-li-mün', 'mus-li-mun', 'müs-li-mun'], ans: 'müs-li-mün', rule: 'م، س، ل ince harftir; iki ötrede "-ün" ile "müs-li-mün" okunur.' },
+      { id: 'w3_17', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'خَبِيرٌ', opts: ['ha-bî-run', 'he-bî-rün', 'ha-bî-rün'], ans: 'ha-bî-run', rule: 'خ kalın ("ha"), ötreli ر kalın ("run"): "ha-bî-run".' },
+      { id: 'w3_18', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'رِزْقًا', opts: ['riz-kan', 'rız-kan', 'riz-ken'], ans: 'riz-kan', rule: 'Esreli ر ince ("ri"), ق kalın ("kan"): "riz-kan".' },
+      { id: 'w3_19', prompt: 'Kur\'an-ı Kerim\'de <strong>مَدْ (Med)</strong> işareti ne anlama gelir?', arabic: 'مَدْ', opts: ['Uzatılarak okunur', 'Kısa okunur', 'Durulur'], ans: 'Uzatılarak okunur', rule: 'مَدْ (Med) işareti, o yerin uzatılarak okunacağını gösterir.' },
+      { id: 'w3_20', prompt: 'Kur\'an-ı Kerim\'de <strong>قَصْر (Kasr)</strong> işareti ne anlama gelir?', arabic: 'قَصْر', opts: ['Uzatılmadan kısa okunur', '4 elif uzatılır', 'Şeddeli okunur'], ans: 'Uzatılmadan kısa okunur', rule: 'قَصْر (Kasr) işareti, uzatmadan kısa okumayı gösterir.' },
+      { id: 'w3_21', prompt: 'Sonunda elif bulunmasına rağmen geçerken <strong>kasr (kısa)</strong> okunan kelime hangisidir?', arabic: '', opts: ['أَنَا', 'قَالَ', 'هٰذَا'], ans: 'أَنَا', arOpts: true, rule: 'أَنَا kelimesi geçerken sonundaki elif uzatılmadan "e-ne" diye kısa okunur.' },
+      { id: 'w3_22', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'أُولٰئِكَ', opts: ['ü-lâ-i-ke', 'û-lâ-i-ke', 'u-lâ-i-ka'], ans: 'ü-lâ-i-ke', rule: 'أُولٰئِكَ kelimesinde baştaki و uzatılmaz: "ü-lâ-i-ke".' },
+      { id: 'w3_23', prompt: 'Harflerin üzerinde bulunan dalgalı <strong>( ~ )</strong> işareti neyi gösterir?', arabic: 'جَاءَ', opts: ['Daha fazla uzatmayı (Med)', 'Kısa okumayı (Kasr)', 'Durmayı'], ans: 'Daha fazla uzatmayı (Med)', rule: 'Dalgalı med işareti ( ~ ) o hecenin normalden daha uzun okunacağını gösterir.' },
+      { id: 'w3_24', prompt: 'Med ve Kasr kavramları birbirinin nesidir?', arabic: '', opts: ['Zıt anlamlısıdır (Uzatma - Kısaltma)', 'Eş anlamlısıdır', 'Aynı harekedir'], ans: 'Zıt anlamlısıdır (Uzatma - Kısaltma)', rule: 'Med uzatarak okumak, Kasr ise uzatmadan kısa okumak demektir.' }
+    ];
+
+    /* 4. DÜNYA: DEV KALE (BÜYÜK FİNAL) — 54 SORU */
+    const WORLD4_QUESTIONS = [
+      // Lafzatullah (14 Soru)
+      { id: 'w4_1',  prompt: 'Lafzatullah (اللّٰه) kelimesinden önceki harf <strong>üstün veya ötre</strong> olursa nasıl okunur?', arabic: '', opts: ['Kalın okunur', 'İnce okunur', 'Kısa okunur'], ans: 'Kalın okunur', rule: 'Lafzatullah\'tan önceki harfin harekesi üstün veya ötre ise kalın okunur.' },
+      { id: 'w4_2',  prompt: 'Lafzatullah (اللّٰه) kelimesinden önceki harf <strong>esre</strong> olursa nasıl okunur?', arabic: '', opts: ['İnce okunur', 'Kalın okunur', 'Peltek okunur'], ans: 'İnce okunur', rule: 'Lafzatullah\'tan önceki harfin harekesi esre ise ince okunur.' },
+      { id: 'w4_3',  prompt: 'Bu ifadede Lafzatullah nasıl okunur?', arabic: 'وَاللّٰهُ', opts: ['Kalın', 'İnce', 'Kısa'], ans: 'Kalın', rule: 'Önceki harf (وَ) üstünlü olduğu için Lafzatullah kalın okunur.' },
+      { id: 'w4_4',  prompt: 'Bu ifadede Lafzatullah nasıl okunur?', arabic: 'رَسُولُ اللّٰهِ', opts: ['Kalın', 'İnce', 'Kısa'], ans: 'Kalın', rule: 'Önceki harf (لُ) ötreli olduğu için Lafzatullah kalın okunur.' },
+      { id: 'w4_5',  prompt: 'Bu ifadede Lafzatullah nasıl okunur?', arabic: 'نَصْرُ اللّٰهِ', opts: ['Kalın', 'İnce', 'Kısa'], ans: 'Kalın', rule: 'Önceki harf (رُ) ötreli olduğu için Lafzatullah kalın okunur.' },
+      { id: 'w4_6',  prompt: 'Bu ifadede Lafzatullah nasıl okunur?', arabic: 'قَالَ اللّٰهُ', opts: ['Kalın', 'İnce', 'Kısa'], ans: 'Kalın', rule: 'Önceki harf (لَ) üstünlü olduğu için Lafzatullah kalın okunur.' },
+      { id: 'w4_7',  prompt: 'Bu ifadede Lafzatullah nasıl okunur?', arabic: 'عَبْدُ اللّٰهِ', opts: ['Kalın', 'İnce', 'Kısa'], ans: 'Kalın', rule: 'Önceki harf (دُ) ötreli olduğu için Lafzatullah kalın okunur.' },
+      { id: 'w4_8',  prompt: 'Başlangıçta tek başına okunan bu kelimede Lafzatullah nasıl okunur?', arabic: 'اَللّٰهُ', opts: ['Kalın', 'İnce', 'Kısa'], ans: 'Kalın', rule: 'اَللّٰهُ kelimesi üstün harekeli elifle başladığı için kalın okunur.' },
+      { id: 'w4_9',  prompt: 'Bu ifadede Lafzatullah nasıl okunur?', arabic: 'بِسْمِ اللّٰهِ', opts: ['İnce', 'Kalın', 'Kısa'], ans: 'İnce', rule: 'Önceki harf (مِ) esreli olduğu için Lafzatullah ince okunur.' },
+      { id: 'w4_10', prompt: 'Bu ifadede Lafzatullah nasıl okunur?', arabic: 'لِلّٰهِ', opts: ['İnce', 'Kalın', 'Kısa'], ans: 'İnce', rule: 'Önceki harf (لِ) esreli olduğu için Lafzatullah ince okunur.' },
+      { id: 'w4_11', prompt: 'Bu ifadede Lafzatullah nasıl okunur?', arabic: 'ف۪ي د۪ينِ اللّٰهِ', opts: ['İnce', 'Kalın', 'Kısa'], ans: 'İnce', rule: 'Önceki harf (نِ) esreli olduğu için Lafzatullah ince okunur.' },
+      { id: 'w4_12', prompt: 'Bu ifadede Lafzatullah nasıl okunur?', arabic: 'مِنْ عِنْدِ اللّٰهِ', opts: ['İnce', 'Kalın', 'Kısa'], ans: 'İnce', rule: 'Önceki harf (دِ) esreli olduğu için Lafzatullah ince okunur.' },
+      { id: 'w4_13', prompt: 'Bu ifadede Lafzatullah nasıl okunur?', arabic: 'بِاِذْنِ اللّٰهِ', opts: ['İnce', 'Kalın', 'Kısa'], ans: 'İnce', rule: 'Önceki harf (نِ) esreli olduğu için Lafzatullah ince okunur.' },
+      { id: 'w4_14', prompt: 'Bu ifadede Lafzatullah nasıl okunur?', arabic: 'اَلْحَمْدُ لِلّٰهِ', opts: ['İnce', 'Kalın', 'Kısa'], ans: 'İnce', rule: 'لِلّٰهِ kelimesinde önceki harf (لِ) esreli olduğu için ince okunur.' },
+
+      // Zamir (14 Soru)
+      { id: 'w4_15', prompt: 'Kelime sonundaki zamir (هُ / هِ) ne zaman <strong>uzatılarak</strong> okunur?', arabic: '', opts: ['Önceki harf harekeli ise', 'Önceki harf cezimli ise', 'Önceki harf med harfi ise'], ans: 'Önceki harf harekeli ise', rule: 'Zamir (هُ/هِ), kendinden önceki harf harekeli ise uzatılarak okunur.' },
+      { id: 'w4_16', prompt: 'Bu kelimedeki zamir (هُ) nasıl okunur?', arabic: 'لَهُ', opts: ['Uzatılarak (le-hû)', 'Uzatılmadan (le-hü)', 'Kalın (la-hu)'], ans: 'Uzatılarak (le-hû)', rule: 'لَهُ kelimesinde zamirden önceki harf (لَ) harekeli olduğu için uzatılır.' },
+      { id: 'w4_17', prompt: 'Bu kelimedeki zamir (هِ) nasıl okunur?', arabic: 'بِه۪', opts: ['Uzatılarak (bi-hî)', 'Uzatılmadan (bi-hi)', 'Kalın (bı-hı)'], ans: 'Uzatılarak (bi-hî)', rule: 'بِه۪ kelimesinde zamirden önceki harf (بِ) harekeli olduğu için uzatılır.' },
+      { id: 'w4_18', prompt: 'Bu kelimedeki zamir (هُ) nasıl okunur?', arabic: 'رَبُّهُ', opts: ['Uzatılarak (rab-bü-hû)', 'Uzatılmadan (rab-bü-hü)', 'Kısa (rab-bu)'], ans: 'Uzatılarak (rab-bü-hû)', rule: 'Zamirden önceki harf (بُّ) harekeli olduğu için zamir uzatılır.' },
+      { id: 'w4_19', prompt: 'Bu kelimedeki zamir (هُ) nasıl okunur?', arabic: 'كِتَابُهُ', opts: ['Uzatılarak (ki-tâ-bü-hû)', 'Uzatılmadan (ki-tâ-bü-hü)', 'Kalın (kı-tâ-bu-hu)'], ans: 'Uzatılarak (ki-tâ-bü-hû)', rule: 'كِتَابُهُ kelimesinde zamirden önceki بُ harekeli olduğu için uzatılır.' },
+      { id: 'w4_20', prompt: 'Bu kelimedeki zamir (هُ) nasıl okunur?', arabic: 'عَبْدُهُ', opts: ['Uzatılarak (eb-dü-hû)', 'Uzatılmadan (eb-dü-hü)', 'Kalın (ab-du-hu)'], ans: 'Uzatılarak (eb-dü-hû)', rule: 'عَبْدُهُ kelimesinde zamirden önceki دُ harekeli olduğu için uzatılır.' },
+      { id: 'w4_21', prompt: 'Bu kelimedeki zamir (هُ) nasıl okunur?', arabic: 'مَالُهُ', opts: ['Uzatılarak (mâ-lü-hû)', 'Uzatılmadan (mâ-lü-hü)', 'Kısa (ma-lu)'], ans: 'Uzatılarak (mâ-lü-hû)', rule: 'مَالُهُ kelimesinde zamirden önceki لُ harekeli olduğu için uzatılır.' },
+      { id: 'w4_22', prompt: 'Bu kelimedeki zamir (هُ) nasıl okunur?', arabic: 'اِنَّهُ', opts: ['Uzatılarak (in-ne-hû)', 'Uzatılmadan (in-ne-hü)', 'Kalın (ın-na-hu)'], ans: 'Uzatılarak (in-ne-hû)', rule: 'اِنَّهُ kelimesinde zamirden önceki نَّ harekeli olduğu için uzatılır.' },
+      { id: 'w4_23', prompt: 'Bu kelimedeki zamir (هِ) nasıl okunur?', arabic: 'ف۪يهِ', opts: ['Uzatılmadan (fî-hi)', 'Uzatılarak (fî-hî)', 'Kalın (fî-hı)'], ans: 'Uzatılmadan (fî-hi)', rule: 'ف۪يهِ kelimesinde zamirden önce med harfi (ي) olduğu için zamir uzatılmaz.' },
+      { id: 'w4_24', prompt: 'Bu kelimedeki zamir (هُ) nasıl okunur?', arabic: 'مِنْهُ', opts: ['Uzatılmadan (min-hü)', 'Uzatılarak (min-hû)', 'Kalın (mın-hu)'], ans: 'Uzatılmadan (min-hü)', rule: 'مِنْهُ kelimesinde önceki harf (نْ) cezimli olduğu için zamir uzatılmaz.' },
+      { id: 'w4_25', prompt: 'Bu kelimedeki zamir (هِ) nasıl okunur?', arabic: 'عَلَيْهِ', opts: ['Uzatılmadan (e-ley-hi)', 'Uzatılarak (e-ley-hî)', 'Kalın (a-lay-hı)'], ans: 'Uzatılmadan (e-ley-hi)', rule: 'عَلَيْهِ kelimesinde önceki harf (يْ) cezimli olduğu için zamir uzatılmaz.' },
+      { id: 'w4_26', prompt: 'Bu kelimedeki zamir (هُ) nasıl okunur?', arabic: 'عَنْهُ', opts: ['Uzatılmadan (en-hü)', 'Uzatılarak (en-hû)', 'Kalın (an-hu)'], ans: 'Uzatılmadan (en-hü)', rule: 'عَنْهُ kelimesinde önceki harf (نْ) cezimli olduğu için zamir uzatılmaz.' },
+      { id: 'w4_27', prompt: 'Bu kelimedeki zamir (هِ) nasıl okunur?', arabic: 'اِلَيْهِ', opts: ['Uzatılmadan (i-ley-hi)', 'Uzatılarak (i-ley-hî)', 'Kalın (ı-lay-hı)'], ans: 'Uzatılmadan (i-ley-hi)', rule: 'اِلَيْهِ kelimesinde önceki harf (يْ) cezimli olduğu için zamir uzatılmaz.' },
+      { id: 'w4_28', prompt: 'Bu kelimedeki zamir (هُ) nasıl okunur?', arabic: 'اَخُوهُ', opts: ['Uzatılmadan (e-hû-hü)', 'Uzatılarak (e-hû-hû)', 'Kalın (a-hu-hu)'], ans: 'Uzatılmadan (e-hû-hü)', rule: 'اَخُوهُ kelimesinde zamirden önce med harfi (و) olduğu için zamir uzatılmaz.' },
+
+      // Hurûf-u Mukattaa (12 Soru)
+      { id: 'w4_29', prompt: 'Bu Hurûf-u Mukattaa\'nın doğru okunuşu hangisidir?', arabic: 'الم', opts: ['Elif - Lâm - Mîm', 'E-le-me', 'El-mü'], ans: 'Elif - Lâm - Mîm', rule: 'الم harfleri kendi isimleriyle "Elif - Lâm - Mîm" şeklinde okunur.' },
+      { id: 'w4_30', prompt: 'Bu Hurûf-u Mukattaa\'nın doğru okunuşu hangisidir?', arabic: 'يس', opts: ['Yâ - Sîn', 'Ye-se', 'Yü-sü'], ans: 'Yâ - Sîn', rule: 'يس (Yasin suresi başı) "Yâ - Sîn" şeklinde okunur.' },
+      { id: 'w4_31', prompt: 'Bu Hurûf-u Mukattaa\'nın doğru okunuşu hangisidir?', arabic: 'طه', opts: ['Tâ - Hâ', 'Te-he', 'Tu-hü'], ans: 'Tâ - Hâ', rule: 'طه (Taha suresi başı) "Tâ - Hâ" şeklinde okunur.' },
+      { id: 'w4_32', prompt: 'Bu Hurûf-u Mukattaa\'nın doğru okunuşu hangisidir?', arabic: 'حم', opts: ['Hâ - Mîm', 'He-me', 'Ha-mü'], ans: 'Hâ - Mîm', rule: 'حم harfleri "Hâ - Mîm" şeklinde okunur.' },
+      { id: 'w4_33', prompt: 'Bu Hurûf-u Mukattaa\'nın doğru okunuşu hangisidir?', arabic: 'ق', opts: ['Kâf', 'Ka', 'Kı'], ans: 'Kâf', rule: 'Kaf suresi başındaki ق harfi kendi ismiyle "Kâf" şeklinde uzatılarak okunur.' },
+      { id: 'w4_34', prompt: 'Bu Hurûf-u Mukattaa\'nın doğru okunuşu hangisidir?', arabic: 'ن', opts: ['Nûn', 'Ne', 'Ni'], ans: 'Nûn', rule: 'Kalem suresi başındaki ن harfi kendi ismiyle "Nûn" şeklinde uzatılarak okunur.' },
+      { id: 'w4_35', prompt: 'Bu Hurûf-u Mukattaa\'nın doğru okunuşu hangisidir?', arabic: 'ص', opts: ['Sâd', 'Sa', 'Sı'], ans: 'Sâd', rule: 'Sad suresi başındaki ص harfi kendi ismiyle "Sâd" şeklinde uzatılarak okunur.' },
+      { id: 'w4_36', prompt: 'Bu Hurûf-u Mukattaa\'nın doğru okunuşu hangisidir?', arabic: 'الر', opts: ['Elif - Lâm - Râ', 'E-le-ra', 'El-ru'], ans: 'Elif - Lâm - Râ', rule: 'الر harfleri kendi isimleriyle "Elif - Lâm - Râ" şeklinde okunur.' },
+      { id: 'w4_37', prompt: 'Bu Hurûf-u Mukattaa\'nın doğru okunuşu hangisidir?', arabic: 'طسم', opts: ['Tâ - Sîn - Mîm', 'Ta-se-me', 'Tı-si-mi'], ans: 'Tâ - Sîn - Mîm', rule: 'طسم harfleri "Tâ - Sîn - Mîm" şeklinde okunur.' },
+      { id: 'w4_38', prompt: 'Bu Hurûf-u Mukattaa\'nın doğru okunuşu hangisidir?', arabic: 'كهيعص', opts: ['Kâf - Hâ - Yâ - Ayn - Sâd', 'Kef - He - Ye - Sad', 'Kâf - Lâm - Mîm - Sâd'], ans: 'Kâf - Hâ - Yâ - Ayn - Sâd', rule: 'Meryem suresi başındaki كهيعص "Kâf - Hâ - Yâ - Ayn - Sâd" şeklinde okunur.' },
+      { id: 'w4_39', prompt: 'Bu Hurûf-u Mukattaa\'nın doğru okunuşu hangisidir?', arabic: 'المص', opts: ['Elif - Lâm - Mîm - Sâd', 'Elif - Lâm - Sâd', 'E-le-me-sa'], ans: 'Elif - Lâm - Mîm - Sâd', rule: 'A\'raf suresi başındaki المص "Elif - Lâm - Mîm - Sâd" diye okunur.' },
+      { id: 'w4_40', prompt: 'Bu Hurûf-u Mukattaa\'nın doğru okunuşu hangisidir?', arabic: 'عسق', opts: ['Ayn - Sîn - Kâf', 'E-se-ka', 'Ayn - Sâd - Kâf'], ans: 'Ayn - Sîn - Kâf', rule: 'Şûrâ suresi başındaki عسق "Ayn - Sîn - Kâf" şeklinde okunur.' },
+
+      // Büyük Karma Final (14 Soru)
+      { id: 'w4_41', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'فَتَحَ', opts: ['fe-te-he', 'fa-ta-ha', 'fe-te-ha'], ans: 'fe-te-he', rule: 'ف، ت، ح ince harftir; üstünde "e" sesiyle "fe-te-he" okunur.' },
+      { id: 'w4_42', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'خَلَقَ', opts: ['ha-le-ka', 'he-le-ke', 'ha-la-ka'], ans: 'ha-le-ka', rule: 'خ ve ق kalın ("ha", "ka"), ل ince ("le"): "ha-le-ka".' },
+      { id: 'w4_43', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'كُتِبَ', opts: ['kü-ti-be', 'ku-ti-be', 'kü-tı-ba'], ans: 'kü-ti-be', rule: 'ك، ت، ب ince harftir; ötrede "ü", esrede "i", üstünde "e": "kü-ti-be".' },
+      { id: 'w4_44', prompt: 'Bu harfin harekesiyle doğru okunuşu hangisidir?', arabic: 'قُ', opts: ['ku', 'kü', 'kı'], ans: 'ku', rule: 'ق kalın harftir; ötrede "u" sesiyle "ku" okunur.' },
+      { id: 'w4_45', prompt: 'Bu harfin harekesiyle doğru okunuşu hangisidir?', arabic: 'صِ', opts: ['sı', 'si', 'sa'], ans: 'sı', rule: 'ص kalın harftir; esrede "ı" sesiyle "sı" okunur.' },
+      { id: 'w4_46', prompt: 'Hangisi hem <strong>KALIN</strong> hem <strong>PELTEK</strong> harftir?', arabic: '', opts: ['ظ', 'ث', 'ق'], ans: 'ظ', arOpts: true, rule: 'ظ (Zı) hem kalın hem peltek okunan tek harftir.' },
+      { id: 'w4_47', prompt: 'Hangisi kendinden sonraki harfe <strong>BİRLEŞMEZ</strong>?', arabic: '', opts: ['ذ', 'س', 'م'], ans: 'ذ', arOpts: true, rule: 'Ayrı yazılan 6 harf: ا د ذ ر ز و.' },
+      { id: 'w4_48', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'رَبِّ', opts: ['rab-bi', 'reb-bi', 'ra-bi'], ans: 'rab-bi', rule: 'Üstünlü ر kalın ("ra"), şeddeli ب iki kez okunur: "rab-bi".' },
+      { id: 'w4_49', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'مُسْلِمٌ', opts: ['müs-li-mün', 'mus-li-mun', 'müs-li-mun'], ans: 'müs-li-mün', rule: 'م، س، ل ince harftir; iki ötrede "-ün" ile "müs-li-mün" okunur.' },
+      { id: 'w4_50', prompt: 'Hangi kelimede <strong>Med harfi YOKTUR</strong>?', arabic: '', opts: ['وَعَدَ', 'قَالَ', 'نُورٌ'], ans: 'وَعَدَ', arOpts: true, rule: 'وَعَدَ kelimesindeki و harekeli olduğu için med yapmaz.' },
+      { id: 'w4_51', prompt: 'Asar (çeker) işaretli bu kelimenin doğru okunuşu hangisidir?', arabic: 'هٰذَا', opts: ['hâ-zâ', 'he-ze', 'hî-zî'], ans: 'hâ-zâ', rule: 'هٰذَا kelimesinde ه üzerinde asar ( ٰ ) olduğu için "hâ-zâ" okunur.' },
+      { id: 'w4_52', prompt: 'Sonunda elif bulunmasına rağmen geçerken <strong>kasr (kısa)</strong> okunan kelime hangisidir?', arabic: '', opts: ['أَنَا', 'قَالَ', 'ذٰلِكَ'], ans: 'أَنَا', arOpts: true, rule: 'أَنَا kelimesi geçerken sonundaki elif uzatılmadan "e-ne" diye kısa okunur.' },
+      { id: 'w4_53', prompt: 'Hangisinde Lafzatullah <strong>İNCE</strong> okunur?', arabic: '', opts: ['بِسْمِ اللّٰهِ', 'قَالَ اللّٰهُ', 'وَاللّٰهُ'], ans: 'بِسْمِ اللّٰهِ', arOpts: true, rule: 'بِسْمِ اللّٰهِ ifadesinde önceki harf (مِ) esrelidir.' },
+      { id: 'w4_54', prompt: 'Hangi kelimede zamir <strong>uzatılmadan</strong> okunur?', arabic: '', opts: ['ف۪يهِ', 'لَهُ', 'رَبُّهُ'], ans: 'ف۪يهِ', arOpts: true, rule: 'ف۪يهِ kelimesinde zamirden önce med harfi (ي) olduğu için uzatılmaz.' }
+    ];
+
+    /* =========================================================
+       3. KALICI KAYIT (localStorage) & 7 ADET 3D KOSTÜM
+       ========================================================= */
+    const STORAGE_KEY = 'kuran_kasifi_3d_4dunya_v1';
+    const SHOP_ITEMS = [
+      { id: 'hat',      name: 'Kaşif Şapkası',       price: 15,  icon: '🎩' },
+      { id: 'glasses',  name: 'Yıldız Gözlük',       price: 25,  icon: '😎' },
+      { id: 'scarf',    name: 'Kış Atkısı',          price: 35,  icon: '🧣' },
+      { id: 'backpack', name: 'Hazine Sırt Çantası', price: 45,  icon: '🎒' },
+      { id: 'cape',     name: 'Kırmızı Pelerin',     price: 55,  icon: '🦸' },
+      { id: 'shield',   name: 'Şövalye Kalkanı',     price: 65,  icon: '🛡️' },
+      { id: 'crown',    name: 'Kur\'an Kaşifi Tacı', price: 100, icon: '👑' }
+    ];
+
+    function defaultSave() {
+      return {
+        name: "Kur'an Kaşifi",
+        coins: 0,
+        collectedCoins: [],
+        rescuedW1: [],
+        rescuedW2: [],
+        rescuedW3: [],
+        rescuedW4: [],
+        bossW1: false,
+        bossW2: false,
+        bossW3: false,
+        bossW4: false,
+        totalCorrect: 0,
+        totalWrong: 0,
+        teacherMode: true,
+        owned: [],
+        equipped: { hat: false, glasses: false, scarf: false, backpack: false, cape: false, shield: false, crown: false },
+        wrongs: []
+      };
+    }
+
+    function loadSave() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const def = defaultSave();
+          return { ...def, ...parsed, equipped: { ...def.equipped, ...(parsed.equipped || {}) } };
+        }
+      } catch (e) {}
+      return defaultSave();
+    }
+
+    let save = loadSave();
+    function persist() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(save)); } catch (e) {} }
+
+    /* =========================================================
+       4. THREE.JS 3D SAHNE, 4 DÜNYA VE KAŞİF AYI
+       ========================================================= */
+    let scene, camera, renderer, clock;
+    let worldGroup = null;
+    let bearGroup = null, bearParts = {}, bearAcc = {}, bearEyes = [];
+    let platforms = [], coins3D = [], cages3D = [], clouds3D = [];
+    let windmillBlades = null, crystalMonument = null, snowPoints = null, dustPoints = null;
+    let palmTrees = [], oasisWater = null;
+    let fireflyPoints = null, torchFlames = [], trophyCrownMesh = null, magicPlatforms = [];
+    let bossGroup = null, portalGlow = null;
+
+    let currentWorld = 4; // 4. Dünya: Dev Kale öne çıkarılır
+    let gamePaused = true;
+    let activeInteraction = null;
+
+    const SHOP_POS = { x: 14, z: 14 };
+    const BOSS_POS = { x: 0, z: -31 };
+    const PORTAL_POS = { x: 0, z: -37 };
+
+    const player = { x: 0, y: 0, z: 16, vy: 0, rotY: Math.PI, onGround: true, walkT: 0, jumpSquash: 0 };
+    const camState = { yaw: 0, pitch: 0.36, dist: 14.5, dragging: false, lastX: 0, lastY: 0 };
+    const keys = {};
+    const joy = { active: false, dx: 0, dy: 0, pid: null };
+
+    function initThree() {
+      if (typeof THREE === 'undefined') {
+        document.getElementById('offline-fallback').style.display = 'flex';
+        return;
+      }
+
+      const container = document.getElementById('canvas-container');
+      scene = new THREE.Scene();
+      clock = new THREE.Clock();
+
+      camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.2, 240);
+      renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      container.appendChild(renderer.domElement);
+
+      const hemi = new THREE.HemisphereLight(0xffffff, 0x334155, 0.78);
+      scene.add(hemi);
+
+      const dir = new THREE.DirectionalLight(0xfffbeb, 0.92);
+      dir.position.set(28, 46, 26);
+      dir.castShadow = true;
+      dir.shadow.mapSize.width = 1024;
+      dir.shadow.mapSize.height = 1024;
+      dir.shadow.camera.near = 5;
+      dir.shadow.camera.far = 140;
+      const d = 55;
+      dir.shadow.camera.left = -d; dir.shadow.camera.right = d;
+      dir.shadow.camera.top = d; dir.shadow.camera.bottom = -d;
+      scene.add(dir);
+
+      buildBear();
+      syncAccessories();
+      loadWorld(4);
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      renderer.domElement.addEventListener('pointerdown', (e) => {
+        camState.dragging = true;
+        camState.lastX = e.clientX;
+        camState.lastY = e.clientY;
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!camState.dragging) return;
+        const dx = e.clientX - camState.lastX;
+        const dy = e.clientY - camState.lastY;
+        camState.lastX = e.clientX;
+        camState.lastY = e.clientY;
+        camState.yaw -= dx * 0.0065;
+        camState.pitch = Math.max(0.18, Math.min(0.75, camState.pitch + dy * 0.004));
+      });
+      window.addEventListener('pointerup', () => { camState.dragging = false; });
+
+      animate();
+    }
+
+    /* 3D KAŞİF AYI & 7 CANLI AKSESUAR (🛡️ ŞÖVALYE KALKANI DAHİL) */
+    function buildBear() {
+      bearGroup = new THREE.Group();
+      const furMat   = new THREE.MeshLambertMaterial({ color: 0xb45309 });
+      const bellyMat = new THREE.MeshLambertMaterial({ color: 0xfde68a });
+      const darkMat  = new THREE.MeshLambertMaterial({ color: 0x1e293b });
+
+      const torso = new THREE.Mesh(new THREE.BoxGeometry(1.35, 1.45, 1.05), furMat);
+      torso.position.y = 1.35; torso.castShadow = true; bearGroup.add(torso);
+      const belly = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.95, 0.14), bellyMat);
+      belly.position.set(0, 1.28, 0.52); bearGroup.add(belly);
+
+      const head = new THREE.Mesh(new THREE.BoxGeometry(1.25, 1.15, 1.15), furMat);
+      head.position.y = 2.6; head.castShadow = true; bearGroup.add(head);
+      const snout = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.42, 0.32), bellyMat);
+      snout.position.set(0, 2.42, 0.65); bearGroup.add(snout);
+      const nose = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.16, 0.14), darkMat);
+      nose.position.set(0, 2.52, 0.82); bearGroup.add(nose);
+
+      bearEyes = [];
+      [-0.3, 0.3].forEach(ex => {
+        const eye = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.2, 0.1), darkMat);
+        eye.position.set(ex, 2.75, 0.58);
+        bearGroup.add(eye);
+        bearEyes.push(eye);
+      });
+      [-0.5, 0.5].forEach(ex => {
+        const ear = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.36, 0.24), furMat);
+        ear.position.set(ex, 3.24, 0); bearGroup.add(ear);
+      });
+
+      const armGeo = new THREE.BoxGeometry(0.38, 0.95, 0.38);
+      bearParts.armL = new THREE.Mesh(armGeo, furMat);
+      bearParts.armL.position.set(-0.88, 1.42, 0); bearParts.armL.castShadow = true; bearGroup.add(bearParts.armL);
+      bearParts.armR = new THREE.Mesh(armGeo, furMat);
+      bearParts.armR.position.set(0.88, 1.42, 0); bearParts.armR.castShadow = true; bearGroup.add(bearParts.armR);
+
+      const legGeo = new THREE.BoxGeometry(0.46, 0.72, 0.48);
+      bearParts.legL = new THREE.Mesh(legGeo, furMat);
+      bearParts.legL.position.set(-0.38, 0.36, 0); bearParts.legL.castShadow = true; bearGroup.add(bearParts.legL);
+      bearParts.legR = new THREE.Mesh(legGeo, furMat);
+      bearParts.legR.position.set(0.38, 0.36, 0); bearParts.legR.castShadow = true; bearGroup.add(bearParts.legR);
+
+      // 1. Kaşif Şapkası
+      const hatG = new THREE.Group();
+      const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.96, 0.96, 0.12, 16), new THREE.MeshLambertMaterial({ color: 0x78350f }));
+      const topH = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.68, 0.52, 16), new THREE.MeshLambertMaterial({ color: 0x92400e }));
+      topH.position.y = 0.28;
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(0.69, 0.69, 0.12, 16), new THREE.MeshLambertMaterial({ color: 0xfacc15 }));
+      band.position.y = 0.1;
+      hatG.add(brim, topH, band); hatG.position.y = 3.22; hatG.visible = false;
+      bearGroup.add(hatG); bearAcc.hat = hatG;
+
+      // 2. Yıldız Gözlük
+      const glG = new THREE.Group();
+      const gMat = new THREE.MeshPhongMaterial({ color: 0x38bdf8, shininess: 120 });
+      [-0.32, 0.32].forEach(gx => {
+        const lens = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.28, 0.1), gMat);
+        lens.position.set(gx, 2.75, 0.64); glG.add(lens);
+      });
+      const br = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.08, 0.1), new THREE.MeshLambertMaterial({ color: 0xfacc15 }));
+      br.position.set(0, 2.75, 0.64); glG.add(br); glG.visible = false;
+      bearGroup.add(glG); bearAcc.glasses = glG;
+
+      // 3. Kış Atkısı
+      const scG = new THREE.Group();
+      const scRing = new THREE.Mesh(new THREE.TorusGeometry(0.66, 0.17, 8, 18), new THREE.MeshLambertMaterial({ color: 0xdc2626 }));
+      scRing.rotation.x = Math.PI / 2; scRing.position.y = 2.02;
+      const scTail = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.72, 0.12), new THREE.MeshLambertMaterial({ color: 0xffffff }));
+      scTail.position.set(0.36, 1.66, 0.56); scTail.rotation.z = 0.16;
+      scG.add(scRing, scTail); scG.visible = false;
+      bearGroup.add(scG); bearAcc.scarf = scG;
+
+      // 4. Hazine Sırt Çantası
+      const bpG = new THREE.Group();
+      const bpMain = new THREE.Mesh(new THREE.BoxGeometry(1.04, 1.12, 0.58), new THREE.MeshLambertMaterial({ color: 0x92400e }));
+      bpMain.position.set(0, 1.38, -0.76); bpMain.castShadow = true;
+      const bpBuckle = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.24, 0.1), new THREE.MeshPhongMaterial({ color: 0xfacc15, shininess: 130 }));
+      bpBuckle.position.set(0, 1.48, -1.06);
+      bpG.add(bpMain, bpBuckle); bpG.visible = false;
+      bearGroup.add(bpG); bearAcc.backpack = bpG;
+
+      // 5. Kırmızı Pelerin
+      const cp = new THREE.Mesh(new THREE.BoxGeometry(1.32, 1.42, 0.1), new THREE.MeshLambertMaterial({ color: 0xdc2626 }));
+      cp.position.set(0, 1.35, -0.64); cp.rotation.x = 0.18; cp.visible = false;
+      bearGroup.add(cp); bearAcc.cape = cp;
+
+      // 6. 🛡️ Şövalye Kalkanı (Sol kolunda altın çerçeveli kraliyet mavisi 3D kalkan)
+      const shG = new THREE.Group();
+      const shDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.68, 0.14, 16), new THREE.MeshPhongMaterial({ color: 0x1d4ed8, shininess: 120 }));
+      shDisc.rotation.z = Math.PI / 2;
+      const shRim = new THREE.Mesh(new THREE.TorusGeometry(0.66, 0.09, 8, 16), new THREE.MeshPhongMaterial({ color: 0xfacc15, shininess: 140 }));
+      shRim.rotation.y = Math.PI / 2;
+      const shStar = new THREE.Mesh(new THREE.OctahedronGeometry(0.22, 0), new THREE.MeshPhongMaterial({ color: 0xfef08a, shininess: 140 }));
+      shStar.position.x = -0.09;
+      shG.add(shDisc, shRim, shStar);
+      shG.position.set(-1.14, 1.36, 0.16);
+      shG.visible = false;
+      bearGroup.add(shG); bearAcc.shield = shG;
+
+      // 7. 👑 Kur'an Kaşifi Tacı
+      const crG = new THREE.Group();
+      const crBase = new THREE.Mesh(new THREE.CylinderGeometry(0.54, 0.44, 0.36, 8), new THREE.MeshPhongMaterial({ color: 0xfacc15, shininess: 140 }));
+      const crGem = new THREE.Mesh(new THREE.OctahedronGeometry(0.16, 0), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+      crGem.position.set(0, 0.05, 0.48);
+      crG.add(crBase, crGem); crG.position.y = 3.45; crG.visible = false;
+      bearGroup.add(crG); bearAcc.crown = crG;
+
+      scene.add(bearGroup);
+    }
+
+    function syncAccessories() {
+      Object.keys(bearAcc).forEach(k => {
+        if (bearAcc[k]) bearAcc[k].visible = Boolean(save.equipped[k]);
+      });
+    }
+
+    function clearWorld() {
+      if (worldGroup) {
+        worldGroup.traverse(obj => {
+          if (obj.geometry) obj.geometry.dispose();
+          if (obj.material) {
+            if (Array.isArray(obj.material)) obj.material.forEach(m => m.dispose());
+            else obj.material.dispose();
+          }
+        });
+        scene.remove(worldGroup);
+      }
+      worldGroup = new THREE.Group();
+      scene.add(worldGroup);
+      platforms = []; coins3D = []; cages3D = []; clouds3D = [];
+      windmillBlades = null; crystalMonument = null; snowPoints = null; dustPoints = null;
+      palmTrees = []; oasisWater = null;
+      fireflyPoints = null; torchFlames = []; trophyCrownMesh = null; magicPlatforms = [];
+      bossGroup = null; portalGlow = null;
+    }
+
+    function addPlatform(x, z, w, h, d, color, isMagic = false) {
+      const mat = isMagic
+        ? new THREE.MeshPhongMaterial({ color, emissive: 0x581c87, shininess: 120 })
+        : new THREE.MeshLambertMaterial({ color });
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      mesh.position.set(x, h / 2, z);
+      mesh.receiveShadow = true; mesh.castShadow = true;
+      worldGroup.add(mesh);
+      if (isMagic) {
+        const rim = new THREE.Mesh(new THREE.BoxGeometry(w + 0.16, 0.12, d + 0.16), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
+        rim.position.set(x, h + 0.04, z);
+        worldGroup.add(rim);
+        magicPlatforms.push(rim);
+      }
+      platforms.push({ minX: x - w / 2, maxX: x + w / 2, minZ: z - d / 2, maxZ: z + d / 2, topY: h });
+    }
+
+    function addClouds(colorHex = 0xffffff) {
+      const mat = new THREE.MeshLambertMaterial({ color: colorHex });
+      for (let i = 0; i < 8; i++) {
+        const cg = new THREE.Group();
+        const s = 1.1 + Math.random() * 0.9;
+        [[-1.6, 0, 0], [0, 0.5, 0], [1.6, 0, 0]].forEach(([cx, cy, cz]) => {
+          const b = new THREE.Mesh(new THREE.BoxGeometry(2.2 * s, 1.3 * s, 1.8 * s), mat);
+          b.position.set(cx * s, cy * s, cz); cg.add(b);
+        });
+        cg.position.set((Math.random() - 0.5) * 90, 22 + Math.random() * 8, (Math.random() - 0.5) * 90);
+        cg.userData = { spd: 0.4 + Math.random() * 0.5 };
+        worldGroup.add(cg);
+        clouds3D.push(cg);
+      }
+    }
+
+    function loadWorld(wNum) {
+      currentWorld = wNum;
+      clearWorld();
+      player.x = 0; player.y = 0; player.z = 16;
+      player.vy = 0; player.rotY = Math.PI; player.onGround = true;
+      camState.yaw = 0;
+
+      if (wNum === 1) {
+        scene.background = new THREE.Color(0x7dd3fc);
+        scene.fog = new THREE.Fog(0x93c5fd, 48, 130);
+        buildWorld1();
+      } else if (wNum === 2) {
+        scene.background = new THREE.Color(0xbae6fd);
+        scene.fog = new THREE.Fog(0xe0e7ff, 44, 125);
+        buildWorld2();
+      } else if (wNum === 3) {
+        scene.background = new THREE.Color(0xfde68a);
+        scene.fog = new THREE.Fog(0xfef3c7, 48, 132);
+        buildWorld3();
+      } else {
+        scene.background = new THREE.Color(0x1b1f4b);
+        scene.fog = new THREE.Fog(0x3a2359, 44, 128);
+        buildWorld4Castle();
+      }
+
+      buildShopStall(wNum);
+      buildCages(wNum);
+      buildBossAndPortal(wNum);
+      buildCoins(wNum);
+      updateHUD();
+      updateWorldCards();
+    }
+
+    /* 1. DÜNYA: YEŞİL KÖY */
+    function buildWorld1() {
+      const ground = new THREE.Mesh(new THREE.CylinderGeometry(64, 66, 2, 40), new THREE.MeshLambertMaterial({ color: 0x4ade80 }));
+      ground.position.y = -1; ground.receiveShadow = true; worldGroup.add(ground);
+      const stream = new THREE.Mesh(new THREE.BoxGeometry(84, 0.22, 6.2), new THREE.MeshPhongMaterial({ color: 0x38bdf8, shininess: 90 }));
+      stream.position.set(0, 0.06, -6); worldGroup.add(stream);
+      addPlatform(0, -6, 6.6, 0.55, 8.6, 0x92400e);
+      addPlatform(-18, 4, 8, 1.0, 8, 0x22c55e);
+      addPlatform(7, 10, 3.4, 0.9, 3.4, 0x94a3b8);
+      addPlatform(11, 10, 3.4, 1.7, 3.4, 0x94a3b8);
+
+      const wm = new THREE.Group();
+      const tower = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 3.0, 9.5, 8), new THREE.MeshLambertMaterial({ color: 0xfef3c7 }));
+      tower.position.y = 4.75; tower.castShadow = true; wm.add(tower);
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(2.6, 2.8, 8), new THREE.MeshLambertMaterial({ color: 0xdc2626 }));
+      roof.position.y = 10.8; wm.add(roof);
+      windmillBlades = new THREE.Group(); windmillBlades.position.set(0, 8.2, 2.2);
+      for (let i = 0; i < 4; i++) {
+        const b = new THREE.Mesh(new THREE.BoxGeometry(0.55, 4.4, 0.14), new THREE.MeshLambertMaterial({ color: 0x78350f }));
+        b.position.y = 2.2; const p = new THREE.Group(); p.rotation.z = (Math.PI / 2) * i; p.add(b);
+        windmillBlades.add(p);
+      }
+      wm.add(windmillBlades); wm.position.set(-22, 0, -24); worldGroup.add(wm);
+
+      [[-24, 16], [24, 16], [-26, -12], [26, -14], [20, 22], [-14, 24]].forEach(([tx, tz]) => {
+        const tg = new THREE.Group();
+        const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.6, 2.8, 7), new THREE.MeshLambertMaterial({ color: 0x78350f }));
+        tr.position.y = 1.4; tg.add(tr);
+        const lv = new THREE.Mesh(new THREE.ConeGeometry(2.2, 4.4, 7), new THREE.MeshLambertMaterial({ color: 0x15803d }));
+        lv.position.y = 4.5; lv.castShadow = true; tg.add(lv);
+        tg.position.set(tx, 0, tz); worldGroup.add(tg);
+      });
+      addClouds();
+    }
+
+    /* 2. DÜNYA: KARLI VADİ */
+    function buildWorld2() {
+      const ground = new THREE.Mesh(new THREE.CylinderGeometry(64, 66, 2, 40), new THREE.MeshLambertMaterial({ color: 0xf1f5f9 }));
+      ground.position.y = -1; ground.receiveShadow = true; worldGroup.add(ground);
+      const iceRiver = new THREE.Mesh(new THREE.BoxGeometry(84, 0.22, 6.4), new THREE.MeshPhongMaterial({ color: 0x7dd3fc, shininess: 140 }));
+      iceRiver.position.set(0, 0.06, -6); worldGroup.add(iceRiver);
+      addPlatform(0, -6, 6.6, 0.55, 8.6, 0x38bdf8);
+      addPlatform(-18, 4, 8, 1.0, 8, 0xe2e8f0);
+      addPlatform(7, 10, 3.4, 0.9, 3.4, 0xbae6fd);
+      addPlatform(11, 10, 3.4, 1.7, 3.4, 0x7dd3fc);
+
+      const sMat = new THREE.MeshLambertMaterial({ color: 0xffffff });
+      const sm = new THREE.Group();
+      const b1 = new THREE.Mesh(new THREE.SphereGeometry(2.1, 12, 12), sMat); b1.position.y = 1.9; sm.add(b1);
+      const b2 = new THREE.Mesh(new THREE.SphereGeometry(1.45, 12, 12), sMat); b2.position.y = 4.5; sm.add(b2);
+      const b3 = new THREE.Mesh(new THREE.SphereGeometry(1.0, 12, 12), sMat); b3.position.y = 6.4; sm.add(b3);
+      sm.position.set(-22, 0, -24); worldGroup.add(sm);
+
+      crystalMonument = new THREE.Mesh(new THREE.OctahedronGeometry(2.4, 0), new THREE.MeshPhongMaterial({ color: 0x38bdf8, shininess: 150, transparent: true, opacity: 0.88 }));
+      crystalMonument.position.set(22, 4.2, -20); worldGroup.add(crystalMonument);
+
+      const cnt = 450, pos = new Float32Array(cnt * 3);
+      for (let i = 0; i < cnt; i++) {
+        pos[i * 3] = (Math.random() - 0.5) * 95; pos[i * 3 + 1] = Math.random() * 28; pos[i * 3 + 2] = (Math.random() - 0.5) * 95;
+      }
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      snowPoints = new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.42 }));
+      worldGroup.add(snowPoints);
+      addClouds(0xe0f2fe);
+    }
+
+    /* 3. DÜNYA: ALTIN ÇÖL */
+    function buildWorld3() {
+      const ground = new THREE.Mesh(new THREE.CylinderGeometry(66, 68, 2, 48), new THREE.MeshLambertMaterial({ color: 0xfcd34d }));
+      ground.position.y = -1; ground.receiveShadow = true; worldGroup.add(ground);
+
+      const sun = new THREE.Mesh(new THREE.SphereGeometry(5.2, 16, 16), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+      sun.position.set(38, 36, -58); worldGroup.add(sun);
+
+      const pyrMat = new THREE.MeshLambertMaterial({ color: 0xd97706 });
+      const capMat = new THREE.MeshPhongMaterial({ color: 0xfacc15, shininess: 140 });
+      [[-30, -28, 1.25], [30, -28, 1.05], [34, -4, 0.85]].forEach(([px, pz, s]) => {
+        const pg = new THREE.Group();
+        const base = new THREE.Mesh(new THREE.ConeGeometry(9.5 * s, 13 * s, 4), pyrMat);
+        base.position.y = 6.5 * s; base.rotation.y = Math.PI / 4; base.castShadow = true;
+        const cap = new THREE.Mesh(new THREE.ConeGeometry(2.3 * s, 3.2 * s, 4), capMat);
+        cap.position.y = 11.45 * s; cap.rotation.y = Math.PI / 4;
+        pg.add(base, cap); pg.position.set(px, 0, pz); worldGroup.add(pg);
+      });
+
+      oasisWater = new THREE.Mesh(new THREE.CylinderGeometry(9.2, 9.2, 0.28, 24), new THREE.MeshPhongMaterial({ color: 0x06b6d4, shininess: 130, transparent: true, opacity: 0.9 }));
+      oasisWater.position.set(15, 0.08, -4); worldGroup.add(oasisWater);
+      addPlatform(8.5, -4, 6.2, 0.45, 3.2, 0x92400e);
+      addPlatform(-18, 4, 8.2, 1.1, 8.2, 0xd97706);
+      addPlatform(6, 10, 3.4, 0.9, 3.4, 0xd97706);
+      addPlatform(10, 10, 3.4, 1.7, 3.4, 0xb45309);
+
+      const dCount = 380, dPos = new Float32Array(dCount * 3);
+      for (let i = 0; i < dCount; i++) {
+        dPos[i * 3] = (Math.random() - 0.5) * 96; dPos[i * 3 + 1] = 0.6 + Math.random() * 18; dPos[i * 3 + 2] = (Math.random() - 0.5) * 96;
+      }
+      const dGeo = new THREE.BufferGeometry(); dGeo.setAttribute('position', new THREE.BufferAttribute(dPos, 3));
+      dustPoints = new THREE.Points(dGeo, new THREE.PointsMaterial({ color: 0xfef08a, size: 0.36, transparent: true, opacity: 0.78 }));
+      worldGroup.add(dustPoints);
+      addClouds(0xfef3c7);
+    }
+
+    /* 4. DÜNYA: DEV KALE (BÜYÜK FİNAL — ZENGİN DETAYLI 3D KALE) */
+    function buildWorld4Castle() {
+      // Taş Kale Avlusu Zemini
+      const ground = new THREE.Mesh(new THREE.CylinderGeometry(66, 68, 2, 48), new THREE.MeshLambertMaterial({ color: 0x475569 }));
+      ground.position.y = -1; ground.receiveShadow = true; worldGroup.add(ground);
+
+      // Parlayan 3D Yıldızlı Alacakaranlık Gökyüzü
+      const starCnt = 320, starPos = new Float32Array(starCnt * 3);
+      for (let i = 0; i < starCnt; i++) {
+        starPos[i * 3]     = (Math.random() - 0.5) * 190;
+        starPos[i * 3 + 1] = 26 + Math.random() * 48;
+        starPos[i * 3 + 2] = (Math.random() - 0.5) * 190;
+      }
+      const starGeo = new THREE.BufferGeometry();
+      starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+      worldGroup.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xfef9c3, size: 0.58 })));
+
+      // 4 Köşe Gözetleme Kulesi (Sancaklı)
+      const towerMat  = new THREE.MeshLambertMaterial({ color: 0x334155 });
+      const roofMat   = new THREE.MeshLambertMaterial({ color: 0x7e22ce });
+      const bannerMat = new THREE.MeshLambertMaterial({ color: 0xdc2626 });
+
+      [[-34, 24], [34, 24], [-34, -36], [34, -36]].forEach(([tx, tz]) => {
+        const tg = new THREE.Group();
+        const cyl = new THREE.Mesh(new THREE.CylinderGeometry(4.4, 5.0, 20, 10), towerMat);
+        cyl.position.y = 10; cyl.castShadow = true; tg.add(cyl);
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(5.4, 8.0, 10), roofMat);
+        cone.position.y = 24; cone.castShadow = true; tg.add(cone);
+        const flag = new THREE.Mesh(new THREE.BoxGeometry(0.16, 4.8, 2.0), bannerMat);
+        flag.position.set(0, 13, 4.8); tg.add(flag);
+        tg.position.set(tx, 0, tz);
+        worldGroup.add(tg);
+      });
+
+      // Kale Surları
+      const wallMat = new THREE.MeshLambertMaterial({ color: 0x1e293b });
+      [[0, -42, 76, 8.5, 2.8], [-38, -6, 2.8, 8.5, 68], [38, -6, 2.8, 8.5, 68]].forEach(([wx, wz, ww, wh, wd]) => {
+        const w = new THREE.Mesh(new THREE.BoxGeometry(ww, wh, wd), wallMat);
+        w.position.set(wx, wh / 2, wz); w.receiveShadow = true; worldGroup.add(w);
+      });
+
+      // Parlayan Kale Hendeği & Asma Köprü
+      const moat = new THREE.Mesh(
+        new THREE.BoxGeometry(74, 0.24, 7.6),
+        new THREE.MeshPhongMaterial({ color: 0x0284c7, shininess: 120, transparent: true, opacity: 0.88 })
+      );
+      moat.position.set(0, 0.06, -6); worldGroup.add(moat);
+
+      addPlatform(0, -6, 7.4, 0.6, 10.0, 0x78350f);
+      [-3.4, 3.4].forEach(rx => {
+        const rail = new THREE.Mesh(new THREE.BoxGeometry(0.28, 1.15, 10.0), new THREE.MeshLambertMaterial({ color: 0xfacc15 }));
+        rail.position.set(rx, 1.15, -6); worldGroup.add(rail);
+      });
+
+      // Kırmızı Halılı Avlu (Altın Kenarlı)
+      const carpetMat = new THREE.MeshLambertMaterial({ color: 0xb91c1c });
+      const goldTrim  = new THREE.MeshLambertMaterial({ color: 0xfacc15 });
+      [[0, 10, 4.6, 22], [0, -24, 4.6, 24]].forEach(([x, z, w, d]) => {
+        const c = new THREE.Mesh(new THREE.BoxGeometry(w, 0.08, d), carpetMat);
+        c.position.set(x, 0.05, z); c.receiveShadow = true; worldGroup.add(c);
+        [-w / 2, w / 2].forEach(ox => {
+          const tr = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.09, d), goldTrim);
+          tr.position.set(x + ox, 0.05, z); worldGroup.add(tr);
+        });
+      });
+
+      // Zıplanabilir Taş & Parlayan Büyülü Platformlar
+      addPlatform(-18, 4, 9.0, 1.1, 9.0, 0x334155);
+      addPlatform(-12, 4, 3.4, 0.55, 3.4, 0x475569);
+      addPlatform(7, 10, 3.6, 0.95, 3.6, 0x7e22ce, true);
+      addPlatform(11, 10, 3.6, 1.75, 3.6, 0x9333ea, true);
+      addPlatform(-8, -14, 3.8, 1.15, 3.8, 0x7e22ce, true);
+      addPlatform(8, -14, 3.8, 1.15, 3.8, 0x7e22ce, true);
+
+      // Yanan Kraliyet Meşaleleri (Titreşen 3D Alevler & Sıcak Nokta Işıkları)
+      [[-4.5, 14], [4.5, 14], [-4.5, -14], [4.5, -14], [-6.5, -28], [6.5, -28]].forEach(([bx, bz], idx) => {
+        const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.55, 2.4, 8), new THREE.MeshLambertMaterial({ color: 0x0f172a }));
+        stand.position.set(bx, 1.2, bz); worldGroup.add(stand);
+
+        const flame = new THREE.Mesh(new THREE.OctahedronGeometry(0.66, 0), new THREE.MeshBasicMaterial({ color: 0xf97316 }));
+        flame.position.set(bx, 2.75, bz);
+        flame.userData = { baseY: 2.75, phase: idx * 1.4 };
+        worldGroup.add(flame);
+        torchFlames.push(flame);
+
+        if (idx % 2 === 0) {
+          const ptLight = new THREE.PointLight(0xf97316, 0.9, 18);
+          ptLight.position.set(bx, 3.2, bz);
+          worldGroup.add(ptLight);
+        }
+      });
+
+      // Uçuşan Altın Ateşböceği / Büyü Kıvılcımları
+      const ffCnt = 420, ffPos = new Float32Array(ffCnt * 3);
+      for (let i = 0; i < ffCnt; i++) {
+        ffPos[i * 3] = (Math.random() - 0.5) * 92; ffPos[i * 3 + 1] = 0.8 + Math.random() * 19; ffPos[i * 3 + 2] = (Math.random() - 0.5) * 92;
+      }
+      const ffGeo = new THREE.BufferGeometry(); ffGeo.setAttribute('position', new THREE.BufferAttribute(ffPos, 3));
+      fireflyPoints = new THREE.Points(ffGeo, new THREE.PointsMaterial({ color: 0xfde047, size: 0.42, transparent: true, opacity: 0.9 }));
+      worldGroup.add(fireflyPoints);
+    }
+
+    function buildShopStall(wNum) {
+      const sg = new THREE.Group();
+      const accent = wNum === 1 ? 0xef4444 : (wNum === 2 ? 0x0284c7 : (wNum === 3 ? 0xd97706 : 0x7e22ce));
+      const base = new THREE.Mesh(new THREE.BoxGeometry(4.4, 1.4, 2.4), new THREE.MeshLambertMaterial({ color: 0x78350f }));
+      base.position.y = 0.7; base.castShadow = true; sg.add(base);
+      const awning = new THREE.Mesh(new THREE.BoxGeometry(4.8, 0.45, 2.8), new THREE.MeshLambertMaterial({ color: accent }));
+      awning.position.y = 3.2; sg.add(awning);
+      [[-2.0, -1.0], [2.0, -1.0], [-2.0, 1.0], [2.0, 1.0]].forEach(([px, pz]) => {
+        const p = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 3.2, 6), new THREE.MeshLambertMaterial({ color: 0xfef3c7 }));
+        p.position.set(px, 1.6, pz); sg.add(p);
+      });
+      sg.position.set(SHOP_POS.x, 0, SHOP_POS.z);
+      worldGroup.add(sg);
+    }
+
+    function buildCages(wNum) {
+      const specs = wNum === 1 ? [
+        { id: 'w1_c1', name: 'Tepe Kafesi',     x: -18, y: 1.0, z: 4,   col: 0x38bdf8 },
+        { id: 'w1_c2', name: 'Dere Kıyısı',     x: 17,  y: 0,   z: -2,  col: 0xfacc15 },
+        { id: 'w1_c3', name: 'Değirmen Önü',    x: -18, y: 0,   z: -20, col: 0xa855f7 },
+        { id: 'w1_c4', name: 'Köy Meydanı',     x: 18,  y: 0,   z: -22, col: 0xf43f5e }
+      ] : wNum === 2 ? [
+        { id: 'w2_c1', name: 'Kar Tepesi',      x: -18, y: 1.0, z: 4,   col: 0x38bdf8 },
+        { id: 'w2_c2', name: 'Buz Nehri',       x: 17,  y: 0,   z: -2,  col: 0xfacc15 },
+        { id: 'w2_c3', name: 'Kardan Adam',     x: -18, y: 0,   z: -20, col: 0xa855f7 },
+        { id: 'w2_c4', name: 'Kristal Meydanı', x: 18,  y: 0,   z: -22, col: 0xf43f5e }
+      ] : wNum === 3 ? [
+        { id: 'w3_c1', name: 'Kum Tepesi',      x: -18, y: 1.1, z: 4,   col: 0xf59e0b },
+        { id: 'w3_c2', name: 'Vaha Kıyısı',     x: 17,  y: 0,   z: -12, col: 0x06b6d4 },
+        { id: 'w3_c3', name: 'Bedevi Kampı',    x: -18, y: 0,   z: -20, col: 0xa855f7 },
+        { id: 'w3_c4', name: 'Piramit Meydanı', x: 18,  y: 0,   z: -22, col: 0xef4444 }
+      ] : [
+        { id: 'w4_c1', name: 'Batı Burcu',      x: -18, y: 1.1, z: 4,   col: 0xfacc15 },
+        { id: 'w4_c2', name: 'Hendek Kıyısı',   x: 17,  y: 0,   z: -2,  col: 0x38bdf8 },
+        { id: 'w4_c3', name: 'Şövalye Avlusu',  x: -18, y: 0,   z: -20, col: 0xa855f7 },
+        { id: 'w4_c4', name: 'Kraliyet Kulesi', x: 18,  y: 0,   z: -22, col: 0xf43f5e }
+      ];
+
+      const rescuedArr = getRescuedArr(wNum);
+      const barCol = wNum === 2 ? 0x38bdf8 : (wNum === 3 ? 0xb45309 : (wNum === 4 ? 0xfacc15 : 0x475569));
+
+      specs.forEach((sp, i) => {
+        const isRescued = rescuedArr.includes(sp.id);
+        const cg = new THREE.Group();
+        cg.position.set(sp.x, sp.y, sp.z);
+
+        const mb = new THREE.Group();
+        const mMat = new THREE.MeshLambertMaterial({ color: sp.col });
+        const b1 = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, 0.75), mMat); b1.position.y = 0.55; mb.add(b1);
+        const b2 = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.75, 0.75), mMat); b2.position.y = 1.35; mb.add(b2);
+        cg.add(mb);
+
+        const bars = new THREE.Group();
+        const bMat = new THREE.MeshLambertMaterial({ color: barCol });
+        for (let b = 0; b < 8; b++) {
+          const ang = (Math.PI * 2 / 8) * b;
+          const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 2.4, 6), bMat);
+          bar.position.set(Math.cos(ang) * 1.15, 1.2, Math.sin(ang) * 1.15);
+          bars.add(bar);
+        }
+        const topRing = new THREE.Mesh(new THREE.CylinderGeometry(1.22, 1.22, 0.2, 12), bMat);
+        topRing.position.y = 2.4; bars.add(topRing);
+        bars.visible = !isRescued;
+        cg.add(bars);
+
+        worldGroup.add(cg);
+        cages3D.push({ ...sp, rescued: isRescued, miniBear: mb, bars, phase: i * 1.3 });
+      });
+    }
+
+    function buildBossAndPortal(wNum) {
+      const bossDone = getBossDone(wNum);
+      const pColor = wNum === 1 ? 0x38bdf8 : (wNum === 2 ? 0xfacc15 : 0xa855f7);
+
+      const pg = new THREE.Group();
+      pg.position.set(PORTAL_POS.x, 0, PORTAL_POS.z);
+
+      if (wNum === 4) {
+        // 🏆 Kur'an Kaşifi Tacı Kaidesi
+        const ped = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 3.2, 1.8, 12), new THREE.MeshLambertMaterial({ color: 0x334155 }));
+        ped.position.y = 0.9; ped.castShadow = true; pg.add(ped);
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(2.5, 0.14, 8, 24), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
+        ring.rotation.x = Math.PI / 2; ring.position.y = 1.82; pg.add(ring);
+        trophyCrownMesh = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.34, 10, 16), new THREE.MeshPhongMaterial({ color: 0xfacc15, shininess: 150 }));
+        trophyCrownMesh.position.y = 3.3; trophyCrownMesh.rotation.x = Math.PI / 2;
+        pg.add(trophyCrownMesh);
+      } else {
+        const stMat = new THREE.MeshLambertMaterial({ color: wNum === 3 ? 0xd97706 : 0x64748b });
+        [-3.2, 3.2].forEach(px => {
+          const pil = new THREE.Mesh(new THREE.BoxGeometry(1.2, 6.4, 1.2), stMat);
+          pil.position.set(px, 3.2, 0); pil.castShadow = true; pg.add(pil);
+        });
+        const arch = new THREE.Mesh(new THREE.BoxGeometry(7.8, 1.2, 1.4), stMat);
+        arch.position.set(0, 6.4, 0); pg.add(arch);
+
+        portalGlow = new THREE.Mesh(
+          new THREE.PlaneGeometry(5.2, 5.8),
+          new THREE.MeshBasicMaterial({ color: bossDone ? pColor : 0x334155, side: THREE.DoubleSide, transparent: true, opacity: bossDone ? 0.88 : 0.45 })
+        );
+        portalGlow.position.set(0, 2.9, 0);
+        pg.add(portalGlow);
+      }
+      worldGroup.add(pg);
+
+      // Boss (4. Dünya'da Taçlı, Pelerinli ve Asalı 👑 Büyük Kale Muhafızı)
+      bossGroup = new THREE.Group();
+      bossGroup.position.set(BOSS_POS.x, 0, BOSS_POS.z);
+      const armorMat = new THREE.MeshPhongMaterial({ color: wNum === 2 ? 0x38bdf8 : (wNum === 4 ? 0x7e22ce : 0xfacc15), shininess: 120 });
+      const body = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.7, 1.5), armorMat);
+      body.position.y = 2.05; body.castShadow = true; bossGroup.add(body);
+
+      const head = new THREE.Mesh(new THREE.BoxGeometry(1.45, 1.38, 1.38), new THREE.MeshLambertMaterial({ color: 0x1e293b }));
+      head.position.y = 4.05; bossGroup.add(head);
+
+      const visor = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.34, 0.2), new THREE.MeshBasicMaterial({ color: wNum === 4 ? 0xfacc15 : 0x38bdf8 }));
+      visor.position.set(0, 4.1, 0.7); bossGroup.add(visor);
+
+      if (wNum === 4) {
+        // Kraliyet Tacı, Pelerin ve Parlayan Asa
+        const bCrown = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.72, 0.5, 8), new THREE.MeshPhongMaterial({ color: 0xfacc15, shininess: 140 }));
+        bCrown.position.y = 5.0; bossGroup.add(bCrown);
+        const bCape = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.6, 0.14), new THREE.MeshLambertMaterial({ color: 0xdc2626 }));
+        bCape.position.set(0, 2.0, -0.88); bCape.rotation.x = 0.15; bossGroup.add(bCape);
+        const staff = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 4.8, 8), new THREE.MeshLambertMaterial({ color: 0xfacc15 }));
+        staff.position.set(1.65, 2.4, 0.4); bossGroup.add(staff);
+        const orb = new THREE.Mesh(new THREE.OctahedronGeometry(0.42, 0), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+        orb.position.set(1.65, 5.0, 0.4); bossGroup.add(orb);
+      }
+
+      bossGroup.visible = !bossDone;
+      worldGroup.add(bossGroup);
+    }
+
+    function buildCoins(wNum) {
+      const cMat = new THREE.MeshPhongMaterial({ color: 0xfacc15, shininess: 140 });
+      const cGeo = new THREE.CylinderGeometry(0.55, 0.55, 0.16, 14);
+      const pts = [
+        [0,1.2,10],[0,1.2,4],[0,1.2,-2],[0,1.2,-10],[0,1.2,-18],[0,1.2,-24],
+        [-6,1.2,12],[-10,1.2,8],[-15,2.2,4],[-20,2.2,4],[-12,1.2,-10],[-15,1.2,-16],
+        [7,2.1,10],[11,2.9,10],[12,1.2,4],[8,2.2,-14],[-8,2.2,-14],[18,1.2,-18],
+        [-22,1.2,-6],[22,1.2,10],[-6,1.2,-22],[6,1.2,-22],[14,1.2,18],[-14,1.2,18]
+      ];
+      pts.forEach(([x, y, z], i) => {
+        const cid = `w${wNum}_coin_${i}`;
+        if (save.collectedCoins.includes(cid)) return;
+        const m = new THREE.Mesh(cGeo, cMat);
+        m.rotation.x = Math.PI / 2; m.position.set(x, y, z);
+        worldGroup.add(m);
+        coins3D.push({ id: cid, mesh: m, baseY: y, phase: i * 0.4 });
+      });
+    }
+
+    /* =========================================================
+       5. 60FPS ANİMASYON VE FİZİK DÖNGÜSÜ
+       ========================================================= */
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.elapsedTime;
+
+      // Göz kırpma
+      const blink = (elapsed % 4.0) > 3.86;
+      bearEyes.forEach(e => { e.scale.y = blink ? 0.15 : 1; });
+
+      // Dünya Özel Animasyonları
+      clouds3D.forEach(c => { c.position.x += c.userData.spd * dt; if (c.position.x > 55) c.position.x = -55; });
+      if (windmillBlades) windmillBlades.rotation.z -= dt * 1.4;
+      if (crystalMonument) crystalMonument.rotation.y += dt * 1.2;
+      if (snowPoints) {
+        const pos = snowPoints.geometry.attributes.position;
+        for (let i = 0; i < pos.count; i++) { let y = pos.getY(i) - dt * 3.8; if (y < 0) y = 26; pos.setY(i, y); }
+        pos.needsUpdate = true;
+      }
+      if (dustPoints) {
+        const pos = dustPoints.geometry.attributes.position;
+        for (let i = 0; i < pos.count; i++) { let x = pos.getX(i) + dt * 2.4; if (x > 48) x = -48; pos.setX(i, x); }
+        pos.needsUpdate = true;
+      }
+      if (fireflyPoints) {
+        const pos = fireflyPoints.geometry.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          let y = pos.getY(i) + Math.sin(elapsed * 2.2 + i) * dt * 0.65;
+          if (y > 20) y = 1; pos.setY(i, y);
+        }
+        pos.needsUpdate = true;
+      }
+      torchFlames.forEach(f => {
+        f.scale.setScalar(0.88 + Math.sin(elapsed * 12 + f.userData.phase) * 0.2);
+        f.position.y = f.userData.baseY + Math.sin(elapsed * 10 + f.userData.phase) * 0.08;
+      });
+      if (trophyCrownMesh) {
+        trophyCrownMesh.rotation.z += dt * 1.8;
+        trophyCrownMesh.position.y = 3.3 + Math.sin(elapsed * 3) * 0.25;
+      }
+
+      // Kafesler & Altınlar
+      cages3D.forEach(c => {
+        c.miniBear.position.y = Math.abs(Math.sin(elapsed * 3.6 + c.phase)) * (c.rescued ? 0.55 : 0.25);
+        if (c.rescued) c.miniBear.rotation.y += dt * 1.8;
+      });
+
+      for (let i = coins3D.length - 1; i >= 0; i--) {
+        const c = coins3D[i];
+        c.mesh.rotation.z += dt * 2.8;
+        c.mesh.position.y = c.baseY + Math.sin(elapsed * 3 + c.phase) * 0.2;
+        if (!gamePaused && Math.hypot(player.x - c.mesh.position.x, player.z - c.mesh.position.z) < 1.5 && Math.abs(player.y + 1.2 - c.mesh.position.y) < 1.8) {
+          worldGroup.remove(c.mesh); coins3D.splice(i, 1);
+          save.coins += 2; save.collectedCoins.push(c.id);
+          persist(); updateHUD(); SoundFX.coin();
+        }
+      }
+
+      // Oyuncu Hareketi
+      if (!gamePaused) {
+        let inX = 0, inZ = 0;
+        if (keys['KeyW'] || keys['ArrowUp']) inZ -= 1;
+        if (keys['KeyS'] || keys['ArrowDown']) inZ += 1;
+        if (keys['KeyA'] || keys['ArrowLeft']) inX -= 1;
+        if (keys['KeyD'] || keys['ArrowRight']) inX += 1;
+        if (joy.active) { inX += joy.dx; inZ += joy.dy; }
+
+        const mag = Math.hypot(inX, inZ);
+        if (mag > 0.08) {
+          const nx = inX / Math.max(1, mag), nz = inZ / Math.max(1, mag);
+          const sinY = Math.sin(camState.yaw), cosY = Math.cos(camState.yaw);
+          const wx = nx * cosY + nz * sinY;
+          const wz = -nx * sinY + nz * cosY;
+          const spd = 11.4 * Math.min(1, mag);
+          player.x += wx * spd * dt;
+          player.z += wz * spd * dt;
+
+          const dist = Math.hypot(player.x, player.z);
+          if (dist > 54) { player.x *= 54 / dist; player.z *= 54 / dist; }
+
+          const targetRot = Math.atan2(wx, wz);
+          let diff = targetRot - player.rotY;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          player.rotY += diff * Math.min(1, dt * 12);
+
+          player.walkT += dt * 11;
+          bearParts.armL.rotation.x = Math.sin(player.walkT) * 0.65;
+          bearParts.armR.rotation.x = -Math.sin(player.walkT) * 0.65;
+          bearParts.legL.rotation.x = -Math.sin(player.walkT) * 0.65;
+          bearParts.legR.rotation.x = Math.sin(player.walkT) * 0.65;
+        } else {
+          bearParts.armL.rotation.x *= 0.85; bearParts.armR.rotation.x *= 0.85;
+          bearParts.legL.rotation.x *= 0.85; bearParts.legR.rotation.x *= 0.85;
+        }
+
+        // Yerçekimi & Platform Zıplama
+        player.vy -= 28 * dt;
+        player.y += player.vy * dt;
+        let floorY = 0;
+        for (const p of platforms) {
+          if (player.x >= p.minX - 0.5 && player.x <= p.maxX + 0.5 && player.z >= p.minZ - 0.5 && player.z <= p.maxZ + 0.5) {
+            if (player.y >= p.topY - 0.6 && p.topY > floorY) floorY = p.topY;
+          }
+        }
+        if (player.y <= floorY) {
+          if (!player.onGround) player.jumpSquash = 0.22;
+          player.y = floorY; player.vy = 0; player.onGround = true;
+        } else {
+          player.onGround = false;
+        }
+
+        if (player.jumpSquash > 0) player.jumpSquash = Math.max(0, player.jumpSquash - dt * 1.4);
+        const sy = player.onGround ? (1 - player.jumpSquash) : 1.12;
+        const sxz = 1 / Math.sqrt(sy);
+        bearGroup.scale.set(sxz, sy, sxz);
+
+        checkNearbyInteraction();
+        updateCompass();
+      }
+
+      bearGroup.position.set(player.x, player.y, player.z);
+      bearGroup.rotation.y = player.rotY;
+
+      const camX = player.x + Math.sin(camState.yaw) * Math.cos(camState.pitch) * camState.dist;
+      const camY = player.y + 3.2 + Math.sin(camState.pitch) * camState.dist;
+      const camZ = player.z + Math.cos(camState.yaw) * Math.cos(camState.pitch) * camState.dist;
+      camera.position.lerp(new THREE.Vector3(camX, camY, camZ), 0.14);
+      camera.lookAt(player.x, player.y + 2.0, player.z);
+
+      renderer.render(scene, camera);
+    }
+
+    function getRescuedArr(w) { return w === 1 ? save.rescuedW1 : (w === 2 ? save.rescuedW2 : (w === 3 ? save.rescuedW3 : save.rescuedW4)); }
+    function getBossDone(w) { return w === 1 ? save.bossW1 : (w === 2 ? save.bossW2 : (w === 3 ? save.bossW3 : save.bossW4)); }
+    function getPool(w) { return w === 1 ? WORLD1_QUESTIONS : (w === 2 ? WORLD2_QUESTIONS : (w === 3 ? WORLD3_QUESTIONS : WORLD4_QUESTIONS)); }
+
+    function triggerJump() {
+      if (!gamePaused && player.onGround) {
+        player.vy = 12.2; player.onGround = false; SoundFX.jump();
+      }
+    }
+
+    function checkNearbyInteraction() {
+      const bossDone = getBossDone(currentWorld);
+      let found = null;
+
+      for (const c of cages3D) {
+        if (!c.rescued && Math.hypot(player.x - c.x, player.z - c.z) < 4.2) {
+          found = { type: 'cage', data: c, label: `🔓 ${c.name} Kafesini Aç (E)` };
+          break;
+        }
+      }
+      if (!found && Math.hypot(player.x - SHOP_POS.x, player.z - SHOP_POS.z) < 4.5) {
+        found = { type: 'shop', label: '🎒 Kostüm Dükkanını Aç (E)' };
+      }
+      if (!found && !bossDone && Math.hypot(player.x - BOSS_POS.x, player.z - BOSS_POS.z) < 5.0) {
+        const bName = currentWorld === 1 ? 'Altın Muhafız' : (currentWorld === 2 ? 'Buz Muhafızı' : (currentWorld === 3 ? 'Çöl Muhafızı' : 'Büyük Kale Muhafızı'));
+        found = { type: 'boss', label: `⚔️ ${bName} ile Düello (E)` };
+      }
+      if (!found && bossDone && Math.hypot(player.x - PORTAL_POS.x, player.z - PORTAL_POS.z) < 4.8) {
+        found = currentWorld === 1 ? { type: 'portal_w2', label: '❄️ Karlı Vadi Portalı (E)' }
+          : currentWorld === 2 ? { type: 'portal_w3', label: '🏜️ Altın Çöl Portalı (E)' }
+          : currentWorld === 3 ? { type: 'portal_w4', label: '🏰 Dev Kale Portalı (E)' }
+          : { type: 'graduation', label: '🎓 Mezuniyet Sertifikasını Gör (E)' };
+      }
+
+      activeInteraction = found;
+      const btn = document.getElementById('btn-interact');
+      if (found) { btn.textContent = found.label; btn.classList.add('visible'); }
+      else btn.classList.remove('visible');
+    }
+
+    function updateCompass() {
+      const bossDone = getBossDone(currentWorld);
+      let target = null, label = '', minDist = Infinity;
+
+      for (const c of cages3D) {
+        if (!c.rescued) {
+          const d = Math.hypot(c.x - player.x, c.z - player.z);
+          if (d < minDist) { minDist = d; target = c; label = `${c.name} (${Math.round(d)}m)`; }
+        }
+      }
+      if (!target && !bossDone) {
+        const d = Math.hypot(BOSS_POS.x - player.x, BOSS_POS.z - player.z);
+        target = BOSS_POS;
+        label = `${currentWorld === 4 ? '👑 Büyük Kale Muhafızı' : '⚔️ Muhafız'} (${Math.round(d)}m)`;
+      } else if (!target && bossDone) {
+        const d = Math.hypot(PORTAL_POS.x - player.x, PORTAL_POS.z - player.z);
+        target = PORTAL_POS;
+        label = currentWorld === 4 ? `🏆 Kur'an Kaşifi Tacı (${Math.round(d)}m)` : `✨ Sonraki Dünya Portalı (${Math.round(d)}m)`;
+      }
+
+      if (target) {
+        const ang = Math.atan2(target.x - player.x, target.z - player.z) - camState.yaw;
+        document.getElementById('compass-arrow').style.transform = `rotate(${-ang}rad)`;
+        document.getElementById('compass-text').textContent = label;
+      }
+    }
+
+    /* =========================================================
+       6. KOPYASIZ SORU MOTORU & YANLIŞLARIMLA KISA ANTRENMAN
+       ========================================================= */
+    const quiz = { mode: 'cage', cage: null, deck: [], cur: null, idx: 0, total: 3, hearts: 3, locked: false };
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function startQuiz(mode, cageObj = null) {
+      gamePaused = true;
+      quiz.mode = mode;
+      quiz.cage = cageObj;
+      quiz.idx = 0;
+      quiz.hearts = mode === 'drill' ? 99 : 3;
+      quiz.total = mode === 'drill' ? save.wrongs.length : (mode === 'boss' ? 5 : 3);
+      quiz.deck = shuffle(mode === 'drill' ? save.wrongs : getPool(currentWorld));
+
+      const badge = document.getElementById('quiz-badge');
+      if (mode === 'boss') {
+        badge.textContent = "👑 Büyük Final Mücadelesi • Kur'an Okuma Kuralları";
+        badge.className = 'neutral-chip boss-chip';
+      } else {
+        badge.textContent = "📖 Kur'an Okuma Kuralları";
+        badge.className = 'neutral-chip';
+      }
+
+      document.getElementById('quiz-modal').classList.remove('hidden');
+      loadQuizQ();
+    }
+
+    function loadQuizQ() {
+      quiz.locked = false;
+      if (quiz.deck.length === 0) quiz.deck = shuffle(getPool(currentWorld));
+      const raw = quiz.deck.pop();
+      const sOpts = shuffle(raw.opts);
+      quiz.cur = { ...raw, sOpts, correctIdx: sOpts.indexOf(raw.ans) };
+
+      document.getElementById('quiz-progress').textContent = quiz.mode === 'drill'
+        ? `Antrenman: ${quiz.idx + 1} / ${quiz.total}`
+        : `Soru ${quiz.idx + 1} / ${quiz.total} • ${'❤️'.repeat(quiz.hearts)}`;
+      document.getElementById('q-prompt').innerHTML = quiz.cur.prompt;
+      const ar = document.getElementById('q-arabic');
+      ar.style.display = quiz.cur.arabic ? 'block' : 'none';
+      ar.textContent = quiz.cur.arabic || '';
+
+      document.getElementById('q-rule-box').classList.remove('show');
+      document.getElementById('btn-quiz-next').style.display = 'none';
+      document.querySelectorAll('#q-options .opt-btn').forEach((btn, i) => {
+        btn.classList.remove('correct-flash', 'wrong-flash', 'locked');
+        const lbl = btn.querySelector('.opt-label');
+        lbl.textContent = quiz.cur.sOpts[i];
+        lbl.classList.toggle('arabic-opt', Boolean(quiz.cur.arOpts));
+      });
+    }
+
+    function answerQuiz(idx) {
+      if (quiz.locked || !quiz.cur) return;
+      quiz.locked = true;
+      const btns = document.querySelectorAll('#q-options .opt-btn');
+      btns.forEach(b => b.classList.add('locked'));
+
+      if (idx === quiz.cur.correctIdx) {
+        btns[idx].classList.add('correct-flash');
+        SoundFX.correct();
+        save.totalCorrect++;
+        save.coins += 3;
+        if (quiz.mode === 'drill') {
+          save.wrongs = save.wrongs.filter(w => w.id !== quiz.cur.id);
+        }
+        quiz.idx++;
+        persist(); updateHUD();
+        setTimeout(() => nextQuizStep(), 420);
+      } else {
+        btns[idx].classList.add('wrong-flash');
+        btns[quiz.cur.correctIdx].classList.add('correct-flash');
+        SoundFX.wrong();
+        save.totalWrong++;
+        if (quiz.mode === 'drill') {
+          quiz.deck.unshift(quiz.cur); // Yanlış yapılan antrenman sorusu tekrar sorulur
+        } else {
+          quiz.hearts--;
+          if (!save.wrongs.some(w => w.id === quiz.cur.id)) {
+            save.wrongs.push({ id: quiz.cur.id, prompt: quiz.cur.prompt, arabic: quiz.cur.arabic, opts: quiz.cur.opts, ans: quiz.cur.ans, arOpts: quiz.cur.arOpts, rule: quiz.cur.rule });
+          }
+        }
+        persist(); updateHUD();
+        const rb = document.getElementById('q-rule-box');
+        rb.innerHTML = `❌ Doğru cevap: <b>${quiz.cur.ans}</b><br><small>💡 Kural: ${quiz.cur.rule}</small>`;
+        rb.classList.add('show');
+        document.getElementById('btn-quiz-next').style.display = 'block';
+      }
+    }
+
+    function nextQuizStep() {
+      if (quiz.hearts <= 0) {
+        document.getElementById('quiz-modal').classList.add('hidden');
+        gamePaused = false;
+        showToast('💔 Canların bitti! Kural Rehberine göz atıp tekrar dene.');
+        return;
+      }
+      if (quiz.idx >= quiz.total) {
+        document.getElementById('quiz-modal').classList.add('hidden');
+        gamePaused = false;
+        if (quiz.mode === 'drill') {
+          SoundFX.win(); launchConfetti(120);
+          showToast('🏅 Harikasın! Kaşif Defterindeki tüm hataları temizledin!');
+          return;
+        }
+        if (quiz.mode === 'cage' && quiz.cage) {
+          quiz.cage.rescued = true;
+          quiz.cage.bars.visible = false;
+          const arr = getRescuedArr(currentWorld);
+          if (!arr.includes(quiz.cage.id)) arr.push(quiz.cage.id);
+          save.coins += 15;
+          persist(); updateHUD(); updateWorldCards();
+          SoundFX.cage(); launchConfetti(90);
+          showToast(`🎉 ${quiz.cage.name} kurtarıldı! +15 Altın!`);
+        } else if (quiz.mode === 'boss') {
+          if (currentWorld === 1) save.bossW1 = true;
+          else if (currentWorld === 2) save.bossW2 = true;
+          else if (currentWorld === 3) save.bossW3 = true;
+          else {
+            save.bossW4 = true;
+            if (!save.owned.includes('crown')) save.owned.push('crown');
+            save.equipped.crown = true;
+            syncAccessories();
+          }
+          save.coins += 40;
+          persist();
+          if (bossGroup) bossGroup.visible = false;
+          if (portalGlow) { portalGlow.material.color.setHex(currentWorld === 1 ? 0x38bdf8 : (currentWorld === 2 ? 0xfacc15 : 0xa855f7)); portalGlow.material.opacity = 0.88; }
+          updateHUD(); updateWorldCards();
+          if (currentWorld === 4) {
+            SoundFX.grad(); launchConfetti(220);
+            showGraduationModal();
+          } else {
+            SoundFX.win(); launchConfetti(160);
+            showRegularVictory();
+          }
+        }
+        return;
+      }
+      loadQuizQ();
+    }
+
+    function showRegularVictory() {
+      gamePaused = true;
+      document.getElementById('vic-regular').style.display = 'block';
+      document.getElementById('vic-graduation').style.display = 'none';
+      const nextBtn = document.getElementById('btn-vic-next');
+      if (currentWorld === 1) {
+        document.getElementById('vic-title').textContent = '1. Dünya: Yeşil Köy Tamamlandı!';
+        document.getElementById('vic-sub').innerHTML = 'Altın Muhafızı yendin (+40 Altın) ve <b>🗝️ Vadi Anahtarı</b>\'nı kazandın!';
+        nextBtn.textContent = '❄️ Karlı Vadi\'ye Geç!';
+      } else if (currentWorld === 2) {
+        document.getElementById('vic-title').textContent = '2. Dünya: Karlı Vadi Tamamlandı!';
+        document.getElementById('vic-sub').innerHTML = 'Buz Muhafızı\'nı yendin (+40 Altın) ve <b>🗝️ Çöl Anahtarı</b>\'nı kazandın!';
+        nextBtn.textContent = '🏜️ Altın Çöl\'e Geç!';
+      } else {
+        document.getElementById('vic-title').textContent = '3. Dünya: Altın Çöl Tamamlandı!';
+        document.getElementById('vic-sub').innerHTML = 'Çöl Muhafızı\'nı yendin (+40 Altın) ve <b>🗝️ Kale Anahtarı</b>\'nı kazandın!';
+        nextBtn.textContent = '🏰 Dev Kale\'ye Geç!';
+      }
+      document.getElementById('victory-modal').classList.remove('hidden');
+    }
+
+    function showGraduationModal() {
+      gamePaused = true;
+      document.getElementById('vic-regular').style.display = 'none';
+      document.getElementById('vic-graduation').style.display = 'block';
+
+      const totalBears = save.rescuedW1.length + save.rescuedW2.length + save.rescuedW3.length + save.rescuedW4.length;
+      const totalBoss = (save.bossW1 ? 1 : 0) + (save.bossW2 ? 1 : 0) + (save.bossW3 ? 1 : 0) + (save.bossW4 ? 1 : 0);
+      const totAns = save.totalCorrect + save.totalWrong;
+      const acc = totAns > 0 ? Math.round((save.totalCorrect / totAns) * 100) : 100;
+
+      document.getElementById('cert-student-name').textContent = save.name || "Kur'an Kaşifi";
+      document.getElementById('g-bears').textContent = `${totalBears} / 16`;
+      document.getElementById('g-bosses').textContent = `${totalBoss} / 4`;
+      document.getElementById('g-coins').textContent = `🪙 ${save.coins}`;
+      document.getElementById('g-acc').textContent = `%${acc}`;
+
+      document.getElementById('victory-modal').classList.remove('hidden');
+    }
+
+    /* =========================================================
+       7. HUD, DÜKKAN, DEFTER, KONFETİ VE OLAYLAR
+       ========================================================= */
+    let toastT = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.add('show');
+      if (toastT) clearTimeout(toastT);
+      toastT = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function updateHUD() {
+      const wEl = document.getElementById('hud-world');
+      const rCnt = getRescuedArr(currentWorld).length;
+      const bDone = getBossDone(currentWorld);
+
+      wEl.textContent = currentWorld === 1 ? '🌿 1. Dünya: Yeşil Köy' : (currentWorld === 2 ? '❄️ 2. Dünya: Karlı Vadi' : (currentWorld === 3 ? '🏜️ 3. Dünya: Altın Çöl' : '🏰 4. Dünya: Dev Kale'));
+      wEl.className = `hud-pill world-w${currentWorld}`;
+      document.getElementById('hud-cages').textContent = `🐻 ${rCnt} / 4`;
+      document.getElementById('hud-coins').textContent = `🪙 ${save.coins}`;
+
+      const kEl = document.getElementById('hud-key');
+      if (bDone) {
+        kEl.textContent = currentWorld === 1 ? '🗝️ Vadi Anahtarı' : (currentWorld === 2 ? '🗝️ Çöl Anahtarı' : (currentWorld === 3 ? '🗝️ Kale Anahtarı' : '👑 Kaşif Tacı'));
+        kEl.className = 'hud-pill key-unlocked';
+      } else {
+        kEl.textContent = currentWorld === 4 ? '👑 Kilitli' : '🗝️ Kilitli';
+        kEl.className = 'hud-pill key-locked';
+      }
+
+      const nb = document.getElementById('nb-badge');
+      nb.textContent = save.wrongs.length;
+      nb.classList.toggle('show', save.wrongs.length > 0);
+    }
+
+    function updateWorldCards() {
+      document.getElementById('stat-w1').textContent = `🐻 ${save.rescuedW1.length}/4 • ${save.bossW1 ? '✅ Tamamlandı' : '⚔️ Altın Muhafız'}`;
+      document.getElementById('stat-w2').textContent = `🐻 ${save.rescuedW2.length}/4 • ${save.bossW2 ? '✅ Tamamlandı' : '❄️ Buz Muhafızı'}`;
+      document.getElementById('stat-w3').textContent = `🐻 ${save.rescuedW3.length}/4 • ${save.bossW3 ? '✅ Tamamlandı' : '☀️ Çöl Muhafızı'}`;
+      document.getElementById('stat-w4').textContent = `🐻 ${save.rescuedW4.length}/4 • ${save.bossW4 ? '🎓 Mezun!' : '👑 Büyük Muhafız'}`;
+      const tMode = save.teacherMode !== false;
+      document.getElementById('pick-w2').classList.toggle('locked-world', !tMode && !save.bossW1);
+      document.getElementById('pick-w3').classList.toggle('locked-world', !tMode && !save.bossW2);
+      document.getElementById('pick-w4').classList.toggle('locked-world', !tMode && !save.bossW3);
+    }
+
+    function openShop() {
+      gamePaused = true;
+      document.getElementById('shop-coins-txt').textContent = `Toplam Altının: 🪙 ${save.coins}`;
+      const grid = document.getElementById('shop-grid');
+      grid.innerHTML = '';
+      SHOP_ITEMS.forEach(item => {
+        const owned = save.owned.includes(item.id);
+        const eq = Boolean(save.equipped[item.id]);
+        const card = document.createElement('div');
+        card.className = 'shop-item' + (eq ? ' equipped' : '');
+        card.innerHTML = `<div class="shop-icon">${item.icon}</div><div class="shop-name">${item.name}</div>`;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'shop-btn' + (eq ? ' on' : (owned ? ' equip' : ''));
+        btn.textContent = eq ? '✅ Takılı (Çıkar)' : (owned ? '👕 Tak' : `🪙 ${item.price} Satın Al`);
+        btn.addEventListener('click', () => {
+          if (!owned) {
+            if (save.coins < item.price) { SoundFX.wrong(); showToast('🪙 Yeterli altının yok! Altın topla veya soru çöz.'); return; }
+            save.coins -= item.price;
+            save.owned.push(item.id);
+            save.equipped[item.id] = true;
+            SoundFX.coin();
+          } else {
+            save.equipped[item.id] = !save.equipped[item.id];
+            SoundFX.correct();
+          }
+          persist(); syncAccessories(); updateHUD(); openShop();
+        });
+        card.appendChild(btn);
+        grid.appendChild(card);
+      });
+      document.getElementById('shop-modal').classList.remove('hidden');
+    }
+
+    function openNotebook() {
+      gamePaused = true;
+      const box = document.getElementById('notes-list');
+      const drillBtn = document.getElementById('btn-start-drill');
+      box.innerHTML = '';
+      if (!save.wrongs.length) {
+        box.innerHTML = '<div style="text-align:center; font-weight:800; color:#15803d; padding:14px;">🌟 Kaşif Defterin tertemiz! Henüz yanlış yapılan soru yok.</div>';
+        drillBtn.style.display = 'none';
+      } else {
+        drillBtn.style.display = 'block';
+        drillBtn.textContent = `🔄 Yanlışlarımla Kısa Antrenman (${save.wrongs.length} Soru)`;
+        save.wrongs.forEach(w => {
+          const d = document.createElement('div');
+          d.className = 'note-item';
+          d.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; font-weight:800; font-size:0.86rem;">
+            <span>${w.arabic ? `<span style="font-family:var(--arabic-font); font-size:1.55rem; margin-right:8px;">${w.arabic}</span>` : ''}${w.prompt.replace(/<[^>]+>/g, '')}</span>
+            <span style="background:#dcfce7; color:#166534; padding:2px 10px; border-radius:999px;">✅ ${w.ans}</span>
+          </div><div style="font-size:0.8rem; font-weight:700; color:#92400e;">💡 Kural: ${w.rule}</div>`;
+          box.appendChild(d);
+        });
+      }
+      document.getElementById('notebook-modal').classList.remove('hidden');
+    }
+
+    function performInteraction() {
+      if (!activeInteraction || gamePaused) return;
+      const rCnt = getRescuedArr(currentWorld).length;
+      if (activeInteraction.type === 'cage') startQuiz('cage', activeInteraction.data);
+      else if (activeInteraction.type === 'shop') openShop();
+      else if (activeInteraction.type === 'boss') {
+        if (rCnt < 4) { SoundFX.wrong(); showToast(`🔒 Önce 4 arkadaşını kurtarmalısın! (${rCnt}/4)`); }
+        else startQuiz('boss');
+      } else if (activeInteraction.type === 'portal_w2') { SoundFX.portal(); loadWorld(2); showToast('❄️ 2. Dünya: Karlı Vadi\'ye hoş geldin!'); }
+      else if (activeInteraction.type === 'portal_w3') { SoundFX.portal(); loadWorld(3); showToast('🏜️ 3. Dünya: Altın Çöl\'e hoş geldin!'); }
+      else if (activeInteraction.type === 'portal_w4') { SoundFX.portal(); loadWorld(4); showToast('🏰 4. Dünya: Dev Kale\'ye hoş geldin!'); }
+      else if (activeInteraction.type === 'graduation') { SoundFX.grad(); launchConfetti(180); showGraduationModal(); }
+    }
+
+    /* Konfeti */
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confArr = [], confRaf = null;
+    function launchConfetti(cnt = 130) {
+      confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight;
+      const cols = ['#facc15', '#38bdf8', '#22c55e', '#a855f7', '#ef4444', '#ffffff'];
+      confArr = Array.from({ length: cnt }, () => ({
+        x: Math.random() * confettiCanvas.width, y: Math.random() * -confettiCanvas.height * 0.4,
+        w: 8 + Math.random() * 8, h: 5 + Math.random() * 6,
+        color: cols[Math.floor(Math.random() * cols.length)],
+        vx: (Math.random() - 0.5) * 4.5, vy: 2.8 + Math.random() * 4.5,
+        rot: Math.random() * 6, vRot: (Math.random() - 0.5) * 0.2
+      }));
+      function loop() {
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        let act = false;
+        for (const p of confArr) {
+          p.x += p.vx; p.y += p.vy; p.rot += p.vRot;
+          if (p.y < confettiCanvas.height + 20) act = true;
+          cCtx.save(); cCtx.translate(p.x, p.y); cCtx.rotate(p.rot);
+          cCtx.fillStyle = p.color; cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          cCtx.restore();
+        }
+        if (act) confRaf = requestAnimationFrame(loop);
+        else cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+      if (confRaf) cancelAnimationFrame(confRaf);
+      loop();
+    }
+
+    /* Sanal Joystick */
+    const joyZone = document.getElementById('joystick-zone');
+    const joyKnob = document.getElementById('joystick-knob');
+    joyZone.addEventListener('pointerdown', (e) => {
+      e.stopPropagation(); joy.active = true; joy.pid = e.pointerId;
+      joyZone.setPointerCapture(e.pointerId); updateJoy(e);
+    });
+    joyZone.addEventListener('pointermove', (e) => { if (joy.active && e.pointerId === joy.pid) updateJoy(e); });
+    function endJoy() { joy.active = false; joy.dx = 0; joy.dy = 0; joyKnob.style.transform = 'translate(0,0)'; }
+    joyZone.addEventListener('pointerup', endJoy);
+    joyZone.addEventListener('pointercancel', endJoy);
+    function updateJoy(e) {
+      const rect = joyZone.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2, maxR = rect.width * 0.36;
+      let dx = e.clientX - cx, dy = e.clientY - cy;
+      const d = Math.hypot(dx, dy);
+      if (d > maxR) { dx = (dx / d) * maxR; dy = (dy / d) * maxR; }
+      joy.dx = dx / maxR; joy.dy = dy / maxR;
+      joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+    }
+
+    /* Klavye ve Buton Olayları */
+    window.addEventListener('keydown', (e) => {
+      keys[e.code] = true;
+      if (!document.getElementById('quiz-modal').classList.contains('hidden') && !quiz.locked) {
+        if (e.key === '1') answerQuiz(0);
+        else if (e.key === '2') answerQuiz(1);
+        else if (e.key === '3') answerQuiz(2);
+        return;
+      }
+      if (e.code === 'Space') { e.preventDefault(); triggerJump(); }
+      if (e.code === 'KeyE' || e.code === 'Enter') performInteraction();
+    });
+    window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+    document.getElementById('btn-jump').addEventListener('pointerdown', (e) => { e.preventDefault(); triggerJump(); });
+    document.getElementById('btn-interact').addEventListener('pointerdown', (e) => { e.preventDefault(); performInteraction(); });
+
+    document.querySelectorAll('#q-options .opt-btn').forEach(btn => {
+      btn.addEventListener('click', () => answerQuiz(parseInt(btn.dataset.idx, 10)));
+    });
+    document.getElementById('btn-quiz-next').addEventListener('click', nextQuizStep);
+
+    function selectWorld(wNum) {
+      save.name = document.getElementById('inp-name').value.trim() || "Kur'an Kaşifi";
+      persist();
+      const tMode = save.teacherMode !== false;
+      if (!tMode && wNum === 2 && !save.bossW1) { SoundFX.wrong(); showToast('🔒 Önce 1. Dünya Muhafızını yenmelisin!'); return; }
+      if (!tMode && wNum === 3 && !save.bossW2) { SoundFX.wrong(); showToast('🔒 Önce 2. Dünya Muhafızını yenmelisin!'); return; }
+      if (!tMode && wNum === 4 && !save.bossW3) { SoundFX.wrong(); showToast('🔒 Önce 3. Dünya Muhafızını yenmelisin!'); return; }
+      loadWorld(wNum);
+      document.getElementById('start-modal').classList.add('hidden');
+      gamePaused = false;
+      SoundFX.portal();
+    }
+
+    document.getElementById('pick-w1').addEventListener('click', () => selectWorld(1));
+    document.getElementById('pick-w2').addEventListener('click', () => selectWorld(2));
+    document.getElementById('pick-w3').addEventListener('click', () => selectWorld(3));
+    document.getElementById('pick-w4').addEventListener('click', () => selectWorld(4));
+    document.getElementById('btn-play-castle').addEventListener('click', () => selectWorld(4));
+
+    document.getElementById('chk-teacher').addEventListener('change', (e) => {
+      save.teacherMode = e.target.checked;
+      persist(); updateWorldCards();
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      save = defaultSave();
+      persist(); syncAccessories(); loadWorld(4); updateWorldCards();
+      document.getElementById('inp-name').value = save.name;
+      showToast('🗑️ Tüm ilerleme sıfırlandı!');
+    });
+
+    document.getElementById('btn-worlds').addEventListener('click', () => {
+      gamePaused = true; updateWorldCards();
+      document.getElementById('start-modal').classList.remove('hidden');
+    });
+    document.getElementById('btn-shop').addEventListener('click', openShop);
+    document.getElementById('btn-close-shop').addEventListener('click', () => {
+      document.getElementById('shop-modal').classList.add('hidden'); gamePaused = false;
+    });
+
+    const gTabs = [
+      { btn: 'tab-w1', panel: 'panel-w1' },
+      { btn: 'tab-w2', panel: 'panel-w2' },
+      { btn: 'tab-w3', panel: 'panel-w3' },
+      { btn: 'tab-w4', panel: 'panel-w4' }
+    ];
+    gTabs.forEach(t => {
+      document.getElementById(t.btn).addEventListener('click', () => {
+        gTabs.forEach(x => {
+          document.getElementById(x.btn).classList.toggle('active', x.btn === t.btn);
+          document.getElementById(x.panel).style.display = x.btn === t.btn ? 'block' : 'none';
+        });
+      });
+    });
+
+    document.getElementById('btn-guide').addEventListener('click', () => { gamePaused = true; document.getElementById('guide-modal').classList.remove('hidden'); });
+    document.getElementById('btn-start-guide').addEventListener('click', () => { gamePaused = true; document.getElementById('guide-modal').classList.remove('hidden'); });
+    document.getElementById('btn-close-guide').addEventListener('click', () => {
+      document.getElementById('guide-modal').classList.add('hidden');
+      if (document.getElementById('start-modal').classList.contains('hidden')) gamePaused = false;
+    });
+
+    document.getElementById('btn-notebook').addEventListener('click', openNotebook);
+    document.getElementById('btn-close-notebook').addEventListener('click', () => {
+      document.getElementById('notebook-modal').classList.add('hidden'); gamePaused = false;
+    });
+    document.getElementById('btn-start-drill').addEventListener('click', () => {
+      document.getElementById('notebook-modal').classList.add('hidden');
+      startQuiz('drill');
+    });
+
+    document.getElementById('btn-sound').addEventListener('click', () => {
+      const on = SoundFX.toggle();
+      document.getElementById('btn-sound').textContent = on ? '🔊' : '🔇';
+    });
+
+    document.getElementById('btn-vic-stay').addEventListener('click', () => { document.getElementById('victory-modal').classList.add('hidden'); gamePaused = false; });
+    document.getElementById('btn-vic-next').addEventListener('click', () => {
+      document.getElementById('victory-modal').classList.add('hidden');
+      loadWorld(currentWorld + 1); gamePaused = false; SoundFX.portal();
+    });
+    document.getElementById('btn-grad-stay').addEventListener('click', () => { document.getElementById('victory-modal').classList.add('hidden'); gamePaused = false; });
+    document.getElementById('btn-grad-worlds').addEventListener('click', () => {
+      document.getElementById('victory-modal').classList.add('hidden');
+      updateWorldCards();
+      document.getElementById('start-modal').classList.remove('hidden');
+    });
+
+    window.onload = function () {
+      document.getElementById('inp-name').value = save.name || "Kur'an Kaşifi";
+      document.getElementById('chk-teacher').checked = save.teacherMode !== false;
+      initThree();
+    };
+  </script>
+</body>
+</html>
+<!-- TÜBİTAK 2204-B Portal Araştırma Veri Köprüsü -->
+<script>
+(function(){
+  if (window.__kuran5BridgeInstalled) return;
+  window.__kuran5BridgeInstalled = true;
+  function send(ev, extra) {
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage(Object.assign({ type: 'kuran5_telemetry', event: ev }, extra || {}), '*');
+      }
+    } catch(e) {}
+  }
+  try {
+    var origPlay = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function() {
+      send('audio_play');
+      return origPlay.apply(this, arguments);
+    };
+  } catch(e) {}
+  document.addEventListener('click', function(e) {
+    try {
+      var el = e.target && e.target.closest ? e.target.closest('button, [role="button"], .card, .word, .ayah, .letter, .tile, .cell, .option, .choice, .ans-btn, .drill-btn') : null;
+      if (!el) return;
+      send('interaction');
+      var txt = (el.innerText || el.getAttribute('aria-label') || '').toLowerCase();
+      if (txt.indexOf('tamir') !== -1 || txt.indexOf('düzelt') !== -1 || txt.indexOf('tekrar dene') !== -1) {
+        send('tamir');
+      }
+    } catch(err) {}
+  }, true);
+})();
+</script>

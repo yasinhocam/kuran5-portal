@@ -1,0 +1,51 @@
+/* =========================================================
+   5. Sınıf Kur'an-ı Kerim Portalı — Yerel Çevrimdışı Kur'an Fontu
+   file:// protokolü ve çevrimdışı sınıf bilgisayarları için
+   ========================================================= */
+
+@font-face {
+  font-family: 'Scheherazade New';
+  src: url('./ScheherazadeNew-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Scheherazade New';
+  src: url('./ScheherazadeNew-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Scheherazade New';
+  src: url('./ScheherazadeNew-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Scheherazade New';
+  src: url('./ScheherazadeNew-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ar-font: 'Scheherazade New', 'Amiri', 'Traditional Arabic', serif;
+  --arabic-font: 'Scheherazade New', 'Amiri', 'Traditional Arabic', serif;
+}
+
+.ar-inline,
+.verse-ar-line,
+.lens-word,
+.ar-show,
+.ar-opt,
+.hunt-word-btn,
+.surah-ar-title {
+  font-family: var(--ar-font);
+}

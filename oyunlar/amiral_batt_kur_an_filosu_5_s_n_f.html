@@ -1,0 +1,2643 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="robots" content="noindex, nofollow">
+  <title>Amiral Battı: Kur'an Filosu (5. Sınıf)</title>
+  <!-- Arapça hareke, cezim, şedde, tenvin ve asar/çeker işaretlerinin net görünmesi için yerel çevrimdışı font -->
+  <link rel="stylesheet" href="../fonts/kuran-font.css" />
+
+  <style>
+    /* =========================================================
+       1. TEMA DEĞİŞKENLERİ VE 3D PİXAR DENİZCİLİK ATMOSFERİ
+       ========================================================= */
+    :root {
+      --ocean-deep: #0c4a6e;
+      --ocean-mid: #0284c7;
+      --ocean-light: #38bdf8;
+      --ocean-foam: #e0f2fe;
+      --wood-dark: #451a03;
+      --wood-mid: #78350f;
+      --wood-light: #b45309;
+      --gold: #facc15;
+      --gold-dark: #ca8a04;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --text-dark: #0f172a;
+      --ar-font: 'Scheherazade New', 'Amiri', 'Traditional Arabic', serif;
+      --arabic-font: 'Scheherazade New', 'Amiri', 'Traditional Arabic', serif;
+      --ui-font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      font-family: var(--ui-font);
+      color: var(--text-dark);
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 35%, #0369a1 72%, #0c4a6e 100%);
+      overflow-x: hidden;
+      touch-action: manipulation;
+    }
+
+    /* Arka Plan Hareketli Bulutlar ve Okyanus Dalgaları */
+    .ocean-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 999px;
+      filter: blur(1px);
+      animation: cloudFloat 26s linear infinite alternate;
+    }
+    .bg-cloud.c1 { width: 170px; height: 46px; top: 18px; left: 6%; }
+    .bg-cloud.c2 { width: 220px; height: 54px; top: 38px; right: 10%; animation-duration: 32s; animation-direction: alternate-reverse; }
+    .bg-cloud.c3 { width: 140px; height: 38px; top: 74px; left: 42%; opacity: 0.55; animation-duration: 22s; }
+
+    @keyframes cloudFloat {
+      from { transform: translateX(-24px); }
+      to   { transform: translateX(36px); }
+    }
+
+    .wave-layer {
+      position: absolute;
+      left: -10%;
+      width: 120%;
+      height: 120px;
+      bottom: 0;
+      opacity: 0.22;
+      background: radial-gradient(circle at 50% 0%, #7dd3fc 0%, transparent 70%);
+      animation: waveSway 7s ease-in-out infinite alternate;
+    }
+    .wave-layer.w2 {
+      bottom: 40px;
+      opacity: 0.14;
+      animation-duration: 10s;
+      animation-direction: alternate-reverse;
+    }
+
+    @keyframes waveSway {
+      from { transform: translateX(-2%) translateY(0); }
+      to   { transform: translateX(2%) translateY(8px); }
+    }
+
+    #app {
+      position: relative;
+      z-index: 2;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 12px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    /* =========================================================
+       2. ÜST DENİZCİ HUD ÇUBUĞU VE KAPTAN / AMİRAL AVATARLARI
+       ========================================================= */
+    .naval-hud {
+      background: linear-gradient(180deg, #92400e 0%, #78350f 55%, #451a03 100%);
+      border: 3px solid #facc15;
+      border-radius: 22px;
+      padding: 8px 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.38), inset 0 2px 4px rgba(254, 240, 138, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .captain-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.42);
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      border-radius: 16px;
+      padding: 5px 12px 5px 7px;
+      color: #ffffff;
+      min-width: 195px;
+    }
+
+    .captain-card.ai-card {
+      flex-direction: row-reverse;
+      padding: 5px 7px 5px 12px;
+      text-align: right;
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    .avatar-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #38bdf8, #0369a1);
+      border: 2.5px solid #fef08a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .ai-card .avatar-box {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      border-color: #38bdf8;
+    }
+
+    .cap-info { display: flex; flex-direction: column; gap: 2px; }
+    .cap-name { font-weight: 900; font-size: 0.96rem; color: #fef08a; }
+    .cap-sub  { font-weight: 800; font-size: 0.78rem; color: #e0f2fe; }
+
+    .hud-center-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .turn-banner {
+      background: linear-gradient(135deg, #fef08a, #facc15);
+      color: #451a03;
+      font-weight: 900;
+      font-size: clamp(0.84rem, 1.5vw, 1.04rem);
+      padding: 5px 18px;
+      border-radius: 999px;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      transition: all 0.22s ease;
+    }
+
+    .turn-banner.ai-turn {
+      background: linear-gradient(135deg, #fb923c, #dc2626);
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    .hud-tools {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tool-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2.5px solid #fef08a;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(15, 23, 42, 0.35);
+      transition: transform 0.12s ease;
+    }
+
+    .tool-btn:active { transform: translateY(2px); }
+
+    /* Robo-AI LED Vizör Duyguları */
+    .robo-eye-hit, .robo-eye-miss, .robo-eye-defeat { display: none; }
+    #svg-robo-avatar.mood-hit .robo-eye-scan { display: none; }
+    #svg-robo-avatar.mood-hit .robo-eye-hit { display: block; }
+    #svg-robo-avatar.mood-miss .robo-eye-scan { display: none; }
+    #svg-robo-avatar.mood-miss .robo-eye-miss { display: block; }
+    #svg-robo-avatar.mood-defeat .robo-eye-scan { display: none; }
+    #svg-robo-avatar.mood-defeat .robo-eye-defeat { display: block; }
+
+    /* =========================================================
+       3. SÜPER GÜÇ VE KOMBO ENERJİ BARI
+       ========================================================= */
+    .power-bar {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(6px);
+      border: 2.5px solid rgba(125, 211, 252, 0.5);
+      border-radius: 18px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: #ffffff;
+    }
+
+    .energy-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .energy-label { font-weight: 900; font-size: 0.88rem; color: #fde047; white-space: nowrap; }
+
+    .energy-track {
+      flex: 1;
+      max-width: 200px;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .energy-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #facc15, #f97316);
+      border-radius: 999px;
+      transition: width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .power-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pwr-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 2.5px solid #94a3b8;
+      background: rgba(30, 41, 59, 0.85);
+      color: #94a3b8;
+      font-family: var(--ui-font);
+      font-weight: 900;
+      font-size: 0.84rem;
+      cursor: not-allowed;
+      transition: all 0.18s ease;
+    }
+
+    .pwr-btn.ready {
+      cursor: pointer;
+      color: #ffffff;
+      border-color: #fde047;
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.55);
+      animation: pulseReady 1s infinite alternate;
+    }
+
+    .pwr-btn.active-mode {
+      background: linear-gradient(135deg, #f59e0b, #ea580c) !important;
+      border-color: #ffffff !important;
+      transform: scale(1.05);
+    }
+
+    @keyframes pulseReady {
+      from { transform: scale(1); }
+      to   { transform: scale(1.04); }
+    }
+
+    /* =========================================================
+       4. ÇİFT 7x7 DENİZ HARİTASI VE GEMİ GRAFİKLERİ
+       ========================================================= */
+    .boards-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: start;
+      flex: 1;
+    }
+
+    .board-card {
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 24px;
+      padding: 12px 14px 14px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.34);
+      border: 4px solid #7dd3fc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .board-card.enemy-card {
+      border-color: #fca5a5;
+    }
+
+    .board-card.active-target {
+      box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.75), 0 14px 32px rgba(15, 23, 42, 0.36);
+    }
+
+    .board-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .board-title {
+      font-weight: 900;
+      font-size: clamp(0.95rem, 1.7vw, 1.18rem);
+      color: #0c4a6e;
+    }
+
+    .enemy-card .board-title { color: #991b1b; }
+
+    .board-hint {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .enemy-card .board-hint {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    /* 7x7 Izgara */
+    .sea-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      width: 100%;
+      max-width: 410px;
+      aspect-ratio: 1 / 1;
+      background: linear-gradient(145deg, #0369a1, #0c4a6e);
+      padding: 7px;
+      border-radius: 18px;
+      border: 3px solid #0f172a;
+      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .cell {
+      position: relative;
+      border-radius: 9px;
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      border: 1.5px solid rgba(224, 242, 254, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.15s ease, background 0.2s ease;
+      overflow: hidden;
+    }
+
+    .enemy-grid .cell:hover:not(.hit):not(.miss) {
+      filter: brightness(1.18);
+      transform: scale(1.06);
+      border-color: #fde047;
+      z-index: 2;
+    }
+
+    .enemy-grid .cell.radar-highlight {
+      border: 2.5px solid #4ade80 !important;
+      box-shadow: inset 0 0 12px rgba(74, 222, 128, 0.75);
+    }
+
+    /* Stilize Gemi Bölümleri (Pruva / Gövde / Kıç) */
+    .cell.has-ship {
+      background: linear-gradient(180deg, #64748b 0%, #334155 100%);
+      border-color: #cbd5e1;
+    }
+    .cell.ship-h-start { border-radius: 18px 4px 4px 18px; }
+    .cell.ship-h-mid   { border-radius: 3px; }
+    .cell.ship-h-end   { border-radius: 4px 18px 18px 4px; }
+    .cell.ship-v-start { border-radius: 18px 18px 4px 4px; }
+    .cell.ship-v-mid   { border-radius: 3px; }
+    .cell.ship-v-end   { border-radius: 4px 4px 18px 18px; }
+
+    .ship-porthole {
+      width: 34%;
+      height: 34%;
+      border-radius: 50%;
+      background: #fde047;
+      border: 2px solid #0f172a;
+      box-shadow: 0 0 6px rgba(250, 204, 21, 0.7);
+      pointer-events: none;
+    }
+
+    /* İsabet & Iska & Batık Efektleri */
+    .cell.miss {
+      background: linear-gradient(180deg, #0ea5e9 0%, #0369a1 100%);
+      cursor: default;
+    }
+
+    .cell.miss::after {
+      content: '🌊';
+      font-size: clamp(0.95rem, 2.2vw, 1.35rem);
+      animation: splashPop 0.4s ease;
+    }
+
+    @keyframes splashPop {
+      0%   { transform: scale(0.2); opacity: 0.2; }
+      60%  { transform: scale(1.25); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    .cell.hit {
+      background: linear-gradient(135deg, #f97316, #dc2626) !important;
+      border-color: #fef08a !important;
+      cursor: default;
+      animation: hitShake 0.42s ease;
+    }
+
+    .cell.hit::after {
+      content: '💥';
+      font-size: clamp(1rem, 2.3vw, 1.4rem);
+      z-index: 3;
+    }
+
+    .cell.sunk {
+      background: linear-gradient(135deg, #7f1d1d, #450a0a) !important;
+      border-color: #f87171 !important;
+    }
+
+    .cell.sunk::after {
+      content: '🔥';
+      font-size: clamp(1rem, 2.2vw, 1.35rem);
+      z-index: 3;
+    }
+
+    @keyframes hitShake {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.16) rotate(-4deg); }
+      55% { transform: scale(0.94) rotate(4deg); }
+    }
+
+    /* Gemi Durum Rozetleri (Harita Altı) */
+    .fleet-status {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .ship-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 2px solid #cbd5e1;
+    }
+
+    .ship-pill.sunk-pill {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #fca5a5;
+      text-decoration: line-through;
+      opacity: 0.75;
+    }
+
+    /* Canlı Savaş Bildirim Tostu */
+    .battle-toast {
+      position: fixed;
+      top: 86px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.8);
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fef08a;
+      border: 3px solid #facc15;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: clamp(0.92rem, 1.8vw, 1.2rem);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      z-index: 160;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      text-align: center;
+      max-width: 92vw;
+    }
+
+    .battle-toast.show { opacity: 1; transform: translateX(-50%) scale(1); }
+    .battle-toast.hit-toast { background: linear-gradient(135deg, #ea580c, #dc2626); color: #ffffff; border-color: #fef08a; }
+    .battle-toast.sunk-toast { background: linear-gradient(135deg, #16a34a, #0284c7); color: #ffffff; border-color: #fef08a; }
+
+    /* =========================================================
+       5. MODALLAR (KURULUM, DİZİLİM, SORU, REHBER, SEYİR DEFTERİ)
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 10px;
+    }
+
+    .modal-backdrop.hidden { display: none; }
+
+    .modal-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 840px;
+      max-height: 94vh;
+      overflow-y: auto;
+      border-radius: 26px;
+      padding: clamp(14px, 2.4vw, 24px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border: 4px solid #7dd3fc;
+    }
+
+    .modal-title {
+      text-align: center;
+      font-size: clamp(1.3rem, 2.5vw, 1.88rem);
+      font-weight: 900;
+      color: #0c4a6e;
+      margin-bottom: 3px;
+    }
+
+    .modal-subtitle {
+      text-align: center;
+      color: #64748b;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    /* Madalya Vitrini */
+    .medal-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #0c4a6e, #0f172a);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 9px 14px;
+      margin-bottom: 12px;
+      border: 2px solid #38bdf8;
+    }
+
+    .medal-list { display: flex; gap: 7px; flex-wrap: wrap; }
+    .medal-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      background: rgba(255, 255, 255, 0.08);
+      color: #94a3b8;
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      filter: grayscale(1);
+    }
+    .medal-pill.unlocked {
+      filter: none;
+      color: #ffffff;
+      background: rgba(250, 204, 21, 0.22);
+      border-color: #facc15;
+    }
+
+    .profile-stats { display: flex; gap: 12px; font-size: 0.8rem; font-weight: 800; color: #bae6fd; }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .input-group label { display: block; font-weight: 800; font-size: 0.84rem; margin-bottom: 5px; color: #334155; }
+    .text-input {
+      width: 100%;
+      padding: 9px 13px;
+      border-radius: 13px;
+      border: 2.5px solid #cbd5e1;
+      font-family: var(--ui-font);
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #0f172a;
+      outline: none;
+    }
+    .text-input:focus { border-color: #0284c7; }
+
+    .section-box {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .section-header h3 { font-size: 0.92rem; font-weight: 900; color: #1e293b; }
+
+    .mini-btn {
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .mini-btn:hover { background: #cbd5e1; }
+
+    .seg-group { display: flex; gap: 6px; }
+    .seg-btn {
+      flex: 1;
+      padding: 8px 6px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-family: var(--ui-font);
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: #334155;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: #0284c7;
+      border-color: #0369a1;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #0c4a6e;
+    }
+
+    .diff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .diff-btn {
+      padding: 8px 6px;
+      border-radius: 13px;
+      border: 2.5px solid #cbd5e1;
+      background: #ffffff;
+      cursor: pointer;
+      text-align: center;
+      font-family: var(--ui-font);
+    }
+    .diff-btn strong { display: block; font-size: 0.88rem; color: #0f172a; }
+    .diff-btn small { display: block; font-size: 0.72rem; font-weight: 700; color: #64748b; margin-top: 2px; }
+    .diff-btn.active[data-diff="easy"] { border-color: #16a34a; background: #f0fdf4; box-shadow: 0 3px 0 #16a34a; }
+    .diff-btn.active[data-diff="medium"] { border-color: #f59e0b; background: #fffbeb; box-shadow: 0 3px 0 #d97706; }
+    .diff-btn.active[data-diff="hard"] { border-color: #dc2626; background: #fef2f2; box-shadow: 0 3px 0 #dc2626; }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 6px;
+    }
+    .topic-check {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 6px 9px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.8rem;
+      color: #1e293b;
+    }
+    .topic-check:has(input:checked) { border-color: #0284c7; background: #f0f9ff; color: #0369a1; }
+    .topic-check input { width: 16px; height: 16px; accent-color: #0284c7; cursor: pointer; flex-shrink: 0; }
+
+    /* Filo Dizilim Alanı */
+    .placement-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .ship-selector-list { display: flex; flex-direction: column; gap: 7px; }
+    .ship-select-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 13px;
+      border: 2.5px solid #cbd5e1;
+      background: #ffffff;
+      font-family: var(--ui-font);
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: #0f172a;
+      cursor: pointer;
+    }
+    .ship-select-btn.selected { border-color: #0284c7; background: #e0f2fe; color: #0369a1; }
+    .ship-select-btn.placed { border-color: #16a34a; background: #f0fdf4; color: #166534; }
+
+    .place-actions { display: flex; gap: 8px; margin-top: 8px; }
+
+    /* Soru Modalı */
+    .question-modal-card {
+      max-width: 640px;
+      border-color: #facc15;
+    }
+
+    .neutral-q-chip {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 2px solid #7dd3fc;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.86rem;
+      margin-bottom: 10px;
+    }
+
+    .q-prompt {
+      font-size: clamp(1.04rem, 2.2vw, 1.34rem);
+      font-weight: 800;
+      color: #1e293b;
+      text-align: center;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+    .q-prompt strong { color: #dc2626; }
+
+    .arabic-display {
+      font-family: var(--arabic-font);
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: clamp(2.3rem, 5vw, 3.2rem);
+      line-height: 2.05;
+      font-weight: 700;
+      color: #0f172a;
+      text-align: center;
+      margin: 2px 0 10px;
+      padding: 2px 10px;
+    }
+
+    .arabic-opt {
+      font-family: var(--arabic-font);
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: clamp(1.95rem, 3.8vw, 2.7rem);
+      line-height: 1.75;
+      font-weight: 700;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      position: relative;
+      width: 100%;
+      min-height: 56px;
+      border: none;
+      border-radius: 16px;
+      padding: 8px 50px 8px 18px;
+      color: #ffffff;
+      font-family: var(--ui-font);
+      font-size: clamp(1.04rem, 2vw, 1.38rem);
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 60%, #0369a1 100%);
+      box-shadow: 0 5px 0 #0c4a6e, 0 8px 14px rgba(2, 132, 199, 0.25);
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .opt-btn:active:not(.locked) { transform: translateY(3px); box-shadow: 0 2px 0 #0c4a6e; }
+    .opt-btn.correct-flash { background: linear-gradient(180deg, #22c55e, #16a34a) !important; box-shadow: 0 5px 0 #15803d !important; }
+    .opt-btn.wrong-flash { background: linear-gradient(180deg, #ef4444, #b91c1c) !important; box-shadow: 0 5px 0 #7f1d1d !important; }
+    .opt-btn.locked { pointer-events: none; opacity: 0.78; }
+
+    .key-badge {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.26);
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .misfire-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #fef2f2;
+      border: 2.5px solid #fca5a5;
+      color: #991b1b;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: none;
+    }
+    .misfire-box.show { display: block; }
+
+    /* Butonlar */
+    .primary-cta {
+      width: 100%;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #ffffff;
+      font-family: var(--ui-font);
+      font-size: 1.1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #15803d;
+    }
+    .primary-cta:active { transform: translateY(3px); box-shadow: 0 2px 0 #15803d; }
+    .primary-cta:disabled { filter: grayscale(0.7); opacity: 0.65; cursor: not-allowed; }
+
+    .secondary-cta {
+      width: 100%;
+      padding: 11px 16px;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 16px;
+      background: #f1f5f9;
+      color: #334155;
+      font-family: var(--ui-font);
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #cbd5e1;
+    }
+
+    .rematch-cta {
+      width: 100%;
+      padding: 12px 18px;
+      margin-bottom: 10px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      font-family: var(--ui-font);
+      font-size: 1.04rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #c2410c;
+    }
+
+    .guide-open-btn {
+      width: 100%;
+      margin-bottom: 9px;
+      padding: 9px 14px;
+      border-radius: 14px;
+      border: 2.5px solid #38bdf8;
+      background: #f0f9ff;
+      color: #0369a1;
+      font-family: var(--ui-font);
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .error-msg { color: #dc2626; font-weight: 800; font-size: 0.86rem; text-align: center; margin-bottom: 7px; min-height: 18px; }
+
+    /* Rehber ve Seyir Defteri */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    .guide-card {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .guide-card h4 { font-size: 0.9rem; font-weight: 900; color: #0369a1; }
+    .guide-desc { font-size: 0.79rem; font-weight: 700; color: #475569; line-height: 1.32; }
+    .guide-ex {
+      font-family: var(--arabic-font);
+      direction: rtl;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 2px 8px;
+      text-align: center;
+    }
+
+    .winner-banner {
+      text-align: center;
+      padding: 15px;
+      border-radius: 18px;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+    .winner-banner.win { background: linear-gradient(135deg, #0284c7, #16a34a); }
+    .winner-banner.lose { background: linear-gradient(135deg, #ea580c, #991b1b); }
+
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat-card { background: #f0f9ff; border: 2px solid #bae6fd; border-radius: 14px; padding: 9px; text-align: center; }
+    .stat-val { font-size: 1.3rem; font-weight: 900; color: #0369a1; }
+    .stat-lbl { font-size: 0.76rem; font-weight: 800; color: #475569; }
+
+    .review-box { background: #fefce8; border: 2.5px solid #fde047; border-radius: 16px; padding: 11px 13px; margin-bottom: 12px; }
+    .review-box h3 { font-size: 0.94rem; font-weight: 900; color: #854d0e; margin-bottom: 8px; }
+    .review-list { display: flex; flex-direction: column; gap: 7px; max-height: 220px; overflow-y: auto; }
+    .review-item { background: #ffffff; border-radius: 11px; padding: 8px 11px; border: 1.5px solid #fef08a; display: flex; flex-direction: column; gap: 4px; }
+    .review-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .review-arabic { font-family: var(--arabic-font); direction: rtl; font-size: 1.55rem; font-weight: 700; color: #0f172a; }
+    .review-ans { background: #dcfce7; color: #166534; font-weight: 900; padding: 2px 10px; border-radius: 999px; font-size: 0.82rem; }
+    .review-rule { font-size: 0.79rem; font-weight: 700; color: #92400e; background: #fef9c3; padding: 4px 9px; border-radius: 8px; }
+
+    .end-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    #confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 180; }
+
+    @media (max-width: 860px) {
+      .boards-container { grid-template-columns: 1fr; }
+      .placement-layout, .setup-grid, .diff-grid, .end-actions { grid-template-columns: 1fr; }
+      .captain-card { min-width: 150px; }
+      .key-badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Arka Plan Bulutlar ve Okyanus -->
+  <div class="ocean-bg" aria-hidden="true">
+    <div class="bg-cloud c1"></div>
+    <div class="bg-cloud c2"></div>
+    <div class="bg-cloud c3"></div>
+    <div class="wave-layer"></div>
+    <div class="wave-layer w2"></div>
+  </div>
+
+  <!-- Canlı Savaş Bildirimi -->
+  <div class="battle-toast" id="battle-toast">💥 İSABET!</div>
+
+  <div id="app">
+    <!-- =======================================================
+         1. ÜST DENİZCİ HUD ÇUBUĞU (KAPTAN vs AMİRAL ROBO-AI)
+         ======================================================= -->
+    <header class="naval-hud">
+      <!-- Sol: Oyuncu Kaptan -->
+      <div class="captain-card">
+        <div class="avatar-box" id="player-avatar-box">
+          <!-- Seçilebilir Kaptan SVG (JS ile güncellenir) -->
+        </div>
+        <div class="cap-info">
+          <div class="cap-name" id="hud-player-name">Kaptan Şampiyon</div>
+          <div class="cap-sub" id="hud-player-ships">⚓ Kalan Gemi: 4 / 4</div>
+        </div>
+      </div>
+
+      <!-- Orta: Sıra Göstergesi ve Araçlar -->
+      <div class="hud-center-col">
+        <div class="turn-banner" id="turn-banner">⚓ Sıra Sende! Düşman sularından bir kare seç</div>
+        <div class="hud-tools">
+          <button class="tool-btn" id="btn-sound" title="Sesi Aç / Kapat">🔊</button>
+          <button class="tool-btn" id="btn-guide-hud" title="Kural Rehberi">📋</button>
+          <button class="tool-btn" id="btn-fullscreen" title="Tam Ekran">⛶</button>
+          <button class="tool-btn" id="btn-menu" title="Ana Menü">⚙️</button>
+        </div>
+      </div>
+
+      <!-- Sağ: Amiral Robo-AI -->
+      <div class="captain-card ai-card">
+        <div class="avatar-box">
+          <svg id="svg-robo-avatar" viewBox="0 0 80 80" width="50" height="50">
+            <!-- Kaptan Şapkası -->
+            <path d="M16 26 Q40 8 64 26 Z" fill="#1e293b" stroke="#facc15" stroke-width="2.5" />
+            <rect x="20" y="24" width="40" height="7" rx="3" fill="#0f172a" />
+            <circle cx="40" cy="18" r="4" fill="#facc15" />
+            <!-- Robot Kafa -->
+            <rect x="14" y="30" width="52" height="40" rx="16" fill="#e2e8f0" stroke="#475569" stroke-width="2.5" />
+            <!-- LED Vizör -->
+            <rect x="20" y="38" width="40" height="22" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+            <!-- Tarama (Mavi) -->
+            <g class="robo-eye-scan">
+              <rect x="27" y="45" width="9" height="8" rx="4" fill="#38bdf8" />
+              <rect x="44" y="45" width="9" height="8" rx="4" fill="#38bdf8" />
+            </g>
+            <!-- İsabet (Turuncu/Kırmızı) -->
+            <g class="robo-eye-hit">
+              <polygon points="26,45 37,48 27,54" fill="#f97316" />
+              <polygon points="54,45 43,48 53,54" fill="#f97316" />
+            </g>
+            <!-- Iska / Şaşkın -->
+            <g class="robo-eye-miss">
+              <circle cx="31" cy="49" r="5" fill="none" stroke="#fde047" stroke-width="2.5" />
+              <circle cx="49" cy="49" r="5" fill="none" stroke="#fde047" stroke-width="2.5" />
+            </g>
+            <!-- Yenilgi (Sönük) -->
+            <g class="robo-eye-defeat">
+              <line x1="27" y1="49" x2="36" y2="49" stroke="#64748b" stroke-width="3" stroke-linecap="round" />
+              <line x1="44" y1="49" x2="53" y2="49" stroke="#64748b" stroke-width="3" stroke-linecap="round" />
+            </g>
+          </svg>
+        </div>
+        <div class="cap-info">
+          <div class="cap-name" id="hud-ai-name">Amiral Robo-AI</div>
+          <div class="cap-sub" id="hud-ai-ships">🤖 Kalan Gemi: 4 / 4</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =======================================================
+         2. SÜPER GÜÇ VE KOMBO ENERJİ BARI (3x KOMBO ÖDÜLÜ)
+         ======================================================= -->
+    <section class="power-bar">
+      <div class="energy-wrap">
+        <span class="energy-label" id="energy-text">⚡ Kombo Enerjisi: 0/3</span>
+        <div class="energy-track">
+          <div class="energy-fill" id="energy-fill"></div>
+        </div>
+      </div>
+      <div class="power-btns">
+        <button class="pwr-btn" id="btn-radar" disabled>📡 Radar Taraması (2x2)</button>
+        <button class="pwr-btn" id="btn-double" disabled>🚀 Çifte Atış (x2)</button>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         3. ÇİFT 7x7 DENİZ HARİTASI
+         ======================================================= -->
+    <main class="boards-container">
+      <!-- Sol: Kendi Filon -->
+      <section class="board-card" id="player-board-card">
+        <div class="board-header">
+          <span class="board-title">🛡️ Kendi Filon (7x7)</span>
+          <span class="board-hint">Savunma Bölgesi</span>
+        </div>
+        <div class="sea-grid player-grid" id="player-grid"></div>
+        <div class="fleet-status" id="player-fleet-status"></div>
+      </section>
+
+      <!-- Sağ: Düşman Suları -->
+      <section class="board-card enemy-card active-target" id="enemy-board-card">
+        <div class="board-header">
+          <span class="board-title">🎯 Düşman Suları — Amiral Robo-AI</span>
+          <span class="board-hint" id="enemy-hint">Ateş için kare seç!</span>
+        </div>
+        <div class="sea-grid enemy-grid" id="enemy-grid"></div>
+        <div class="fleet-status" id="enemy-fleet-status"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       MODALLAR: 1. KURULUM & FİLO DİZİLİMİ
+       ========================================================= -->
+  <div class="modal-backdrop" id="setup-modal">
+    <div class="modal-card">
+      <h1 class="modal-title">⚓ Amiral Battı: Kur'an Filosu</h1>
+      <p class="modal-subtitle">5. Sınıf Kur'an Okuma Kuralları • Strateji ve Bilgi Savaşı</p>
+
+      <!-- Kişisel Madalya Vitrini -->
+      <div class="medal-bar">
+        <div class="medal-list">
+          <span class="medal-pill" id="medal-bronze">🥉 Bronz Madalya</span>
+          <span class="medal-pill" id="medal-silver">🥈 Gümüş Madalya</span>
+          <span class="medal-pill" id="medal-gold">🥇 Altın Madalya</span>
+        </div>
+        <div class="profile-stats">
+          <span>🏆 Galibiyet: <strong id="stat-wins">0</strong></span>
+          <span>🔥 En Yüksek Seri: <strong id="stat-best-streak">0</strong></span>
+        </div>
+      </div>
+
+      <!-- Aşama 1: Ayarlar -->
+      <div id="setup-step-1">
+        <div class="setup-grid">
+          <div class="input-group">
+            <label for="inp-name">👤 Kaptan Adı</label>
+            <input type="text" id="inp-name" class="text-input" value="Şampiyon" maxlength="16" />
+          </div>
+          <div class="input-group">
+            <label>🧑‍✈️ Kaptan Karakteri</label>
+            <div class="seg-group" id="char-group">
+              <button type="button" class="seg-btn active" data-char="messi">🔵 Kaptan Messi</button>
+              <button type="button" class="seg-btn" data-char="ronaldo">🔴 Kaptan Ronaldo</button>
+              <button type="button" class="seg-btn" data-char="sailor">⚓ Genç Denizci</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <div class="section-header"><h3>🤖 Amiral Robo-AI Zorluk Seviyesi</h3></div>
+          <div class="diff-grid" id="diff-group">
+            <button type="button" class="diff-btn" data-diff="easy">
+              <strong>🟢 Kolay (Çaylak Bot)</strong>
+              <small>%60 İsabet • Rastgele Ateş • 🥉</small>
+            </button>
+            <button type="button" class="diff-btn active" data-diff="medium">
+              <strong>🟡 Orta (Kaptan Bot)</strong>
+              <small>%78 İsabet • Hedef Takibi • 🥈</small>
+            </button>
+            <button type="button" class="diff-btn" data-diff="hard">
+              <strong>🔴 Zor (Efsane AI)</strong>
+              <small>%92 İsabet • Dama + Yön Takibi • 🥇</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <div class="section-header">
+            <h3>📚 Konu Filtresi (8 Kategori • 104 Soru)</h3>
+            <button type="button" class="mini-btn" id="btn-select-all">Tümünü Seç / Kaldır</button>
+          </div>
+          <div class="topics-grid">
+            <label class="topic-check"><input type="checkbox" class="topic-cb" value="harf_ozellik" checked /><span>1. İnce, Kalın, Peltek &amp; Ayrı Harfler</span></label>
+            <label class="topic-check"><input type="checkbox" class="topic-cb" value="hareke_okunus" checked /><span>2. Harekeler (Üstün, Esre, Ötre)</span></label>
+            <label class="topic-check"><input type="checkbox" class="topic-cb" value="cezim_sedde" checked /><span>3. Cezim &amp; Şedde</span></label>
+            <label class="topic-check"><input type="checkbox" class="topic-cb" value="tenvin" checked /><span>4. Tenvin</span></label>
+            <label class="topic-check"><input type="checkbox" class="topic-cb" value="med_asar" checked /><span>5. Med Harfleri &amp; Asar-Çeker</span></label>
+            <label class="topic-check"><input type="checkbox" class="topic-cb" value="lafzatullah" checked /><span>6. Lafzatullahın Okunuşu</span></label>
+            <label class="topic-check"><input type="checkbox" class="topic-cb" value="med_kasr_zamir" checked /><span>7. Med-Kasr &amp; Zamir</span></label>
+            <label class="topic-check"><input type="checkbox" class="topic-cb" value="hurufu_mukattaa" checked /><span>8. Hurûf-u Mukattaa</span></label>
+          </div>
+        </div>
+
+        <div class="error-msg" id="setup-error"></div>
+        <button type="button" class="guide-open-btn" id="btn-guide-setup">📋 Kural Rehberi (8 Konunun Özeti)</button>
+        <button type="button" class="primary-cta" id="btn-go-placement">🚢 Filo Dizilimine Geç ➡️</button>
+      </div>
+
+      <!-- Aşama 2: 7x7 Filo Dizilimi -->
+      <div id="setup-step-2" style="display: none;">
+        <div class="placement-layout">
+          <div>
+            <h3 style="font-size: 0.96rem; font-weight: 900; color: #0c4a6e; margin-bottom: 8px;">🚢 Gemilerini 7x7 Haritana Diz</h3>
+            <p style="font-size: 0.8rem; font-weight: 700; color: #64748b; margin-bottom: 8px;">
+              Aşağıdan bir gemi seçip haritada istediğin kareye dokun ya da <b>Rastgele Diz</b> butonunu kullan.
+            </p>
+            <div class="ship-selector-list" id="ship-selector-list"></div>
+            <div class="place-actions">
+              <button type="button" class="secondary-cta" id="btn-rotate-ship">🔄 Yön: Yatay (→)</button>
+              <button type="button" class="secondary-cta" id="btn-random-place">🎲 Rastgele Diz</button>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: center;">
+            <div class="sea-grid" id="placement-grid" style="max-width: 310px;"></div>
+          </div>
+        </div>
+
+        <div class="end-actions">
+          <button type="button" class="secondary-cta" id="btn-back-step1">⬅️ Ayarlara Dön</button>
+          <button type="button" class="primary-cta" id="btn-start-battle">⚓ Savaşa Başla!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODALLAR: 2. SORU PENCERESİ (KOPYASIZ TARAFSIZ BAŞLIK)
+       ========================================================= -->
+  <div class="modal-backdrop hidden" id="question-modal" style="z-index: 120;">
+    <div class="modal-card question-modal-card">
+      <div style="text-align: center;">
+        <span class="neutral-q-chip" id="q-neutral-chip">📖 Kur'an Okuma Kuralları</span>
+      </div>
+      <div class="q-prompt" id="q-prompt">Soru yükleniyor...</div>
+      <div class="arabic-display" id="q-arabic"></div>
+
+      <div class="options-grid" id="q-options">
+        <button class="opt-btn" data-idx="0"><span class="opt-label">-</span><span class="key-badge">1</span></button>
+        <button class="opt-btn" data-idx="1"><span class="opt-label">-</span><span class="key-badge">2</span></button>
+        <button class="opt-btn" data-idx="2"><span class="opt-label">-</span><span class="key-badge">3</span></button>
+      </div>
+
+      <!-- Yanlış Cevap Tutukluk Kutusu -->
+      <div class="misfire-box" id="misfire-box">
+        <div id="misfire-text" style="margin-bottom: 8px;"></div>
+        <button type="button" class="secondary-cta" id="btn-misfire-ok" style="padding: 8px;">➡️ Devam Et</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODALLAR: 3. KURAL REHBERİ (8 KONU ÖZETİ)
+       ========================================================= -->
+  <div class="modal-backdrop hidden" id="guide-modal" style="z-index: 135;">
+    <div class="modal-card">
+      <h2 class="modal-title">📋 Kural Rehberi: 5. Sınıf Kur'an Okuma Kuralları</h2>
+      <p class="modal-subtitle">Savaş öncesi veya sırasında kuralları hızlıca gözden geçir</p>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h4>1. İnce, Kalın, Peltek &amp; Ayrı Harfler</h4>
+          <div class="guide-desc"><b>Kalın (7):</b> خ ص ض ط ظ غ ق • <b>Peltek (3):</b> ث ذ ظ • <b>Ayrı (6):</b> ا د ذ ر ز و</div>
+          <div class="guide-ex">ق ص ط ض خ غ ظ • ث ذ ظ</div>
+        </div>
+        <div class="guide-card">
+          <h4>2. Harekeler (İnce / Kalın Uyumu)</h4>
+          <div class="guide-desc"><b>Üstün:</b> İnce "e" / Kalın "a" • <b>Esre:</b> İnce "i" / Kalın "ı" • <b>Ötre:</b> İnce "ü" / Kalın "u"</div>
+          <div class="guide-ex">كَ (ke) • قَ (ka) • سُ (sü) • قُ (ku)</div>
+        </div>
+        <div class="guide-card">
+          <h4>3. Cezim ( ْ ) &amp; Şedde ( ّ )</h4>
+          <div class="guide-desc"><b>Cezim:</b> Harfi önceki harfe bağlar. <b>Şedde:</b> Harfi iki kere okutur.</div>
+          <div class="guide-ex">قَدْ (kad) • رَبِّ (rab-bi)</div>
+        </div>
+        <div class="guide-card">
+          <h4>4. Tenvin ( ً ٍ ٌ )</h4>
+          <div class="guide-desc">Kelime sonuna "n" katar: İnce harfte <b>-en/-in/-ün</b>, kalın harfte <b>-an/-ın/-un</b>.</div>
+          <div class="guide-ex">مُسْلِمٌ • كِتَابًا • صِرَاطًا</div>
+        </div>
+        <div class="guide-card">
+          <h4>5. Med Harfleri &amp; Asar-Çeker ( ٰ )</h4>
+          <div class="guide-desc"><b>Med (ا و ي):</b> Harekesiz gelip öncekini uzatır. <b>Asar/Çeker:</b> 1 elif uzatır.</div>
+          <div class="guide-ex">قَالَ • نُورٌ • هٰذَا • ذٰلِكَ</div>
+        </div>
+        <div class="guide-card">
+          <h4>6. Lafzatullahın (اللّٰه) Okunuşu</h4>
+          <div class="guide-desc">Önceki harf <b>üstün/ötre</b> ise <b>kalın</b>, <b>esre</b> ise <b>ince</b> okunur.</div>
+          <div class="guide-ex">وَاللّٰهُ (Kalın) • بِسْمِ اللّٰهِ (İnce)</div>
+        </div>
+        <div class="guide-card">
+          <h4>7. Med-Kasr &amp; Zamir (هُ / هِ)</h4>
+          <div class="guide-desc"><b>مد:</b> Uzat • <b>قصر:</b> Kısa oku. <b>Zamir:</b> Öncesi harekeli ise uzar, cezim/medli ise uzamaz.</div>
+          <div class="guide-ex">لَهُ (Uzar) • مِنْهُ / فِيهِ (Uzamaz)</div>
+        </div>
+        <div class="guide-card">
+          <h4>8. Hurûf-u Mukattaa</h4>
+          <div class="guide-desc">Sure başlarındaki kesik harflerdir; harekesiz olarak <b>kendi harf isimleriyle</b> okunur.</div>
+          <div class="guide-ex">الم • يس • طه • حم • ق</div>
+        </div>
+      </div>
+      <button type="button" class="primary-cta" id="btn-close-guide">✅ Anladım, Kapat</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODALLAR: 4. MAÇ SONU SEYİR DEFTERİ
+       ========================================================= -->
+  <div class="modal-backdrop hidden" id="end-modal" style="z-index: 125;">
+    <div class="modal-card">
+      <div class="winner-banner win" id="winner-banner">
+        <h2 id="winner-title">🏆 Zafer! Düşman Filosu Batırıldı!</h2>
+        <p id="winner-sub" style="font-weight: 800; opacity: 0.95;"></p>
+        <div id="medal-earned-badge" style="display: none; margin-top: 8px; background: #fef08a; color: #854d0e; padding: 4px 14px; border-radius: 999px; font-weight: 900; font-size: 0.9rem;"></div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-val" id="end-acc">%100</div><div class="stat-lbl">🎯 Soru İsabeti</div></div>
+        <div class="stat-card"><div class="stat-val" id="end-cw">0 / 0</div><div class="stat-lbl">✅ Doğru / ❌ Yanlış</div></div>
+        <div class="stat-card"><div class="stat-val" id="end-streak">0</div><div class="stat-lbl">🔥 En Uzun Seri</div></div>
+      </div>
+
+      <div class="review-box">
+        <h3>📺 Seyir Defteri (Yanlış Yapılan Sorular ve Kurallar)</h3>
+        <div class="review-list" id="review-list"></div>
+      </div>
+
+      <button type="button" class="rematch-cta" id="btn-start-training" style="display: none;">🔄 Yanlışlarımla Kısa Antrenman</button>
+
+      <div class="end-actions">
+        <button type="button" class="primary-cta" id="btn-play-again">⚓ Yeni Savaş</button>
+        <button type="button" class="secondary-cta" id="btn-go-menu">⚙️ Ana Menü</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODALLAR: 5. YANLIŞLARIMLA RÖVANŞ ANTRENMANI
+       ========================================================= -->
+  <div class="modal-backdrop hidden" id="training-modal" style="z-index: 140;">
+    <div class="modal-card question-modal-card">
+      <h2 class="modal-title">🔄 Yanlışlarımla Kısa Antrenman</h2>
+      <p class="modal-subtitle">Süre yok! Tüm soruları doğru bilerek kuralları pekiştir.</p>
+
+      <div id="train-active">
+        <div style="display: flex; justify-content: space-between; font-weight: 900; color: #0369a1; margin-bottom: 8px;">
+          <span id="train-remain">Kalan Soru: 0</span>
+          <span>🎯 Hedef: Hepsini Doğru Bilmek</span>
+        </div>
+        <div class="q-prompt" id="train-prompt"></div>
+        <div class="arabic-display" id="train-arabic"></div>
+        <div class="options-grid" id="train-opts">
+          <button class="opt-btn train-opt" data-idx="0"><span class="opt-label">-</span></button>
+          <button class="opt-btn train-opt" data-idx="1"><span class="opt-label">-</span></button>
+          <button class="opt-btn train-opt" data-idx="2"><span class="opt-label">-</span></button>
+        </div>
+        <div class="misfire-box" id="train-fb"></div>
+        <button type="button" class="primary-cta" id="btn-train-next" style="display: none; margin-top: 10px;">➡️ Sonraki Soru</button>
+      </div>
+
+      <div id="train-done" style="display: none; text-align: center; padding: 14px 6px;">
+        <div style="font-size: 3.2rem; margin-bottom: 6px;">🏅</div>
+        <h3 style="font-size: 1.4rem; font-weight: 900; color: #166534; margin-bottom: 6px;">Tebrikler! Antrenman Tamamlandı!</h3>
+        <p style="font-weight: 700; color: #475569; margin-bottom: 14px;">Takıldığın tüm kuralları başarıyla doğru bildin.</p>
+        <button type="button" class="primary-cta" id="btn-train-close">⚓ Ana Menüye Dön</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       1. ÇEVRİMDIŞI WEB AUDIO API SES MOTORU
+       ========================================================= */
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+      }
+
+      function tone(freq, dur, type = 'sine', offset = 0, vol = 0.16) {
+        if (!enabled) return;
+        ensureCtx();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const now = ctx.currentTime + offset;
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(vol, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + dur);
+        } catch (e) {}
+      }
+
+      function noiseBurst(dur, filterFreq, vol = 0.2) {
+        if (!enabled) return;
+        ensureCtx();
+        if (!ctx) return;
+        try {
+          const len = Math.floor(ctx.sampleRate * dur);
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const flt = ctx.createBiquadFilter();
+          flt.type = 'lowpass';
+          flt.frequency.setValueAtTime(filterFreq, ctx.currentTime);
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(vol, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+          src.connect(flt);
+          flt.connect(gain);
+          gain.connect(ctx.destination);
+          src.start();
+        } catch (e) {}
+      }
+
+      return {
+        toggle() { enabled = !enabled; return enabled; },
+        correct() { tone(587.3, 0.09, 'triangle', 0, 0.15); tone(880, 0.16, 'triangle', 0.08, 0.16); },
+        misfire() { tone(210, 0.16, 'sawtooth', 0, 0.13); tone(145, 0.22, 'sawtooth', 0.1, 0.12); },
+        cannon()  { tone(135, 0.22, 'sine', 0, 0.28); noiseBurst(0.28, 520, 0.24); },
+        splash()  { noiseBurst(0.32, 1600, 0.16); tone(320, 0.12, 'sine', 0.04, 0.08); },
+        radar()   { tone(1180, 0.09, 'sine', 0, 0.12); tone(1480, 0.12, 'sine', 0.12, 0.12); },
+        sunk()    {
+          noiseBurst(0.55, 420, 0.26);
+          tone(523.25, 0.11, 'triangle', 0.08, 0.18);
+          tone(659.25, 0.11, 'triangle', 0.18, 0.18);
+          tone(783.99, 0.14, 'triangle', 0.28, 0.20);
+          tone(1046.5, 0.32, 'triangle', 0.40, 0.22);
+        },
+        win() {
+          [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((n, i) => {
+            tone(n, i === 5 ? 0.45 : 0.12, 'triangle', i * 0.12, 0.2);
+          });
+        }
+      };
+    })();
+
+    /* =========================================================
+       2. 104 SORULUK 5. SINIF KUR'AN OKUMA KURALLARI HAVUZU
+          8 KATEGORİ x 13 SORU — KESİN İNCE-KALIN UYUMLU
+       ========================================================= */
+    const QUESTION_BANK = [
+      /* 1. İNCE, KALIN, PELTEK & AYRI HARFLER (13 Soru) */
+      { id: 'h1', cat: 'harf_ozellik', prompt: 'Bu harfin okunuş özelliği nedir?', arabic: 'ق', options: ['Kalın', 'İnce', 'Peltek'], answer: 'Kalın', rule: 'ق (Kaf) kalın harftir; üstünde "a", esrede "ı", ötrede "u" okunur.' },
+      { id: 'h2', cat: 'harf_ozellik', prompt: 'Bu harfin okunuş özelliği nedir?', arabic: 'ص', options: ['Kalın', 'İnce', 'Peltek'], answer: 'Kalın', rule: 'ص (Sad) kalın harftir.' },
+      { id: 'h3', cat: 'harf_ozellik', prompt: 'Bu harfin okunuş özelliği nedir?', arabic: 'ط', options: ['Kalın', 'İnce', 'Peltek'], answer: 'Kalın', rule: 'ط (Tı) kalın harftir.' },
+      { id: 'h4', cat: 'harf_ozellik', prompt: 'Bu harfin okunuş özelliği nedir?', arabic: 'ظ', options: ['Kalın ve Peltek', 'İnce ve Peltek', 'Sadece İnce'], answer: 'Kalın ve Peltek', rule: 'ظ (Zı) hem kalın hem peltek harftir.' },
+      { id: 'h5', cat: 'harf_ozellik', prompt: 'Bu harfin okunuş özelliği nedir?', arabic: 'ث', options: ['İnce ve Peltek', 'Kalın', 'Kalın ve Peltek'], answer: 'İnce ve Peltek', rule: 'ث (Se) ince ve peltek harftir.' },
+      { id: 'h6', cat: 'harf_ozellik', prompt: 'Bu harfin okunuş özelliği nedir?', arabic: 'ذ', options: ['İnce ve Peltek', 'Kalın', 'Kalın ve Peltek'], answer: 'İnce ve Peltek', rule: 'ذ (Zel) ince ve peltek harftir.' },
+      { id: 'h7', cat: 'harf_ozellik', prompt: 'Hangisi <strong>PELTEK</strong> harftir?', arabic: '', options: ['ث', 'س', 'ص'], answer: 'ث', arabicOpts: true, rule: 'Peltek harfler 3 tanedir: ث - ذ - ظ.' },
+      { id: 'h8', cat: 'harf_ozellik', prompt: 'Hangisi <strong>KALIN</strong> harftir?', arabic: '', options: ['غ', 'ع', 'ف'], answer: 'غ', arabicOpts: true, rule: 'Kalın harfler 7 tanedir: خ ص ض ط ظ غ ق.' },
+      { id: 'h9', cat: 'harf_ozellik', prompt: 'Hangisi <strong>İNCE</strong> harftir?', arabic: '', options: ['س', 'ص', 'ض'], answer: 'س', arabicOpts: true, rule: 'س (Sin) ince harftir; ص ve ض kalındır.' },
+      { id: 'h10', cat: 'harf_ozellik', prompt: 'Hangisi kendinden sonraki harfe <strong>BİRLEŞMEZ</strong>?', arabic: '', options: ['د', 'ب', 'م'], answer: 'د', arabicOpts: true, rule: 'Ayrı yazılan 6 harf vardır: ا د ذ ر ز و.' },
+      { id: 'h11', cat: 'harf_ozellik', prompt: 'Hangisi kendinden sonraki harfe <strong>BİRLEŞMEZ</strong>?', arabic: '', options: ['و', 'ل', 'ن'], answer: 'و', arabicOpts: true, rule: 'و (Vav) kendinden sonraki harfe birleşmez.' },
+      { id: 'h12', cat: 'harf_ozellik', prompt: 'Hangisi kendinden sonraki harfe <strong>BİRLEŞİR</strong>?', arabic: '', options: ['ع', 'ر', 'ذ'], answer: 'ع', arabicOpts: true, rule: 'ع harfi sonraki harfe birleşir; ر ve ذ birleşmez.' },
+      { id: 'h13', cat: 'harf_ozellik', prompt: 'Bu kelimede kaç tane <strong>ayrı yazılan</strong> harf vardır?', arabic: 'دَارٌ', options: ['3', '2', '1'], answer: '3', rule: 'دَارٌ kelimesindeki د، ا، ر harflerinin 3\'ü de ayrı yazılır.' },
+
+      /* 2. HAREKELER (ÜSTÜN, ESRE, ÖTRE) (13 Soru) */
+      { id: 'o1', cat: 'hareke_okunus', prompt: 'Bu harfin harekesiyle doğru okunuşu hangisidir?', arabic: 'صِ', options: ['sı', 'si', 'sa'], answer: 'sı', rule: 'ص kalın harftir; esrede "ı" sesiyle "sı" okunur.' },
+      { id: 'o2', cat: 'hareke_okunus', prompt: 'Bu harfin harekesiyle doğru okunuşu hangisidir?', arabic: 'قُ', options: ['ku', 'kü', 'kı'], answer: 'ku', rule: 'ق kalın harftir; ötrede "u" sesiyle "ku" okunur.' },
+      { id: 'o3', cat: 'hareke_okunus', prompt: 'Bu harfin harekesiyle doğru okunuşu hangisidir?', arabic: 'سُ', options: ['sü', 'su', 'si'], answer: 'sü', rule: 'س ince harftir; ötrede "ü" sesiyle "sü" okunur.' },
+      { id: 'o4', cat: 'hareke_okunus', prompt: 'Bu harfin harekesiyle doğru okunuşu hangisidir?', arabic: 'طَ', options: ['ta', 'te', 'tı'], answer: 'ta', rule: 'ط kalın harftir; üstünde "a" sesiyle "ta" okunur.' },
+      { id: 'o5', cat: 'hareke_okunus', prompt: 'Bu harfin harekesiyle doğru okunuşu hangisidir?', arabic: 'تَ', options: ['te', 'ta', 'ti'], answer: 'te', rule: 'ت ince harftir; üstünde "e" sesiyle "te" okunur.' },
+      { id: 'o6', cat: 'hareke_okunus', prompt: 'Bu harfin harekesiyle doğru okunuşu hangisidir?', arabic: 'عَ', options: ['e', 'a', 'i'], answer: 'e', rule: 'ع ince harftir; üstün harekesinde "e" sesiyle okunur.' },
+      { id: 'o7', cat: 'hareke_okunus', prompt: 'Bu harfin harekesiyle doğru okunuşu hangisidir?', arabic: 'ظِ', options: ['zı', 'zi', 'za'], answer: 'zı', rule: 'ظ kalın ve peltek harftir; esrede "ı" sesiyle "zı" okunur.' },
+      { id: 'o8', cat: 'hareke_okunus', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'كُتِبَ', options: ['kü-ti-be', 'ku-ti-be', 'kü-tı-ba'], answer: 'kü-ti-be', rule: 'ك، ت، ب ince harftir: ötrede "ü", esrede "i", üstünde "e".' },
+      { id: 'o9', cat: 'hareke_okunus', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'خَلَقَ', options: ['ha-le-ka', 'he-le-ke', 'ha-la-ka'], answer: 'ha-le-ka', rule: 'خ ve ق kalın ("ha", "ka"), ل ince ("le"): "ha-le-ka".' },
+      { id: 'o10', cat: 'hareke_okunus', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'عَلِمَ', options: ['e-li-me', 'a-li-me', 'e-lı-ma'], answer: 'e-li-me', rule: 'ع، ل، م ince harftir: "e-li-me" okunur.' },
+      { id: 'o11', cat: 'hareke_okunus', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'فَتَحَ', options: ['fe-te-he', 'fa-ta-ha', 'fe-te-ha'], answer: 'fe-te-he', rule: 'ف، ت، ح harflerinin üçü de incedir: "fe-te-he".' },
+      { id: 'o12', cat: 'hareke_okunus', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'نَصَرَ', options: ['ne-sa-ra', 'na-sa-ra', 'ne-se-re'], answer: 'ne-sa-ra', rule: 'ن ince ("ne"), ص ve üstünlü ر kalın ("sa", "ra"): "ne-sa-ra".' },
+      { id: 'o13', cat: 'hareke_okunus', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'رُسُلُ', options: ['ru-sü-lü', 'rü-sü-lü', 'ru-su-lu'], answer: 'ru-sü-lü', rule: 'Ötreli ر kalın ("ru"), س ve ل ince ("sü", "lü"): "ru-sü-lü".' },
+
+      /* 3. CEZİM & ŞEDDE (13 Soru) */
+      { id: 'cs1', cat: 'cezim_sedde', prompt: 'Üzerine geldiği harfi <strong>iki kere</strong> okutan işaret hangisidir?', arabic: '', options: ['Şedde ( ّ )', 'Cezim ( ْ )', 'Esre ( ِ )'], answer: 'Şedde ( ّ )', rule: 'Şedde, harfi önce cezimli sonra harekeli olarak iki kez okutur.' },
+      { id: 'cs2', cat: 'cezim_sedde', prompt: 'Harfi harekesiz bırakıp önceki harfe bağlayan işaret hangisidir?', arabic: '', options: ['Cezim ( ْ )', 'Şedde ( ّ )', 'Ötre ( ُ )'], answer: 'Cezim ( ْ )', rule: 'Cezim ( ْ ) harfi harekesiz bırakır ve önceki harfe bağlar.' },
+      { id: 'cs3', cat: 'cezim_sedde', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'قَدْ', options: ['kad', 'ked', 'kud'], answer: 'kad', rule: 'ق kalın harftir, üstünde "a" alır: "kad".' },
+      { id: 'cs4', cat: 'cezim_sedde', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'مِنْ', options: ['min', 'mın', 'mün'], answer: 'min', rule: 'م ince harftir, esrede "i" alır: "min".' },
+      { id: 'cs5', cat: 'cezim_sedde', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'أَلَمْ', options: ['e-lem', 'a-lam', 'e-lam'], answer: 'e-lem', rule: 'أ، ل، م ince harftir; cezimle "e-lem" okunur.' },
+      { id: 'cs6', cat: 'cezim_sedde', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'قُلْ', options: ['kul', 'kül', 'kal'], answer: 'kul', rule: 'ق kalın harftir, ötrede "u" alır: "kul".' },
+      { id: 'cs7', cat: 'cezim_sedde', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'مِنْهُمْ', options: ['min-hüm', 'min-hum', 'mın-hum'], answer: 'min-hüm', rule: 'ه ince harftir, ötrede "ü" sesiyle "min-hüm" okunur.' },
+      { id: 'cs8', cat: 'cezim_sedde', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'رَبِّ', options: ['rab-bi', 'reb-bi', 'ra-bi'], answer: 'rab-bi', rule: 'Üstünlü ر kalın ("ra"), şeddeli ب iki kez okunur: "rab-bi".' },
+      { id: 'cs9', cat: 'cezim_sedde', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'إِنَّ', options: ['in-ne', 'i-ne', 'in-na'], answer: 'in-ne', rule: 'ن ince harftir; şedde ve üstünle "in-ne" okunur.' },
+      { id: 'cs10', cat: 'cezim_sedde', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'ثُمَّ', options: ['süm-me', 'sum-me', 'süm-ma'], answer: 'süm-me', rule: 'ث ve م ince harftir; ötrede "ü", üstünde "e": "süm-me".' },
+      { id: 'cs11', cat: 'cezim_sedde', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'يَمُدُّ', options: ['ye-müd-dü', 'ye-mud-du', 'ya-müd-dü'], answer: 'ye-müd-dü', rule: 'ي، م، د ince harftir; şeddeli د ile "ye-müd-dü" okunur.' },
+      { id: 'cs12', cat: 'cezim_sedde', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'كُلُّ', options: ['kül-lü', 'kul-lu', 'kü-lü'], answer: 'kül-lü', rule: 'ك ve ل ince harftir; ötrede "ü" ile "kül-lü" okunur.' },
+      { id: 'cs13', cat: 'cezim_sedde', prompt: 'Hangi kelimede <strong>Şedde ( ّ )</strong> işareti vardır?', arabic: '', options: ['تَبَّتْ', 'قَدْ', 'مِنْ'], answer: 'تَبَّتْ', arabicOpts: true, rule: 'تَبَّتْ kelimesinde ب harfinin üzerinde şedde ( ّ ) vardır.' },
+
+      /* 4. TENVİN (13 Soru) */
+      { id: 't1', cat: 'tenvin', prompt: 'Kelime sonuna <strong>"n"</strong> sesi ekleyen çift harekelere ne denir?', arabic: '', options: ['Tenvin', 'Cezim', 'Şedde'], answer: 'Tenvin', rule: 'İki üstün ( ً ), iki esre ( ٍ ) ve iki ötre ( ٌ ) tenvindir.' },
+      { id: 't2', cat: 'tenvin', prompt: 'Bu kelimenin sonundaki tenvin hangisidir?', arabic: 'كِتَابًا', options: ['İki Üstün', 'İki Esre', 'İki Ötre'], answer: 'İki Üstün', rule: 'Harfin üzerindeki çift çizgi ( ً ) iki üstündür.' },
+      { id: 't3', cat: 'tenvin', prompt: 'Bu kelimenin sonundaki tenvin hangisidir?', arabic: 'سَلَامٌ', options: ['İki Ötre', 'İki Üstün', 'İki Esre'], answer: 'İki Ötre', rule: 'Harfin üzerindeki çift ötre ( ٌ ) iki ötredir.' },
+      { id: 't4', cat: 'tenvin', prompt: 'Bu kelimenin sonundaki tenvin hangisidir?', arabic: 'عَلِيمٍ', options: ['İki Esre', 'İki Üstün', 'İki Ötre'], answer: 'İki Esre', rule: 'Harfin altındaki çift çizgi ( ٍ ) iki esredir.' },
+      { id: 't5', cat: 'tenvin', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'مُسْلِمٌ', options: ['müs-li-mün', 'mus-li-mun', 'müs-li-mun'], answer: 'müs-li-mün', rule: 'م، س، ل ince harftir; iki ötrede "-ün" ile "müs-li-mün" okunur.' },
+      { id: 't6', cat: 'tenvin', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'عَلِيمٌ', options: ['e-lî-mün', 'a-lî-mun', 'e-lî-mun'], answer: 'e-lî-mün', rule: 'ع، ل، م ince harftir; iki ötrede "-ün" ile "e-lî-mün" okunur.' },
+      { id: 't7', cat: 'tenvin', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'خَبِيرٌ', options: ['ha-bî-run', 'he-bî-rün', 'ha-bî-rün'], answer: 'ha-bî-run', rule: 'خ kalın ("ha"), ötreli ر kalın ("run"): "ha-bî-run".' },
+      { id: 't8', cat: 'tenvin', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'كِتَابًا', options: ['ki-tâ-ben', 'ki-tâ-ban', 'kı-tâ-ban'], answer: 'ki-tâ-ben', rule: 'ب ince harftir; iki üstünde "-en" ile "ki-tâ-ben" okunur.' },
+      { id: 't9', cat: 'tenvin', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'صِرَاطًا', options: ['sı-râ-tan', 'si-râ-ten', 'sı-râ-ten'], answer: 'sı-râ-tan', rule: 'ص ve ط kalın harftir; iki üstünde "-an" ile "sı-râ-tan" okunur.' },
+      { id: 't10', cat: 'tenvin', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'سَلَامٌ', options: ['se-lâ-mün', 'sa-lâ-mun', 'se-lâ-mun'], answer: 'se-lâ-mün', rule: 'س، ل، م ince harftir; iki ötrede "-ün" ile "se-lâ-mün" okunur.' },
+      { id: 't11', cat: 'tenvin', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'رِزْقًا', options: ['riz-kan', 'rız-kan', 'riz-ken'], answer: 'riz-kan', rule: 'Esreli ر ince ("ri"), ق kalın ("kan"): "riz-kan".' },
+      { id: 't12', cat: 'tenvin', prompt: 'Bu kelimenin doğru okunuşu hangisidir?', arabic: 'قَرِيبٍ', options: ['ka-rî-bin', 'ke-rî-bin', 'ka-rî-bın'], answer: 'ka-rî-bin', rule: 'ق kalın ("ka"), esreli ر ve ب ince ("rî-bin"): "ka-rî-bin".' },
+      { id: 't13', cat: 'tenvin', prompt: 'İki üstün tenvini <strong>kalın</strong> bir harfin üzerine gelirse hangi sesi verir?', arabic: '', options: ['-an', '-en', '-ün'], answer: '-an', rule: 'İki üstün ( ً ) kalın harflerde "-an", ince harflerde "-en" sesi verir.' },
+
+      /* 5. MED HARFLERİ & ASAR-ÇEKER (13 Soru) */
+      { id: 'm1', cat: 'med_asar', prompt: 'Med (uzatma) harfleri hangileridir?', arabic: '', options: ['ا - و - ي', 'ب - ت - ث', 'د - ر - ز'], answer: 'ا - و - ي', arabicOpts: true, rule: 'Med harfleri 3 tanedir: Elif (ا), Vav (و) ve Ya (ي).' },
+      { id: 'm2', cat: 'med_asar', prompt: 'Hangi kelimede <strong>Med (uzatma)</strong> harfi vardır?', arabic: '', options: ['قَالَ', 'وَلَدَ', 'كَتَبَ'], answer: 'قَالَ', arabicOpts: true, rule: 'قَالَ kelimesinde harekesiz Elif (ا) üstünü uzatır.' },
+      { id: 'm3', cat: 'med_asar', prompt: 'Hangi kelimede <strong>Med (uzatma)</strong> harfi vardır?', arabic: '', options: ['نُورٌ', 'وَجَدَ', 'يَدُ'], answer: 'نُورٌ', arabicOpts: true, rule: 'نُورٌ kelimesinde harekesiz Vav (و) ötreyi uzatır.' },
+      { id: 'm4', cat: 'med_asar', prompt: 'Hangi kelimede <strong>Med (uzatma)</strong> harfi vardır?', arabic: '', options: ['قِيلَ', 'يَوْمَ', 'عَلِمَ'], answer: 'قِيلَ', arabicOpts: true, rule: 'قِيلَ kelimesinde harekesiz Ya (ي) esreyi uzatır.' },
+      { id: 'm5', cat: 'med_asar', prompt: 'Hangi kelimede <strong>Med harfi YOKTUR</strong>? (Dikkat!)', arabic: '', options: ['وَعَدَ', 'رَسُولٌ', 'كِتَابٌ'], answer: 'وَعَدَ', arabicOpts: true, rule: 'وَعَدَ kelimesindeki و harekeli olduğu için med yapmaz.' },
+      { id: 'm6', cat: 'med_asar', prompt: 'Hangi kelimede <strong>Med harfi YOKTUR</strong>? (Dikkat!)', arabic: '', options: ['يَوْمَ', 'سَمِيعٌ', 'يَقُولُ'], answer: 'يَوْمَ', arabicOpts: true, rule: 'يَوْمَ kelimesinde ي harekeli, و cezimli olduğu için med yapmaz.' },
+      { id: 'm7', cat: 'med_asar', prompt: 'Bu kelimede uzatmayı hangi <strong>med harfi</strong> yapar?', arabic: 'يَقُولُ', options: ['Vav (و)', 'Elif (ا)', 'Ya (ي)'], answer: 'Vav (و)', rule: 'Ötreden sonra harekesiz Vav (و) gelirse ötreyi uzatır.' },
+      { id: 'm8', cat: 'med_asar', prompt: 'Harfin üzerindeki dik çizgi olan <strong>Asar / Çeker ( ٰ )</strong> ne yapar?', arabic: 'هٰذَا', options: ['Harfi 1 elif uzatır', 'Harfi iki kere okutur', 'Harfi kısaltır'], answer: 'Harfi 1 elif uzatır', rule: 'Asar (çeker) işareti, üzerinde bulunduğu harfin uzatılarak okunacağını gösterir.' },
+      { id: 'm9', cat: 'med_asar', prompt: 'Asar (çeker) işaretli bu kelimenin doğru okunuşu hangisidir?', arabic: 'هٰذَا', options: ['hâ-zâ', 'he-ze', 'hî-zî'], answer: 'hâ-zâ', rule: 'هٰذَا kelimesinde ه üzerinde asar olduğu için "hâ-zâ" şeklinde uzatılır.' },
+      { id: 'm10', cat: 'med_asar', prompt: 'Asar (çeker) işaretli bu kelimenin doğru okunuşu hangisidir?', arabic: 'ذٰلِكَ', options: ['zâ-li-ke', 'ze-li-ke', 'zî-li-ke'], answer: 'zâ-li-ke', rule: 'ذٰلِكَ kelimesinde ذ harfi asar ile uzatılır: "zâ-li-ke".' },
+      { id: 'm11', cat: 'med_asar', prompt: 'Asar (çeker) işaretli bu kelimenin doğru okunuşu hangisidir?', arabic: 'إِلٰهَ', options: ['i-lâ-he', 'i-le-he', 'i-lû-he'], answer: 'i-lâ-he', rule: 'إِلٰهَ kelimesinde ل harfi asar ile uzatılır: "i-lâ-he".' },
+      { id: 'm12', cat: 'med_asar', prompt: 'Asar (çeker) işaretli bu kelimenin doğru okunuşu hangisidir?', arabic: 'مٰلِكِ', options: ['mâ-li-ki', 'me-li-ki', 'mû-li-ki'], answer: 'mâ-li-ki', rule: 'مٰلِكِ kelimesinde م harfi asar ile uzatılarak "mâ-li-ki" okunur.' },
+      { id: 'm13', cat: 'med_asar', prompt: 'Hangi kelimede <strong>Asar (çeker)</strong> işareti vardır?', arabic: '', options: ['سَمٰوَاتِ', 'كَتَبَ', 'عَلِمَ'], answer: 'سَمٰوَاتِ', arabicOpts: true, rule: 'سَمٰوَاتِ kelimesinde م harfinin üzerinde dik asar ( ٰ ) işareti vardır.' },
+
+      /* 6. LAFZATULLAHIN OKUNUŞU (13 Soru) */
+      { id: 'l1', cat: 'lafzatullah', prompt: 'Lafzatullah (اللّٰه) kelimesinden önceki harf <strong>üstün veya ötre</strong> olursa nasıl okunur?', arabic: '', options: ['Kalın okunur', 'İnce okunur', 'Peltek okunur'], answer: 'Kalın okunur', rule: 'Lafzatullah\'tan önceki harfin harekesi üstün veya ötre ise kalın okunur.' },
+      { id: 'l2', cat: 'lafzatullah', prompt: 'Lafzatullah (اللّٰه) kelimesinden önceki harf <strong>esre</strong> olursa nasıl okunur?', arabic: '', options: ['İnce okunur', 'Kalın okunur', 'Kısa okunur'], answer: 'İnce okunur', rule: 'Lafzatullah\'tan önceki harfin harekesi esre ise ince okunur.' },
+      { id: 'l3', cat: 'lafzatullah', prompt: 'Bu ifadede Lafzatullah nasıl okunur?', arabic: 'بِسْمِ اللّٰهِ', options: ['İnce', 'Kalın', 'Kısa'], answer: 'İnce', rule: 'بِسْمِ kelimesinin son harfi (مِ) esreli olduğu için Lafzatullah ince okunur.' },
+      { id: 'l4', cat: 'lafzatullah', prompt: 'Bu ifadede Lafzatullah nasıl okunur?', arabic: 'وَاللّٰهُ', options: ['Kalın', 'İnce', 'Kısa'], answer: 'Kalın', rule: 'Önceki harf (وَ) üstünlü olduğu için Lafzatullah kalın okunur.' },
+      { id: 'l5', cat: 'lafzatullah', prompt: 'Bu ifadede Lafzatullah nasıl okunur?', arabic: 'بِاللّٰهِ', options: ['İnce', 'Kalın', 'Kısa'], answer: 'İnce', rule: 'Önceki harf (بِ) esreli olduğu için Lafzatullah ince okunur.' },
+      { id: 'l6', cat: 'lafzatullah', prompt: 'Bu ifadede Lafzatullah nasıl okunur?', arabic: 'مِنَ اللّٰهِ', options: ['Kalın', 'İnce', 'Kısa'], answer: 'Kalın', rule: 'Önceki harf (نَ) üstünlü olduğu için Lafzatullah kalın okunur.' },
+      { id: 'l7', cat: 'lafzatullah', prompt: 'Bu ifadede Lafzatullah nasıl okunur?', arabic: 'رَسُولُ اللّٰهِ', options: ['Kalın', 'İnce', 'Kısa'], answer: 'Kalın', rule: 'Önceki harf (لُ) ötreli olduğu için Lafzatullah kalın okunur.' },
+      { id: 'l8', cat: 'lafzatullah', prompt: 'Bu ifadede Lafzatullah nasıl okunur?', arabic: 'لِلّٰهِ', options: ['İnce', 'Kalın', 'Kısa'], answer: 'İnce', rule: 'Önceki harf (لِ) esreli olduğu için Lafzatullah ince okunur.' },
+      { id: 'l9', cat: 'lafzatullah', prompt: 'Bu ifadede Lafzatullah nasıl okunur?', arabic: 'عَبْدُ اللّٰهِ', options: ['Kalın', 'İnce', 'Kısa'], answer: 'Kalın', rule: 'Önceki harf (دُ) ötreli olduğu için Lafzatullah kalın okunur.' },
+      { id: 'l10', cat: 'lafzatullah', prompt: 'Bu ifadede Lafzatullah nasıl okunur?', arabic: 'دِينِ اللّٰهِ', options: ['İnce', 'Kalın', 'Kısa'], answer: 'İnce', rule: 'Önceki harf (نِ) esreli olduğu için Lafzatullah ince okunur.' },
+      { id: 'l11', cat: 'lafzatullah', prompt: 'Bu ifadede Lafzatullah nasıl okunur?', arabic: 'نَصْرُ اللّٰهِ', options: ['Kalın', 'İnce', 'Kısa'], answer: 'Kalın', rule: 'Önceki harf (رُ) ötreli olduğu için Lafzatullah kalın okunur.' },
+      { id: 'l12', cat: 'lafzatullah', prompt: 'Hangisinde Lafzatullah <strong>İNCE</strong> okunur?', arabic: '', options: ['بِسْمِ اللّٰهِ', 'قَالَ اللّٰهُ', 'وَاللّٰهُ'], answer: 'بِسْمِ اللّٰهِ', arabicOpts: true, rule: 'بِسْمِ اللّٰهِ ifadesinde önceki harf esrelidir.' },
+      { id: 'l13', cat: 'lafzatullah', prompt: 'Hangisinde Lafzatullah <strong>KALIN</strong> okunur?', arabic: '', options: ['قَالَ اللّٰهُ', 'لِلّٰهِ', 'بِاللّٰهِ'], answer: 'قَالَ اللّٰهُ', arabicOpts: true, rule: 'قَالَ اللّٰهُ ifadesinde önceki harf üstünlü olduğu için kalın okunur.' },
+
+      /* 7. MED-KASR & ZAMİR (13 Soru) */
+      { id: 'z1', cat: 'med_kasr_zamir', prompt: 'Kur\'an-ı Kerim\'de harfin altında yazan <strong>مد (Med)</strong> işareti ne anlama gelir?', arabic: 'مد', options: ['Uzatılarak okunur', 'Kısa okunur', 'Durulur'], answer: 'Uzatılarak okunur', rule: 'مد (Med) işareti, o yerin uzatılarak okunacağını gösterir.' },
+      { id: 'z2', cat: 'med_kasr_zamir', prompt: 'Kur\'an-ı Kerim\'de harfin altında yazan <strong>قصر (Kasr)</strong> işareti ne anlama gelir?', arabic: 'قصر', options: ['Uzatılmadan kısa okunur', 'Çok uzatılır', 'Şeddeli okunur'], answer: 'Uzatılmadan kısa okunur', rule: 'قصر (Kasr) işareti, uzatmadan kısa okumayı gösterir.' },
+      { id: 'z3', cat: 'med_kasr_zamir', prompt: 'Sonunda elif bulunmasına rağmen <strong>kasr (kısa)</strong> olarak "e-ne" okunan kelime hangisidir?', arabic: '', options: ['أَنَا', 'قَالَ', 'هٰذَا'], answer: 'أَنَا', arabicOpts: true, rule: 'أَنَا kelimesi geçerken sonundaki elif uzatılmadan "e-ne" diye kısa okunur.' },
+      { id: 'z4', cat: 'med_kasr_zamir', prompt: 'Kelime sonundaki zamir (هُ / هِ) ne zaman <strong>uzatılarak</strong> okunur?', arabic: '', options: ['Önceki harf harekeli ise', 'Önceki harf cezimli ise', 'Önceki harf med harfi ise'], answer: 'Önceki harf harekeli ise', rule: 'Zamir (هُ/هِ), kendinden önceki harf harekeli ise uzatılarak okunur.' },
+      { id: 'z5', cat: 'med_kasr_zamir', prompt: 'Bu kelimedeki zamir (هُ) nasıl okunur?', arabic: 'لَهُ', options: ['Uzatılarak (le-hû)', 'Uzatılmadan (le-hü)', 'Kalın (la-hu)'], answer: 'Uzatılarak (le-hû)', rule: 'لَهُ kelimesinde zamirden önceki harf (لَ) harekeli olduğu için uzatılır.' },
+      { id: 'z6', cat: 'med_kasr_zamir', prompt: 'Bu kelimedeki zamir (هِ) nasıl okunur?', arabic: 'بِهِ', options: ['Uzatılarak (bi-hî)', 'Uzatılmadan (bi-hi)', 'Kalın (bı-hı)'], answer: 'Uzatılarak (bi-hî)', rule: 'بِهِ kelimesinde zamirden önceki harf (بِ) harekeli olduğu için uzatılır.' },
+      { id: 'z7', cat: 'med_kasr_zamir', prompt: 'Bu kelimedeki zamir (هُ) nasıl okunur?', arabic: 'رَبُّهُ', options: ['Uzatılarak (rab-bü-hû)', 'Uzatılmadan (rab-bü-hü)', 'Kısa (rab-bu)'], answer: 'Uzatılarak (rab-bü-hû)', rule: 'Zamirden önceki harf (بُّ) harekeli olduğu için zamir uzatılır.' },
+      { id: 'z8', cat: 'med_kasr_zamir', prompt: 'Bu kelimedeki zamir (هُ) nasıl okunur?', arabic: 'مِنْهُ', options: ['Uzatılmadan (min-hü)', 'Uzatılarak (min-hû)', 'Kalın (mın-hu)'], answer: 'Uzatılmadan (min-hü)', rule: 'مِنْهُ kelimesinde zamirden önceki harf (نْ) cezimli olduğu için zamir uzatılmaz.' },
+      { id: 'z9', cat: 'med_kasr_zamir', prompt: 'Bu kelimedeki zamir (هُ) nasıl okunur?', arabic: 'عَنْهُ', options: ['Uzatılmadan (en-hü)', 'Uzatılarak (en-hû)', 'Kalın (an-hu)'], answer: 'Uzatılmadan (en-hü)', rule: 'عَنْهُ kelimesinde önceki harf (نْ) cezimli olduğu için zamir uzatılmaz.' },
+      { id: 'z10', cat: 'med_kasr_zamir', prompt: 'Bu kelimedeki zamir (هِ) nasıl okunur?', arabic: 'فِيهِ', options: ['Uzatılmadan (fî-hi)', 'Uzatılarak (fî-hî)', 'Kısa (fi-hi)'], answer: 'Uzatılmadan (fî-hi)', rule: 'فِيهِ kelimesinde zamirden önce med harfi (ي) olduğu için zamir uzatılmaz.' },
+      { id: 'z11', cat: 'med_kasr_zamir', prompt: 'Bu kelimedeki zamir (هِ) nasıl okunur?', arabic: 'عَلَيْهِ', options: ['Uzatılmadan (e-ley-hi)', 'Uzatılarak (e-ley-hî)', 'Kalın (a-lay-hı)'], answer: 'Uzatılmadan (e-ley-hi)', rule: 'عَلَيْهِ kelimesinde önceki harf (يْ) cezimli olduğu için zamir uzatılmaz.' },
+      { id: 'z12', cat: 'med_kasr_zamir', prompt: 'Hangi kelimede zamir <strong>uzatılarak</strong> okunur?', arabic: '', options: ['لَهُ', 'مِنْهُ', 'فِيهِ'], answer: 'لَهُ', arabicOpts: true, rule: 'لَهُ kelimesinde önceki harf harekelidir; مِنْهُ cezimli, فِيهِ medlidir.' },
+      { id: 'z13', cat: 'med_kasr_zamir', prompt: 'Hangi kelimede zamir <strong>uzatılmadan</strong> okunur?', arabic: '', options: ['إِلَيْهِ', 'بِهِ', 'رَبُّهُ'], answer: 'إِلَيْهِ', arabicOpts: true, rule: 'إِلَيْهِ kelimesinde zamirden önceki ي cezimli olduğu için zamir uzatılmaz.' },
+
+      /* 8. HURÛF-U MUKATTAA (13 Soru) */
+      { id: 'mk1', cat: 'hurufu_mukattaa', prompt: 'Bazı surelerin başında yer alan ve kesik harfler anlamına gelen kavrama ne denir?', arabic: '', options: ['Hurûf-u Mukattaa', 'Lafzatullah', 'Tenvin'], answer: 'Hurûf-u Mukattaa', rule: 'Sure başlarında bulunan ve kendi harf isimleriyle okunan harflere Hurûf-u Mukattaa denir.' },
+      { id: 'mk2', cat: 'hurufu_mukattaa', prompt: 'Hurûf-u Mukattaa harfleri nasıl okunur?', arabic: '', options: ['Kendi harf isimleriyle', 'Üstün harekeli gibi', 'Sadece cezimli gibi'], answer: 'Kendi harf isimleriyle', rule: 'Hurûf-u Mukattaa harfleri harekesizdir ve kendi isimleriyle okunur.' },
+      { id: 'mk3', cat: 'hurufu_mukattaa', prompt: 'Bu Hurûf-u Mukattaa\'nın doğru okunuşu hangisidir?', arabic: 'الم', options: ['Elif - Lâm - Mîm', 'E-le-me', 'El-mü'], answer: 'Elif - Lâm - Mîm', rule: 'الم harfleri kendi isimleriyle "Elif - Lâm - Mîm" şeklinde okunur.' },
+      { id: 'mk4', cat: 'hurufu_mukattaa', prompt: 'Bu Hurûf-u Mukattaa\'nın doğru okunuşu hangisidir?', arabic: 'يس', options: ['Yâ - Sîn', 'Ye-se', 'Yü-sü'], answer: 'Yâ - Sîn', rule: 'يس (Yasin suresi başı) "Yâ - Sîn" şeklinde okunur.' },
+      { id: 'mk5', cat: 'hurufu_mukattaa', prompt: 'Bu Hurûf-u Mukattaa\'nın doğru okunuşu hangisidir?', arabic: 'طه', options: ['Tâ - Hâ', 'Te-he', 'Tu-hü'], answer: 'Tâ - Hâ', rule: 'طه (Taha suresi başı) "Tâ - Hâ" şeklinde okunur.' },
+      { id: 'mk6', cat: 'hurufu_mukattaa', prompt: 'Bu Hurûf-u Mukattaa\'nın doğru okunuşu hangisidir?', arabic: 'حم', options: ['Hâ - Mîm', 'He-me', 'Ha-mü'], answer: 'Hâ - Mîm', rule: 'حم harfleri "Hâ - Mîm" şeklinde okunur.' },
+      { id: 'mk7', cat: 'hurufu_mukattaa', prompt: 'Bu Hurûf-u Mukattaa\'nın doğru okunuşu hangisidir?', arabic: 'ق', options: ['Kâf', 'Ka', 'Kı'], answer: 'Kâf', rule: 'Kaf suresi başındaki ق harfi kendi ismiyle "Kâf" şeklinde uzatılarak okunur.' },
+      { id: 'mk8', cat: 'hurufu_mukattaa', prompt: 'Bu Hurûf-u Mukattaa\'nın doğru okunuşu hangisidir?', arabic: 'ن', options: ['Nûn', 'Ne', 'Ni'], answer: 'Nûn', rule: 'Kalem suresi başındaki ن harfi kendi ismiyle "Nûn" şeklinde uzatılarak okunur.' },
+      { id: 'mk9', cat: 'hurufu_mukattaa', prompt: 'Bu Hurûf-u Mukattaa\'nın doğru okunuşu hangisidir?', arabic: 'ص', options: ['Sâd', 'Sa', 'Sı'], answer: 'Sâd', rule: 'Sad suresi başındaki ص harfi kendi ismiyle "Sâd" şeklinde uzatılarak okunur.' },
+      { id: 'mk10', cat: 'hurufu_mukattaa', prompt: 'Bu Hurûf-u Mukattaa\'nın doğru okunuşu hangisidir?', arabic: 'الر', options: ['Elif - Lâm - Râ', 'E-le-ra', 'El-ru'], answer: 'Elif - Lâm - Râ', rule: 'الر harfleri kendi isimleriyle "Elif - Lâm - Râ" şeklinde okunur.' },
+      { id: 'mk11', cat: 'hurufu_mukattaa', prompt: 'Bu Hurûf-u Mukattaa\'nın doğru okunuşu hangisidir?', arabic: 'طسم', options: ['Tâ - Sîn - Mîm', 'Ta-se-me', 'Tı-si-mi'], answer: 'Tâ - Sîn - Mîm', rule: 'طسم harfleri "Tâ - Sîn - Mîm" şeklinde okunur.' },
+      { id: 'mk12', cat: 'hurufu_mukattaa', prompt: 'Bu Hurûf-u Mukattaa\'nın doğru okunuşu hangisidir?', arabic: 'المص', options: ['Elif - Lâm - Mîm - Sâd', 'Elif - Lâm - Sâd', 'E-le-me-sa'], answer: 'Elif - Lâm - Mîm - Sâd', rule: 'المص "Elif - Lâm - Mîm - Sâd" şeklinde okunur.' },
+      { id: 'mk13', cat: 'hurufu_mukattaa', prompt: 'Bu Hurûf-u Mukattaa\'nın doğru okunuşu hangisidir?', arabic: 'كهيعص', options: ['Kâf - Hâ - Yâ - Ayn - Sâd', 'Kef - He - Ye - Sad', 'Kâf - Lâm - Mîm - Sâd'], answer: 'Kâf - Hâ - Yâ - Ayn - Sâd', rule: 'Meryem suresi başındaki كهيعص "Kâf - Hâ - Yâ - Ayn - Sâd" şeklinde okunur.' }
+    ];
+
+    /* =========================================================
+       3. FİLO TANIMLARI, PROFİL (localStorage) VE OYUN DURUMU
+       ========================================================= */
+    const GRID_SIZE = 7;
+    const SHIP_DEFS = [
+      { id: 'med',    name: 'Med Kalyonu',       size: 4, icon: '⛵' },
+      { id: 'sedde',  name: 'Şedde Fırkateyni',  size: 3, icon: '🚢' },
+      { id: 'tenvin', name: 'Tenvin Korveti',    size: 3, icon: '⛴️' },
+      { id: 'zamir',  name: 'Zamir Hücumbotu',   size: 2, icon: '🚤' }
+    ];
+
+    const DIFF_CFG = {
+      easy:   { label: 'Kolay', acc: 0.60, medal: 'bronze', medalName: '🥉 Bronz Madalya' },
+      medium: { label: 'Orta',  acc: 0.78, medal: 'silver', medalName: '🥈 Gümüş Madalya' },
+      hard:   { label: 'Zor',   acc: 0.92, medal: 'gold',   medalName: '🥇 Altın Madalya' }
+    };
+
+    const STORAGE_KEY = 'amiral_batti_kuran_5_profile_v1';
+    function loadProfile() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { name: 'Şampiyon', char: 'messi', bronze: false, silver: false, gold: false, wins: 0, bestStreak: 0 };
+    }
+    function saveProfile(p) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch (e) {} }
+
+    let profile = loadProfile();
+
+    const state = {
+      phase: 'setup', // 'setup' | 'battle' | 'ended'
+      turn: 'player', // 'player' | 'ai'
+      playerName: profile.name || 'Şampiyon',
+      playerChar: profile.char || 'messi',
+      difficulty: 'medium',
+      pool: [],
+      deck: [],
+      wrongLog: new Map(),
+
+      // Filolar: ships = [{ id, name, size, icon, cells: [{r,c}], horiz, sunk }]
+      playerShips: [],
+      enemyShips: [],
+      playerBoard: [], // 7x7: { shipId: null|string, status: 'empty'|'miss'|'hit'|'sunk' }
+      enemyBoard: [],
+
+      // Dizilim durumu
+      selectedShipIdx: 0,
+      placeHoriz: true,
+
+      // Savaş istatistikleri & süper güçler
+      correct: 0,
+      wrong: 0,
+      streak: 0,
+      maxStreak: 0,
+      energy: 0,        // 0..3
+      activePower: null, // null | 'radar' | 'double'
+      pendingTarget: null,
+      currentQ: null,
+      qLocked: false,
+
+      // Bot AI Hafızası (Hunt & Target)
+      aiTargetQueue: [],
+      aiHitHistory: [],
+      aiExtraShotUsed: false
+    };
+
+    /* =========================================================
+       4. KAPTAN AVATAR SVG'LERİ
+       ========================================================= */
+    function renderCaptainAvatar() {
+      const box = document.getElementById('player-avatar-box');
+      if (state.playerChar === 'messi') {
+        box.innerHTML = `
+          <svg viewBox="0 0 80 80" width="50" height="50">
+            <circle cx="40" cy="44" r="24" fill="#f6c6a4" stroke="#c2855b" stroke-width="2" />
+            <path d="M16 38 C16 14 64 14 64 38 C56 26 24 26 16 38 Z" fill="#5c2808" />
+            <path d="M22 52 C24 68 56 68 58 52 C52 60 28 60 22 52 Z" fill="#5c2d0c" />
+            <circle cx="31" cy="42" r="4" fill="#0f172a" /><circle cx="49" cy="42" r="4" fill="#0f172a" />
+            <circle cx="32" cy="40" r="1.5" fill="#fff" /><circle cx="50" cy="40" r="1.5" fill="#fff" />
+            <path d="M14 22 Q40 4 66 22 Z" fill="#0369a1" stroke="#facc15" stroke-width="2.5" />
+            <text x="40" y="19" text-anchor="middle" fill="#facc15" font-size="11" font-weight="900">10</text>
+          </svg>`;
+      } else if (state.playerChar === 'ronaldo') {
+        box.innerHTML = `
+          <svg viewBox="0 0 80 80" width="50" height="50">
+            <circle cx="40" cy="44" r="24" fill="#e3a678" stroke="#a8683c" stroke-width="2" />
+            <path d="M16 36 C16 14 64 14 64 36 L58 24 L40 20 L22 24 Z" fill="#1c1917" />
+            <circle cx="31" cy="42" r="4" fill="#0f172a" /><circle cx="49" cy="42" r="4" fill="#0f172a" />
+            <circle cx="32" cy="40" r="1.5" fill="#fff" /><circle cx="50" cy="40" r="1.5" fill="#fff" />
+            <path d="M32 54 Q40 60 48 54" stroke="#7c2d12" stroke-width="2.5" fill="none" stroke-linecap="round" />
+            <path d="M14 22 Q40 4 66 22 Z" fill="#dc2626" stroke="#facc15" stroke-width="2.5" />
+            <text x="40" y="19" text-anchor="middle" fill="#facc15" font-size="11" font-weight="900">7</text>
+          </svg>`;
+      } else {
+        box.innerHTML = `
+          <svg viewBox="0 0 80 80" width="50" height="50">
+            <circle cx="40" cy="45" r="23" fill="#fde5ce" stroke="#c2855b" stroke-width="2" />
+            <circle cx="31" cy="43" r="4" fill="#0f172a" /><circle cx="49" cy="43" r="4" fill="#0f172a" />
+            <circle cx="32" cy="41" r="1.5" fill="#fff" /><circle cx="50" cy="41" r="1.5" fill="#fff" />
+            <path d="M32 54 Q40 61 48 54" stroke="#7c2d12" stroke-width="2.5" fill="none" stroke-linecap="round" />
+            <path d="M16 26 Q40 8 64 26 Z" fill="#ffffff" stroke="#0369a1" stroke-width="3" />
+            <text x="40" y="22" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="900">⚓</text>
+          </svg>`;
+      }
+    }
+
+    function setRoboMood(mood, resetMs = 1500) {
+      const svg = document.getElementById('svg-robo-avatar');
+      svg.classList.remove('mood-hit', 'mood-miss', 'mood-defeat');
+      if (mood !== 'scan') svg.classList.add(`mood-${mood}`);
+      if (mood !== 'scan' && mood !== 'defeat' && resetMs > 0) {
+        setTimeout(() => svg.classList.remove('mood-hit', 'mood-miss'), resetMs);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(text, cls = '', ms = 2100) {
+      const el = document.getElementById('battle-toast');
+      el.textContent = text;
+      el.className = `battle-toast show ${cls}`;
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), ms);
+    }
+
+    /* =========================================================
+       5. 7x7 HARİTA VE GEMİ DİZİLİM MOTORU
+       ========================================================= */
+    function createEmptyBoard() {
+      return Array.from({ length: GRID_SIZE }, () =>
+        Array.from({ length: GRID_SIZE }, () => ({ shipId: null, status: 'empty' }))
+      );
+    }
+
+    function canPlaceShip(board, r, c, size, horiz, ignoreShipId = null) {
+      for (let i = 0; i < size; i++) {
+        const nr = horiz ? r : r + i;
+        const nc = horiz ? c + i : c;
+        if (nr < 0 || nr >= GRID_SIZE || nc < 0 || nc >= GRID_SIZE) return false;
+        const existing = board[nr][nc].shipId;
+        if (existing && existing !== ignoreShipId) return false;
+      }
+      return true;
+    }
+
+    function placeShipOnBoard(board, shipsArr, def, r, c, horiz) {
+      // Önce aynı gemi varsa eski yerini temizle
+      const oldIdx = shipsArr.findIndex(s => s.id === def.id);
+      if (oldIdx !== -1) {
+        shipsArr[oldIdx].cells.forEach(pt => { board[pt.r][pt.c].shipId = null; });
+        shipsArr.splice(oldIdx, 1);
+      }
+      const cells = [];
+      for (let i = 0; i < def.size; i++) {
+        const nr = horiz ? r : r + i;
+        const nc = horiz ? c + i : c;
+        board[nr][nc].shipId = def.id;
+        cells.push({ r: nr, c: nc });
+      }
+      shipsArr.push({ ...def, cells, horiz, sunk: false });
+    }
+
+    function randomPlaceFleet(board, shipsArr) {
+      for (let r = 0; r < GRID_SIZE; r++) {
+        for (let c = 0; c < GRID_SIZE; c++) {
+          board[r][c].shipId = null;
+          board[r][c].status = 'empty';
+        }
+      }
+      shipsArr.length = 0;
+
+      for (const def of SHIP_DEFS) {
+        let placed = false;
+        let tries = 0;
+        while (!placed && tries < 200) {
+          tries++;
+          const horiz = Math.random() > 0.5;
+          const r = Math.floor(Math.random() * GRID_SIZE);
+          const c = Math.floor(Math.random() * GRID_SIZE);
+          if (canPlaceShip(board, r, c, def.size, horiz)) {
+            placeShipOnBoard(board, shipsArr, def, r, c, horiz);
+            placed = true;
+          }
+        }
+      }
+    }
+
+    function getShipSegmentClass(ship, r, c) {
+      const idx = ship.cells.findIndex(pt => pt.r === r && pt.c === c);
+      if (idx === -1) return '';
+      const dir = ship.horiz ? 'h' : 'v';
+      if (idx === 0) return `ship-${dir}-start`;
+      if (idx === ship.cells.length - 1) return `ship-${dir}-end`;
+      return `ship-${dir}-mid`;
+    }
+
+    /* Dizilim Ekranı Render */
+    function renderPlacementUI() {
+      const list = document.getElementById('ship-selector-list');
+      list.innerHTML = '';
+      SHIP_DEFS.forEach((def, i) => {
+        const isPlaced = state.playerShips.some(s => s.id === def.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ship-select-btn' + (i === state.selectedShipIdx ? ' selected' : '') + (isPlaced ? ' placed' : '');
+        btn.innerHTML = `<span>${def.icon} ${def.name} (${def.size} kare)</span><span>${isPlaced ? '✅ Dizildi' : 'Seç'}</span>`;
+        btn.addEventListener('click', () => {
+          state.selectedShipIdx = i;
+          renderPlacementUI();
+        });
+        list.appendChild(btn);
+      });
+
+      const grid = document.getElementById('placement-grid');
+      grid.innerHTML = '';
+      for (let r = 0; r < GRID_SIZE; r++) {
+        for (let c = 0; c < GRID_SIZE; c++) {
+          const cell = document.createElement('div');
+          cell.className = 'cell';
+          const sid = state.playerBoard[r][c].shipId;
+          if (sid) {
+            const ship = state.playerShips.find(s => s.id === sid);
+            cell.classList.add('has-ship', getShipSegmentClass(ship, r, c));
+            cell.innerHTML = '<span class="ship-porthole"></span>';
+          }
+          cell.addEventListener('click', () => {
+            const def = SHIP_DEFS[state.selectedShipIdx];
+            if (canPlaceShip(state.playerBoard, r, c, def.size, state.placeHoriz, def.id)) {
+              placeShipOnBoard(state.playerBoard, state.playerShips, def, r, c, state.placeHoriz);
+              SoundFX.radar();
+              // Sıradaki dizilmemiş gemiye geç
+              const nextUnplaced = SHIP_DEFS.findIndex(d => !state.playerShips.some(s => s.id === d.id));
+              if (nextUnplaced !== -1) state.selectedShipIdx = nextUnplaced;
+              renderPlacementUI();
+            } else {
+              SoundFX.misfire();
+            }
+          });
+          grid.appendChild(cell);
+        }
+      }
+
+      document.getElementById('btn-start-battle').disabled = state.playerShips.length < SHIP_DEFS.length;
+    }
+
+    /* =========================================================
+       6. SAVAŞ HARİTALARI VE HUD RENDER
+       ========================================================= */
+    function renderBattleBoards() {
+      // Kendi Filon
+      const pGrid = document.getElementById('player-grid');
+      pGrid.innerHTML = '';
+      for (let r = 0; r < GRID_SIZE; r++) {
+        for (let c = 0; c < GRID_SIZE; c++) {
+          const data = state.playerBoard[r][c];
+          const el = document.createElement('div');
+          el.className = 'cell';
+          if (data.shipId) {
+            const ship = state.playerShips.find(s => s.id === data.shipId);
+            el.classList.add('has-ship', getShipSegmentClass(ship, r, c));
+            if (data.status === 'empty') el.innerHTML = '<span class="ship-porthole"></span>';
+          }
+          if (data.status === 'miss') el.classList.add('miss');
+          if (data.status === 'hit')  el.classList.add('hit');
+          if (data.status === 'sunk') el.classList.add('sunk');
+          pGrid.appendChild(el);
+        }
+      }
+
+      // Düşman Suları
+      const eGrid = document.getElementById('enemy-grid');
+      eGrid.innerHTML = '';
+      for (let r = 0; r < GRID_SIZE; r++) {
+        for (let c = 0; c < GRID_SIZE; c++) {
+          const data = state.enemyBoard[r][c];
+          const el = document.createElement('div');
+          el.className = 'cell';
+          el.dataset.r = r;
+          el.dataset.c = c;
+          if (data.status === 'miss') el.classList.add('miss');
+          if (data.status === 'hit')  el.classList.add('hit');
+          if (data.status === 'sunk') {
+            const ship = state.enemyShips.find(s => s.id === data.shipId);
+            el.classList.add('has-ship', 'sunk', getShipSegmentClass(ship, r, c));
+          }
+          el.addEventListener('click', () => onEnemyCellClick(r, c));
+          eGrid.appendChild(el);
+        }
+      }
+
+      // Kalan Gemi Göstergeleri
+      renderFleetPills('player-fleet-status', state.playerShips);
+      renderFleetPills('enemy-fleet-status', state.enemyShips);
+
+      const pAlive = state.playerShips.filter(s => !s.sunk).length;
+      const eAlive = state.enemyShips.filter(s => !s.sunk).length;
+      document.getElementById('hud-player-ships').textContent = `⚓ Kalan Gemi: ${pAlive} / 4`;
+      document.getElementById('hud-ai-ships').textContent = `🤖 Kalan Gemi: ${eAlive} / 4`;
+    }
+
+    function renderFleetPills(containerId, ships) {
+      const box = document.getElementById(containerId);
+      box.innerHTML = '';
+      ships.forEach(s => {
+        const pill = document.createElement('span');
+        pill.className = 'ship-pill' + (s.sunk ? ' sunk-pill' : '');
+        pill.textContent = `${s.icon} ${s.name} (${s.size})`;
+        box.appendChild(pill);
+      });
+    }
+
+    function updatePowerUI() {
+      const pct = Math.min(100, (state.energy / 3) * 100);
+      document.getElementById('energy-fill').style.width = `${pct}%`;
+      document.getElementById('energy-text').textContent = state.energy >= 3
+        ? '⚡ SÜPER GÜÇ HAZIR! (Birini Seç)'
+        : `⚡ Kombo Enerjisi: ${state.energy}/3`;
+
+      const radarBtn = document.getElementById('btn-radar');
+      const dblBtn = document.getElementById('btn-double');
+      const ready = state.energy >= 3 && state.turn === 'player' && state.phase === 'battle';
+
+      radarBtn.disabled = !ready;
+      dblBtn.disabled = !ready;
+      radarBtn.classList.toggle('ready', ready);
+      dblBtn.classList.toggle('ready', ready);
+      radarBtn.classList.toggle('active-mode', state.activePower === 'radar');
+      dblBtn.classList.toggle('active-mode', state.activePower === 'double');
+
+      const hint = document.getElementById('enemy-hint');
+      if (state.activePower === 'radar') hint.textContent = '📡 2x2 Tarama için kare seç!';
+      else if (state.activePower === 'double') hint.textContent = '🚀 Çifte Atış için kare seç!';
+      else hint.textContent = state.turn === 'player' ? 'Ateş için kare seç!' : 'Amiral Bot düşünüyor...';
+    }
+
+    function updateTurnBanner() {
+      const b = document.getElementById('turn-banner');
+      const eCard = document.getElementById('enemy-board-card');
+      if (state.turn === 'player') {
+        b.textContent = '⚓ Sıra Sende! Düşman sularından bir kare seç';
+        b.classList.remove('ai-turn');
+        eCard.classList.add('active-target');
+      } else {
+        b.textContent = '🤖 Amiral Robo-AI sorusunu çözüyor...';
+        b.classList.add('ai-turn');
+        eCard.classList.remove('active-target');
+      }
+      updatePowerUI();
+    }
+
+    /* =========================================================
+       7. ATIŞ = SORU ÇÖZME & SÜPER GÜÇLER
+       ========================================================= */
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function drawQuestion() {
+      if (state.deck.length === 0) state.deck = shuffle(state.pool);
+      const raw = state.deck.pop();
+      const shuffledOpts = shuffle(raw.options);
+      return {
+        ...raw,
+        shuffledOpts,
+        correctIdx: shuffledOpts.indexOf(raw.answer)
+      };
+    }
+
+    function onEnemyCellClick(r, c) {
+      if (state.phase !== 'battle' || state.turn !== 'player') return;
+
+      // 📡 RADAR TARAMASI (Sıra harcamaz!)
+      if (state.activePower === 'radar') {
+        SoundFX.radar();
+        let count = 0;
+        const scanned = [];
+        for (let dr = 0; dr <= 1; dr++) {
+          for (let dc = 0; dc <= 1; dc++) {
+            const nr = Math.min(GRID_SIZE - 1, r + dr);
+            const nc = Math.min(GRID_SIZE - 1, c + dc);
+            if (!scanned.some(p => p.r === nr && p.c === nc)) {
+              scanned.push({ r: nr, c: nc });
+              const cellData = state.enemyBoard[nr][nc];
+              if (cellData.shipId && cellData.status === 'empty') count++;
+            }
+          }
+        }
+        state.energy = 0;
+        state.activePower = null;
+        updatePowerUI();
+
+        // Taranan 2x2 kareleri kısa süre vurgula
+        scanned.forEach(p => {
+          const dom = document.querySelector(`#enemy-grid .cell[data-r="${p.r}"][data-c="${p.c}"]`);
+          if (dom) {
+            dom.classList.add('radar-highlight');
+            setTimeout(() => dom.classList.remove('radar-highlight'), 2200);
+          }
+        });
+
+        showToast(`📡 RADAR SONUCU: Bu 2x2 alanda ${count} gemi parçası tespit edildi!`, 'sunk-toast', 2800);
+        return;
+      }
+
+      // Normal veya Çifte Atış için keşfedilmemiş kare olmalı
+      if (state.enemyBoard[r][c].status !== 'empty') return;
+
+      state.pendingTarget = { r, c };
+      openQuestionModal();
+    }
+
+    function openQuestionModal() {
+      state.currentQ = drawQuestion();
+      state.qLocked = false;
+
+      document.getElementById('q-neutral-chip').textContent = state.activePower === 'double'
+        ? "🚀 ÇİFTE ATIŞ • Kur'an Okuma Kuralları"
+        : "📖 Kur'an Okuma Kuralları";
+      document.getElementById('q-prompt').innerHTML = state.currentQ.prompt;
+
+      const arEl = document.getElementById('q-arabic');
+      if (state.currentQ.arabic) {
+        arEl.style.display = 'block';
+        arEl.textContent = state.currentQ.arabic;
+      } else {
+        arEl.style.display = 'none';
+        arEl.textContent = '';
+      }
+
+      document.getElementById('misfire-box').classList.remove('show');
+      document.querySelectorAll('#q-options .opt-btn').forEach((btn, i) => {
+        btn.classList.remove('correct-flash', 'wrong-flash', 'locked');
+        const lbl = btn.querySelector('.opt-label');
+        lbl.textContent = state.currentQ.shuffledOpts[i];
+        lbl.classList.toggle('arabic-opt', Boolean(state.currentQ.arabicOpts));
+      });
+
+      document.getElementById('question-modal').classList.remove('hidden');
+    }
+
+    function handleQuestionAnswer(idx) {
+      if (state.qLocked || !state.currentQ) return;
+      state.qLocked = true;
+
+      const btns = document.querySelectorAll('#q-options .opt-btn');
+      btns.forEach(b => b.classList.add('locked'));
+      const isCorrect = idx === state.currentQ.correctIdx;
+
+      if (isCorrect) {
+        btns[idx].classList.add('correct-flash');
+        SoundFX.correct();
+        state.correct++;
+        state.streak++;
+        if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+        if (state.energy < 3 && state.activePower !== 'double') state.energy++;
+
+        setTimeout(() => {
+          document.getElementById('question-modal').classList.add('hidden');
+          executePlayerShot();
+        }, 420);
+      } else {
+        btns[idx].classList.add('wrong-flash');
+        btns[state.currentQ.correctIdx].classList.add('correct-flash');
+        SoundFX.misfire();
+        state.wrong++;
+        state.streak = 0;
+
+        if (!state.wrongLog.has(state.currentQ.id)) {
+          state.wrongLog.set(state.currentQ.id, state.currentQ);
+        }
+
+        const mb = document.getElementById('misfire-box');
+        document.getElementById('misfire-text').innerHTML =
+          `💨 <b>TUTUKLUK!</b> Top ateşlenmedi. Doğru cevap: <b>${state.currentQ.answer}</b><br><small>💡 Kural: ${state.currentQ.rule}</small>`;
+        mb.classList.add('show');
+      }
+    }
+
+    function closeMisfireAndPassTurn() {
+      document.getElementById('question-modal').classList.add('hidden');
+      state.pendingTarget = null;
+      state.turn = 'ai';
+      updateTurnBanner();
+      setTimeout(runAiTurn, 900);
+    }
+
+    function executePlayerShot() {
+      const { r, c } = state.pendingTarget;
+      const targets = [{ r, c }];
+
+      // 🚀 Çifte Atış aktifse komşu keşfedilmemiş bir kare daha ekle
+      if (state.activePower === 'double') {
+        const neighbors = [[0, 1], [0, -1], [1, 0], [-1, 0]];
+        for (const [dr, dc] of neighbors) {
+          const nr = r + dr, nc = c + dc;
+          if (nr >= 0 && nr < GRID_SIZE && nc >= 0 && nc < GRID_SIZE && state.enemyBoard[nr][nc].status === 'empty') {
+            targets.push({ r: nr, c: nc });
+            break;
+          }
+        }
+        state.energy = 0;
+        state.activePower = null;
+      }
+
+      let anyHit = false;
+      let sunkShipName = null;
+
+      targets.forEach(pt => {
+        const res = resolveShot(state.enemyBoard, state.enemyShips, pt.r, pt.c);
+        if (res.hit) anyHit = true;
+        if (res.sunkShip) sunkShipName = res.sunkShip.name;
+      });
+
+      renderBattleBoards();
+      updatePowerUI();
+
+      // Zafer kontrolü
+      if (state.enemyShips.every(s => s.sunk)) {
+        SoundFX.sunk();
+        setRoboMood('defeat', 0);
+        setTimeout(() => endBattle(true), 700);
+        return;
+      }
+
+      if (sunkShipName) {
+        SoundFX.sunk();
+        setRoboMood('miss', 1600);
+        showToast(`🚢 ${sunkShipName} BATIRILDI! Ek atış hakkı kazandın!`, 'sunk-toast', 2500);
+        // Ek atış hakkı: sıra öğrencide kalır
+      } else if (anyHit) {
+        SoundFX.cannon();
+        setRoboMood('miss', 1300);
+        showToast('💥 İSABET! Ek atış hakkı kazandın!', 'hit-toast', 2000);
+      } else {
+        SoundFX.splash();
+        showToast('🌊 ISKA! Sıra Amiral Robo-AI\'ye geçti.', '', 1800);
+        state.turn = 'ai';
+        state.aiExtraShotUsed = false;
+        updateTurnBanner();
+        setTimeout(runAiTurn, 1050);
+      }
+    }
+
+    function resolveShot(board, ships, r, c) {
+      const cell = board[r][c];
+      if (cell.shipId) {
+        cell.status = 'hit';
+        const ship = ships.find(s => s.id === cell.shipId);
+        const allHit = ship.cells.every(pt => board[pt.r][pt.c].status === 'hit' || board[pt.r][pt.c].status === 'sunk');
+        if (allHit) {
+          ship.sunk = true;
+          ship.cells.forEach(pt => { board[pt.r][pt.c].status = 'sunk'; });
+          return { hit: true, sunkShip: ship };
+        }
+        return { hit: true, sunkShip: null };
+      } else {
+        cell.status = 'miss';
+        return { hit: false, sunkShip: null };
+      }
+    }
+
+    /* =========================================================
+       8. AMİRAL ROBO-AI TURU (KOLAY / ORTA / ZOR STRATEJİSİ)
+       ========================================================= */
+    function pickAiTarget() {
+      const unexplored = [];
+      for (let r = 0; r < GRID_SIZE; r++) {
+        for (let c = 0; c < GRID_SIZE; c++) {
+          if (state.playerBoard[r][c].status === 'empty') unexplored.push({ r, c });
+        }
+      }
+      if (unexplored.length === 0) return null;
+
+      // Orta & Zor: Önce hedef kuyruğundan (Hunt & Target) ateş et
+      if (state.difficulty !== 'easy') {
+        while (state.aiTargetQueue.length > 0) {
+          const cand = state.aiTargetQueue.shift();
+          if (state.playerBoard[cand.r][cand.c].status === 'empty') return cand;
+        }
+      }
+
+      // Zor (Efsane AI): Dama (Parity) düzeninde tara
+      if (state.difficulty === 'hard') {
+        const parityCells = unexplored.filter(pt => (pt.r + pt.c) % 2 === 0);
+        if (parityCells.length > 0) {
+          return parityCells[Math.floor(Math.random() * parityCells.length)];
+        }
+      }
+
+      return unexplored[Math.floor(Math.random() * unexplored.length)];
+    }
+
+    function enqueueNeighborsForAi(r, c) {
+      const dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+      dirs.forEach(([dr, dc]) => {
+        const nr = r + dr, nc = c + dc;
+        if (nr >= 0 && nr < GRID_SIZE && nc >= 0 && nc < GRID_SIZE && state.playerBoard[nr][nc].status === 'empty') {
+          if (!state.aiTargetQueue.some(p => p.r === nr && p.c === nc)) {
+            state.aiTargetQueue.unshift({ r: nr, c: nc });
+          }
+        }
+      });
+    }
+
+    function runAiTurn() {
+      if (state.phase !== 'battle' || state.turn !== 'ai') return;
+      const cfg = DIFF_CFG[state.difficulty];
+      const botCorrect = Math.random() < cfg.acc;
+
+      if (!botCorrect) {
+        SoundFX.misfire();
+        setRoboMood('miss', 1400);
+        showToast('🤖 Bot soruda hata yaptı, topu tutukluk yaptı! Sıra sende.', '', 2100);
+        state.turn = 'player';
+        updateTurnBanner();
+        return;
+      }
+
+      const target = pickAiTarget();
+      if (!target) return;
+
+      const res = resolveShot(state.playerBoard, state.playerShips, target.r, target.c);
+      renderBattleBoards();
+
+      // Mağlubiyet kontrolü
+      if (state.playerShips.every(s => s.sunk)) {
+        SoundFX.sunk();
+        setRoboMood('hit', 0);
+        setTimeout(() => endBattle(false), 750);
+        return;
+      }
+
+      if (res.hit) {
+        setRoboMood('hit', 1400);
+        if (res.sunkShip) {
+          SoundFX.sunk();
+          state.aiTargetQueue = [];
+          showToast(`💥 Amiral Bot ${res.sunkShip.name} gemini batırdı!`, 'hit-toast', 2200);
+        } else {
+          SoundFX.cannon();
+          if (state.difficulty !== 'easy') enqueueNeighborsForAi(target.r, target.c);
+          showToast('💥 Amiral Bot filona isabet ettirdi!', 'hit-toast', 1800);
+        }
+
+        // Bot isabet ederse 1 kez daha ateş etme hakkı kazanır
+        if (!state.aiExtraShotUsed) {
+          state.aiExtraShotUsed = true;
+          setTimeout(runAiTurn, 1250);
+        } else {
+          state.turn = 'player';
+          updateTurnBanner();
+        }
+      } else {
+        SoundFX.splash();
+        showToast('🌊 Amiral Bot ıskaladı! Sıra sende.', '', 1800);
+        state.turn = 'player';
+        updateTurnBanner();
+      }
+    }
+
+    /* =========================================================
+       9. SAVAŞ BAŞLATMA, BİTİŞ (SEYİR DEFTERİ) & RÖVANŞ ANTRENMANI
+       ========================================================= */
+    function startBattle() {
+      state.phase = 'battle';
+      state.turn = 'player';
+      state.correct = 0;
+      state.wrong = 0;
+      state.streak = 0;
+      state.maxStreak = 0;
+      state.energy = 0;
+      state.activePower = null;
+      state.wrongLog.clear();
+      state.aiTargetQueue = [];
+      state.aiExtraShotUsed = false;
+
+      state.enemyBoard = createEmptyBoard();
+      state.enemyShips = [];
+      randomPlaceFleet(state.enemyBoard, state.enemyShips);
+
+      state.deck = shuffle(state.pool);
+      document.getElementById('hud-player-name').textContent = `Kaptan ${state.playerName}`;
+      document.getElementById('hud-ai-name').textContent = `Amiral Robo-AI (${DIFF_CFG[state.difficulty].label})`;
+      renderCaptainAvatar();
+      setRoboMood('scan', 0);
+
+      document.getElementById('setup-modal').classList.add('hidden');
+      document.getElementById('end-modal').classList.add('hidden');
+      renderBattleBoards();
+      updateTurnBanner();
+      SoundFX.radar();
+    }
+
+    function endBattle(playerWon) {
+      state.phase = 'ended';
+      const banner = document.getElementById('winner-banner');
+      const medalBadge = document.getElementById('medal-earned-badge');
+
+      if (state.maxStreak > (profile.bestStreak || 0)) profile.bestStreak = state.maxStreak;
+
+      if (playerWon) {
+        SoundFX.win();
+        launchConfetti(150);
+        banner.className = 'winner-banner win';
+        document.getElementById('winner-title').textContent = `🏆 Zafer! Kaptan ${state.playerName} Kazandı!`;
+        document.getElementById('winner-sub').textContent = 'Amiral Robo-AI\'nin tüm filosunu batırdın!';
+
+        profile.wins = (profile.wins || 0) + 1;
+        const cfg = DIFF_CFG[state.difficulty];
+        if (!profile[cfg.medal]) {
+          profile[cfg.medal] = true;
+          medalBadge.textContent = `🎉 YENİ MADALYA AÇILDI: ${cfg.medalName}!`;
+        } else {
+          medalBadge.textContent = `🏅 ${cfg.medalName} Sahibisin!`;
+        }
+        medalBadge.style.display = 'inline-block';
+      } else {
+        banner.className = 'winner-banner lose';
+        document.getElementById('winner-title').textContent = '⚓ Savaş Sona Erdi — Amiral Robo-AI Kazandı';
+        document.getElementById('winner-sub').textContent = 'Harika mücadele ettin! Seyir defterine göz atıp rövanşa çıkabilirsin.';
+        medalBadge.style.display = 'none';
+      }
+
+      saveProfile(profile);
+      renderMedals();
+
+      const total = state.correct + state.wrong;
+      const acc = total > 0 ? Math.round((state.correct / total) * 100) : 0;
+      document.getElementById('end-acc').textContent = `%${acc}`;
+      document.getElementById('end-cw').textContent = `${state.correct} / ${state.wrong}`;
+      document.getElementById('end-streak').textContent = state.maxStreak;
+
+      // Seyir Defteri
+      const list = document.getElementById('review-list');
+      list.innerHTML = '';
+      const wrongs = Array.from(state.wrongLog.values());
+      const trainBtn = document.getElementById('btn-start-training');
+
+      if (wrongs.length === 0) {
+        list.innerHTML = '<div style="text-align:center; font-weight:800; color:#15803d; padding:8px;">🌟 Seyir Defteri Tertemiz! Hiç yanlış yapmadan savaşı tamamladın!</div>';
+        trainBtn.style.display = 'none';
+      } else {
+        trainBtn.style.display = 'block';
+        trainBtn.textContent = `🔄 Yanlışlarımla Kısa Antrenman (${wrongs.length} Soru)`;
+        wrongs.forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'review-item';
+          row.innerHTML = `
+            <div class="review-top">
+              <div style="display:flex; align-items:center; gap:8px; font-weight:800; font-size:0.84rem;">
+                ${item.arabic ? `<span class="review-arabic">${item.arabic}</span>` : ''}
+                <span>${item.prompt.replace(/<[^>]+>/g, '')}</span>
+              </div>
+              <span class="review-ans">✅ ${item.answer}</span>
+            </div>
+            <div class="review-rule">💡 Kural: ${item.rule}</div>
+          `;
+          list.appendChild(row);
+        });
+      }
+
+      document.getElementById('end-modal').classList.remove('hidden');
+    }
+
+    /* Yanlışlarımla Rövanş Antrenmanı */
+    const train = { queue: [], cur: null, locked: false };
+    function startTraining() {
+      train.queue = shuffle(Array.from(state.wrongLog.values()));
+      if (train.queue.length === 0) return;
+      document.getElementById('end-modal').classList.add('hidden');
+      document.getElementById('train-active').style.display = 'block';
+      document.getElementById('train-done').style.display = 'none';
+      document.getElementById('training-modal').classList.remove('hidden');
+      nextTrainingQ();
+    }
+
+    function nextTrainingQ() {
+      if (train.queue.length === 0) {
+        document.getElementById('train-active').style.display = 'none';
+        document.getElementById('train-done').style.display = 'block';
+        SoundFX.win();
+        launchConfetti(100);
+        return;
+      }
+      train.locked = false;
+      const raw = train.queue[0];
+      const shuffledOpts = shuffle(raw.options);
+      train.cur = { ...raw, shuffledOpts, correctIdx: shuffledOpts.indexOf(raw.answer) };
+
+      document.getElementById('train-remain').textContent = `Kalan Soru: ${train.queue.length}`;
+      document.getElementById('train-prompt').innerHTML = train.cur.prompt;
+      const ar = document.getElementById('train-arabic');
+      ar.style.display = train.cur.arabic ? 'block' : 'none';
+      ar.textContent = train.cur.arabic || '';
+
+      document.getElementById('train-fb').classList.remove('show');
+      document.getElementById('btn-train-next').style.display = 'none';
+      document.querySelectorAll('#train-opts .train-opt').forEach((btn, i) => {
+        btn.classList.remove('correct-flash', 'wrong-flash', 'locked');
+        const lbl = btn.querySelector('.opt-label');
+        lbl.textContent = train.cur.shuffledOpts[i];
+        lbl.classList.toggle('arabic-opt', Boolean(train.cur.arabicOpts));
+      });
+    }
+
+    function handleTrainAnswer(idx) {
+      if (train.locked || !train.cur) return;
+      train.locked = true;
+      const btns = document.querySelectorAll('#train-opts .train-opt');
+      btns.forEach(b => b.classList.add('locked'));
+      const fb = document.getElementById('train-fb');
+
+      if (idx === train.cur.correctIdx) {
+        btns[idx].classList.add('correct-flash');
+        SoundFX.correct();
+        fb.style.background = '#dcfce7';
+        fb.style.borderColor = '#86efac';
+        fb.style.color = '#166534';
+        fb.innerHTML = `✅ Harika! Doğru bildin.<br><small>💡 Kural: ${train.cur.rule}</small>`;
+        train.queue.shift();
+      } else {
+        btns[idx].classList.add('wrong-flash');
+        btns[train.cur.correctIdx].classList.add('correct-flash');
+        SoundFX.misfire();
+        fb.style.background = '#fef2f2';
+        fb.style.borderColor = '#fca5a5';
+        fb.style.color = '#991b1b';
+        fb.innerHTML = `❌ Doğru cevap: <b>${train.cur.answer}</b> (Birazdan tekrar soracağız!)<br><small>💡 Kural: ${train.cur.rule}</small>`;
+        train.queue.push(train.queue.shift());
+      }
+      fb.classList.add('show');
+      document.getElementById('btn-train-next').style.display = 'block';
+    }
+
+    /* =========================================================
+       10. KONFETİ VE MADALYA VİTRİNİ
+       ========================================================= */
+    function renderMedals() {
+      document.getElementById('medal-bronze').classList.toggle('unlocked', Boolean(profile.bronze));
+      document.getElementById('medal-silver').classList.toggle('unlocked', Boolean(profile.silver));
+      document.getElementById('medal-gold').classList.toggle('unlocked', Boolean(profile.gold));
+      document.getElementById('stat-wins').textContent = profile.wins || 0;
+      document.getElementById('stat-best-streak').textContent = profile.bestStreak || 0;
+    }
+
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confettiArr = [], confettiRaf = null;
+
+    function launchConfetti(count = 120) {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+      const colors = ['#38bdf8', '#facc15', '#ef4444', '#22c55e', '#f97316', '#ffffff'];
+      confettiArr = Array.from({ length: count }, () => ({
+        x: Math.random() * confettiCanvas.width,
+        y: Math.random() * -confettiCanvas.height * 0.4,
+        w: 8 + Math.random() * 8, h: 5 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 4.5, vy: 2.8 + Math.random() * 4.5,
+        rot: Math.random() * 6, vRot: (Math.random() - 0.5) * 0.2
+      }));
+      function loop() {
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        let active = false;
+        for (const p of confettiArr) {
+          p.x += p.vx; p.y += p.vy; p.rot += p.vRot;
+          if (p.y < confettiCanvas.height + 20) active = true;
+          cCtx.save(); cCtx.translate(p.x, p.y); cCtx.rotate(p.rot);
+          cCtx.fillStyle = p.color; cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          cCtx.restore();
+        }
+        if (active) confettiRaf = requestAnimationFrame(loop);
+        else cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+      if (confettiRaf) cancelAnimationFrame(confettiRaf);
+      loop();
+    }
+
+    /* =========================================================
+       11. OLAY DİNLEYİCİLERİ VE BAŞLANGIÇ
+       ========================================================= */
+    document.getElementById('btn-select-all').addEventListener('click', () => {
+      const cbs = document.querySelectorAll('.topic-cb');
+      const all = Array.from(cbs).every(cb => cb.checked);
+      cbs.forEach(cb => cb.checked = !all);
+    });
+
+    document.querySelectorAll('#char-group .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#char-group .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.playerChar = btn.dataset.char;
+      });
+    });
+
+    document.querySelectorAll('#diff-group .diff-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#diff-group .diff-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.difficulty = btn.dataset.diff;
+      });
+    });
+
+    document.getElementById('btn-go-placement').addEventListener('click', () => {
+      const cats = Array.from(document.querySelectorAll('.topic-cb:checked')).map(c => c.value);
+      const err = document.getElementById('setup-error');
+      if (cats.length === 0) {
+        err.textContent = '⚠️ Lütfen en az bir konu seçin!';
+        return;
+      }
+      err.textContent = '';
+      state.pool = QUESTION_BANK.filter(q => cats.includes(q.cat));
+      state.playerName = document.getElementById('inp-name').value.trim() || 'Şampiyon';
+      profile.name = state.playerName;
+      profile.char = state.playerChar;
+      saveProfile(profile);
+
+      state.playerBoard = createEmptyBoard();
+      state.playerShips = [];
+      randomPlaceFleet(state.playerBoard, state.playerShips);
+
+      document.getElementById('setup-step-1').style.display = 'none';
+      document.getElementById('setup-step-2').style.display = 'block';
+      renderPlacementUI();
+    });
+
+    document.getElementById('btn-back-step1').addEventListener('click', () => {
+      document.getElementById('setup-step-2').style.display = 'none';
+      document.getElementById('setup-step-1').style.display = 'block';
+    });
+
+    document.getElementById('btn-rotate-ship').addEventListener('click', () => {
+      state.placeHoriz = !state.placeHoriz;
+      document.getElementById('btn-rotate-ship').textContent = state.placeHoriz ? '🔄 Yön: Yatay (→)' : '🔄 Yön: Dikey (↓)';
+    });
+
+    document.getElementById('btn-random-place').addEventListener('click', () => {
+      randomPlaceFleet(state.playerBoard, state.playerShips);
+      SoundFX.radar();
+      renderPlacementUI();
+    });
+
+    document.getElementById('btn-start-battle').addEventListener('click', startBattle);
+
+    document.querySelectorAll('#q-options .opt-btn').forEach(btn => {
+      btn.addEventListener('click', () => handleQuestionAnswer(parseInt(btn.dataset.idx, 10)));
+    });
+    document.getElementById('btn-misfire-ok').addEventListener('click', closeMisfireAndPassTurn);
+
+    window.addEventListener('keydown', (e) => {
+      if (!document.getElementById('question-modal').classList.contains('hidden') && !state.qLocked) {
+        if (e.key === '1') handleQuestionAnswer(0);
+        else if (e.key === '2') handleQuestionAnswer(1);
+        else if (e.key === '3') handleQuestionAnswer(2);
+      }
+    });
+
+    document.getElementById('btn-radar').addEventListener('click', () => {
+      if (state.energy < 3 || state.turn !== 'player') return;
+      state.activePower = state.activePower === 'radar' ? null : 'radar';
+      updatePowerUI();
+    });
+
+    document.getElementById('btn-double').addEventListener('click', () => {
+      if (state.energy < 3 || state.turn !== 'player') return;
+      state.activePower = state.activePower === 'double' ? null : 'double';
+      updatePowerUI();
+    });
+
+    document.getElementById('btn-sound').addEventListener('click', () => {
+      const on = SoundFX.toggle();
+      document.getElementById('btn-sound').textContent = on ? '🔊' : '🔇';
+    });
+
+    document.getElementById('btn-fullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    });
+
+    document.getElementById('btn-guide-hud').addEventListener('click', () => document.getElementById('guide-modal').classList.remove('hidden'));
+    document.getElementById('btn-guide-setup').addEventListener('click', () => document.getElementById('guide-modal').classList.remove('hidden'));
+    document.getElementById('btn-close-guide').addEventListener('click', () => document.getElementById('guide-modal').classList.add('hidden'));
+
+    document.getElementById('btn-menu').addEventListener('click', () => {
+      state.phase = 'setup';
+      document.getElementById('setup-step-1').style.display = 'block';
+      document.getElementById('setup-step-2').style.display = 'none';
+      document.getElementById('setup-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-play-again').addEventListener('click', () => {
+      document.getElementById('end-modal').classList.add('hidden');
+      document.getElementById('setup-step-1').style.display = 'none';
+      document.getElementById('setup-step-2').style.display = 'block';
+      document.getElementById('setup-modal').classList.remove('hidden');
+      randomPlaceFleet(state.playerBoard, state.playerShips);
+      renderPlacementUI();
+    });
+
+    document.getElementById('btn-go-menu').addEventListener('click', () => {
+      document.getElementById('end-modal').classList.add('hidden');
+      document.getElementById('setup-step-1').style.display = 'block';
+      document.getElementById('setup-step-2').style.display = 'none';
+      document.getElementById('setup-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-start-training').addEventListener('click', startTraining);
+    document.querySelectorAll('#train-opts .train-opt').forEach(btn => {
+      btn.addEventListener('click', () => handleTrainAnswer(parseInt(btn.dataset.idx, 10)));
+    });
+    document.getElementById('btn-train-next').addEventListener('click', nextTrainingQ);
+    document.getElementById('btn-train-close').addEventListener('click', () => {
+      document.getElementById('training-modal').classList.add('hidden');
+      document.getElementById('setup-step-1').style.display = 'block';
+      document.getElementById('setup-step-2').style.display = 'none';
+      document.getElementById('setup-modal').classList.remove('hidden');
+    });
+
+    window.onload = function () {
+      document.getElementById('inp-name').value = profile.name || 'Şampiyon';
+      document.querySelectorAll('#char-group .seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.char === (profile.char || 'messi'));
+      });
+      renderMedals();
+      renderCaptainAvatar();
+    };
+  </script>
+</body>
+</html>
+<!-- TÜBİTAK 2204-B Portal Araştırma Veri Köprüsü -->
+<script>
+(function(){
+  if (window.__kuran5BridgeInstalled) return;
+  window.__kuran5BridgeInstalled = true;
+  function send(ev, extra) {
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage(Object.assign({ type: 'kuran5_telemetry', event: ev }, extra || {}), '*');
+      }
+    } catch(e) {}
+  }
+  try {
+    var origPlay = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function() {
+      send('audio_play');
+      return origPlay.apply(this, arguments);
+    };
+  } catch(e) {}
+  document.addEventListener('click', function(e) {
+    try {
+      var el = e.target && e.target.closest ? e.target.closest('button, [role="button"], .card, .word, .ayah, .letter, .tile, .cell, .option, .choice') : null;
+      if (!el) return;
+      send('interaction');
+      var txt = (el.innerText || el.getAttribute('aria-label') || '').toLowerCase();
+      if (txt.indexOf('tamir') !== -1 || txt.indexOf('düzelt') !== -1 || txt.indexOf('tekrar dene') !== -1) {
+        send('tamir');
+      }
+    } catch(err) {}
+  }, true);
+})();
+</script>
+

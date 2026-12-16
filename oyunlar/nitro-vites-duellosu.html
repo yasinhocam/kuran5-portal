@@ -1,0 +1,2293 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="robots" content="noindex, nofollow">
+  <title>Nitro &amp; Vites Düellosu (5. Sınıf)</title>
+  <!-- Arapça hareke, cezim, şedde, tenvin ve asar/çeker işaretlerinin kesilmeden görünmesi için fontlar -->
+  <link rel="stylesheet" href="../fonts/kuran-font.css" />
+
+  <style>
+    /* =========================================================
+       1. TEMA DEĞİŞKENLERİ VE RESPONSIVE TAM EKRAN YAPI
+       ========================================================= */
+    :root {
+      --p1-light: #38bdf8;
+      --p1-main: #0284c7;
+      --p1-dark: #0c4a6e;
+      --p1-bg-top: #f0f9ff;
+      --p1-bg-bot: #e0f2fe;
+
+      --p2-light: #fb7185;
+      --p2-main: #dc2626;
+      --p2-dark: #7f1d1d;
+      --p2-bg-top: #fef2f2;
+      --p2-bg-bot: #fee2e2;
+
+      --gold: #facc15;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --text-dark: #0f172a;
+      --ar-font: 'Scheherazade New', 'Amiri', 'Traditional Arabic', serif;
+      --arabic-font: 'Scheherazade New', 'Amiri', 'Traditional Arabic', serif;
+      --ui-font: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--ui-font);
+      background: #0f172a;
+      color: var(--text-dark);
+      touch-action: manipulation;
+    }
+
+    #app {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 180;
+    }
+
+    /* =========================================================
+       2. ÜST BÖLÜM: 60FPS 3D PİXAR STADYUM PİSTİ (%42)
+       ========================================================= */
+    #track-section {
+      position: relative;
+      width: 100%;
+      height: 42%;
+      min-height: 220px;
+      overflow: hidden;
+      border-bottom: 5px solid #0f172a;
+      background: #0284c7;
+      flex-shrink: 0;
+    }
+
+    #track-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Üst HUD: Vites, Hız, Mesafe & Araçlar */
+    .hud-overlay {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      right: 10px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: start;
+      gap: 8px;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .hud-overlay > * { pointer-events: auto; }
+
+    .racer-hud {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(6px);
+      border: 2.5px solid #38bdf8;
+      border-radius: 16px;
+      padding: 5px 12px;
+      color: #ffffff;
+      max-width: 340px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .racer-hud.p2 {
+      justify-self: end;
+      border-color: #fb7185;
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+
+    .gear-dial {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0ea5e9, #0369a1);
+      border: 2.5px solid #fef08a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      line-height: 1;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+    }
+    .racer-hud.p2 .gear-dial {
+      background: linear-gradient(135deg, #f97316, #dc2626);
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
+    }
+    .gear-dial.turbo {
+      background: linear-gradient(135deg, #06b6d4, #2563eb) !important;
+      animation: pulseHud 0.45s infinite alternate;
+    }
+    .gear-dial small { font-size: 0.56rem; font-weight: 800; opacity: 0.9; }
+    .gear-dial strong { font-size: 1.15rem; font-weight: 900; color: #fef08a; }
+
+    @keyframes pulseHud {
+      from { transform: scale(1); }
+      to   { transform: scale(1.1); }
+    }
+
+    .racer-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .racer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: clamp(0.76rem, 1.3vw, 0.92rem);
+      font-weight: 900;
+    }
+    .racer-hud.p2 .racer-top { flex-direction: row-reverse; }
+    .racer-name { color: #fef08a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 120px; }
+    .racer-speed { color: #bae6fd; font-size: 0.85em; white-space: nowrap; }
+
+    .prog-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #facc15);
+      border-radius: 999px;
+      transition: width 0.2s linear;
+    }
+    .racer-hud.p2 .prog-fill {
+      background: linear-gradient(90deg, #fb923c, #ef4444);
+    }
+
+    .ai-think-mini {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #fde047;
+      justify-content: flex-end;
+    }
+    .ai-think-mini.show { display: flex; }
+
+    /* Orta Araçlar */
+    .hud-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dist-badge {
+      background: rgba(15, 23, 42, 0.85);
+      color: #fef08a;
+      border: 2px solid #facc15;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: clamp(0.76rem, 1.3vw, 0.92rem);
+      white-space: nowrap;
+    }
+
+    .hud-tools { display: flex; gap: 5px; }
+    .tool-btn {
+      height: 34px;
+      min-width: 34px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 2px solid #fef08a;
+      background: rgba(255, 255, 255, 0.95);
+      color: #0f172a;
+      font-family: var(--ui-font);
+      font-weight: 900;
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(15, 23, 42, 0.35);
+    }
+    .tool-btn:active { transform: translateY(2px); }
+
+    /* 3-2-1 Geri Sayım */
+    .countdown-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 35;
+      pointer-events: none;
+      font-size: clamp(4rem, 12vw, 7.5rem);
+      font-weight: 900;
+      color: #fef08a;
+      text-shadow: 0 7px 0 #b45309, 0 14px 36px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .countdown-overlay.show { opacity: 1; transform: scale(1); }
+
+    /* =========================================================
+       3. ALT BÖLÜM: SABİT SORU & ŞIK PANELLERİ (%58)
+          - Tek Kişilik Modda: Geniş Tekli Panel
+          - 2 Kişilik Modda: 50/50 Bölünmüş Multi-Touch Panel
+       ========================================================= */
+    #play-section {
+      flex: 1;
+      height: 58%;
+      width: 100%;
+      display: flex;
+      background: #f8fafc;
+      overflow: hidden;
+    }
+
+    #play-section.single-mode {
+      justify-content: center;
+      background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+    }
+
+    #play-section.single-mode #panel-p1 {
+      width: 100%;
+      max-width: 840px;
+      border-right: none;
+      background: transparent;
+    }
+
+    #play-section.single-mode #panel-p2 {
+      display: none;
+    }
+
+    .racer-panel {
+      flex: 1;
+      width: 50%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(8px, 1.4vh, 15px) clamp(12px, 2vw, 22px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .racer-panel.p1-panel {
+      background: linear-gradient(180deg, var(--p1-bg-top) 0%, var(--p1-bg-bot) 100%);
+      border-right: 3px solid #cbd5e1;
+    }
+
+    .racer-panel.p2-panel {
+      background: linear-gradient(180deg, var(--p2-bg-top) 0%, var(--p2-bg-bot) 100%);
+      border-left: 3px solid #cbd5e1;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      flex-wrap: wrap;
+    }
+
+    .neutral-tag {
+      font-size: clamp(0.74rem, 1.15vw, 0.88rem);
+      font-weight: 900;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #0369a1;
+      border: 2px solid #7dd3fc;
+    }
+    .p2-panel .neutral-tag { color: #b91c1c; border-color: #fca5a5; }
+    .neutral-tag.turbo {
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      color: #ffffff;
+      border-color: #fef08a;
+    }
+
+    .combo-badge {
+      font-size: clamp(0.75rem, 1.15vw, 0.9rem);
+      font-weight: 900;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #64748b;
+      border: 2px solid #cbd5e1;
+    }
+    .combo-badge.hot { background: #fef3c7; color: #b45309; border-color: #f59e0b; }
+    .combo-badge.super {
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      color: #ffffff;
+      border-color: #fef08a;
+    }
+
+    /* Sabit ve Geniş Soru Kartı */
+    .question-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: clamp(8px, 1.4vh, 15px) 16px;
+      margin-bottom: clamp(8px, 1.3vh, 13px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+      border: 3px solid #7dd3fc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      flex: 1.12;
+      min-height: 102px;
+    }
+    .p2-panel .question-card { border-color: #fca5a5; }
+
+    .question-text {
+      font-size: clamp(0.95rem, 1.65vw, 1.28rem);
+      font-weight: 800;
+      color: #1e293b;
+      line-height: 1.3;
+    }
+    .question-text strong { color: #dc2626; }
+
+    /* Arapça Metin: Harekeler asla kırpılmaz */
+    .arabic-display {
+      font-family: var(--arabic-font);
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: clamp(2.25rem, 4.3vw, 3.15rem);
+      line-height: 2.0;
+      font-weight: 700;
+      color: #0f172a;
+      padding: 2px 12px;
+    }
+
+    .arabic-opt {
+      font-family: var(--arabic-font);
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: clamp(1.95rem, 3.4vw, 2.6rem);
+      line-height: 1.7;
+      font-weight: 700;
+    }
+
+    /* 3 Büyük Dokunmatik 3D Cevap Butonu */
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 1.2vh, 12px);
+      flex: 1.35;
+      justify-content: center;
+    }
+
+    .opt-btn {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 52px;
+      border: none;
+      border-radius: 17px;
+      padding: 6px 50px 6px 18px;
+      color: #ffffff;
+      font-family: var(--ui-font);
+      font-size: clamp(1.04rem, 1.85vw, 1.4rem);
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: transform 0.1s ease, filter 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .p1-panel .opt-btn {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 60%, #0369a1 100%);
+      box-shadow: 0 5px 0 #0c4a6e, 0 8px 14px rgba(2, 132, 199, 0.25);
+    }
+
+    .p2-panel .opt-btn {
+      background: linear-gradient(180deg, #fb923c 0%, #ef4444 55%, #dc2626 100%);
+      box-shadow: 0 5px 0 #991b1b, 0 8px 14px rgba(220, 38, 38, 0.25);
+    }
+
+    .opt-btn:active:not(.locked) { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }
+    .opt-btn.correct-flash { background: linear-gradient(180deg, #22c55e, #16a34a) !important; box-shadow: 0 5px 0 #15803d !important; }
+    .opt-btn.wrong-flash   { background: linear-gradient(180deg, #475569, #1e293b) !important; box-shadow: 0 5px 0 #0f172a !important; }
+    .opt-btn.locked { filter: grayscale(0.55) opacity(0.62); cursor: not-allowed; }
+
+    .key-badge {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.26);
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Hararet / Soğuma Kilidi */
+    .shake-anim { animation: shakePanel 0.4s ease; }
+    @keyframes shakePanel {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .cooldown-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(220, 38, 38, 0.14);
+      backdrop-filter: blur(1.5px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px;
+      z-index: 15;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+    }
+    .cooldown-overlay.active { opacity: 1; pointer-events: auto; }
+
+    .cooldown-pill {
+      background: #dc2626;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.04rem;
+      padding: 9px 20px;
+      border-radius: 999px;
+      border: 3px solid #fecaca;
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.4);
+    }
+
+    .cooldown-rule {
+      background: rgba(15, 23, 42, 0.92);
+      color: #fef08a;
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-align: center;
+      max-width: 92%;
+    }
+
+    .relay-toast {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      background: linear-gradient(135deg, #0f172a, #334155);
+      color: #fde047;
+      border: 3px solid #fde047;
+      padding: 11px 20px;
+      border-radius: 16px;
+      font-weight: 900;
+      font-size: 1.02rem;
+      z-index: 22;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: all 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .relay-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+    /* =========================================================
+       4. MODALLAR (BAŞLANGIÇ, REHBER, PODYUM, RÖVANŞ)
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(7px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 120;
+      padding: 10px;
+    }
+    .modal-backdrop.hidden { display: none; }
+
+    .modal-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 850px;
+      max-height: 94vh;
+      overflow-y: auto;
+      border-radius: 26px;
+      padding: clamp(14px, 2.4vw, 24px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      border: 4px solid #facc15;
+    }
+
+    .modal-title { text-align: center; font-size: clamp(1.3rem, 2.5vw, 1.9rem); font-weight: 900; color: #0f172a; margin-bottom: 3px; }
+    .modal-sub   { text-align: center; color: #64748b; font-weight: 700; font-size: 0.9rem; margin-bottom: 12px; }
+
+    /* Kupa Vitrini */
+    .trophy-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      border: 2px solid #38bdf8;
+    }
+    .trophy-list { display: flex; gap: 7px; flex-wrap: wrap; }
+    .cup-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      background: rgba(255, 255, 255, 0.08);
+      color: #94a3b8;
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      filter: grayscale(1);
+    }
+    .cup-pill.unlocked { filter: none; color: #ffffff; background: rgba(250, 204, 21, 0.22); border-color: #facc15; }
+    .profile-stats { display: flex; gap: 12px; font-size: 0.8rem; font-weight: 800; color: #bae6fd; }
+
+    .section-box { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 10px 12px; margin-bottom: 10px; }
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .section-header h3 { font-size: 0.92rem; font-weight: 900; color: #1e293b; }
+
+    .mini-btn { background: #e2e8f0; color: #334155; border: none; border-radius: 999px; padding: 4px 11px; font-weight: 800; font-size: 0.78rem; cursor: pointer; }
+    .mini-btn:hover { background: #cbd5e1; }
+
+    /* Oyun Modu Seçici (1P vs 2P) */
+    .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mode-btn {
+      padding: 11px 10px;
+      border-radius: 15px;
+      border: 3px solid #cbd5e1;
+      background: #ffffff;
+      cursor: pointer;
+      text-align: center;
+      font-family: var(--ui-font);
+      transition: all 0.14s ease;
+    }
+    .mode-btn strong { display: block; font-size: 0.96rem; color: #0f172a; }
+    .mode-btn small  { display: block; font-size: 0.76rem; font-weight: 700; color: #64748b; margin-top: 2px; }
+    .mode-btn.active { border-color: #0284c7; background: #f0f9ff; box-shadow: 0 4px 0 #0284c7; }
+
+    .names-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .text-input {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      font-family: var(--ui-font);
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: #0f172a;
+      outline: none;
+    }
+    .text-input:focus { border-color: #0284c7; }
+
+    .diff-grid, .seg-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .diff-btn, .seg-btn {
+      padding: 8px 6px;
+      border-radius: 12px;
+      border: 2.5px solid #cbd5e1;
+      background: #ffffff;
+      cursor: pointer;
+      text-align: center;
+      font-family: var(--ui-font);
+      font-weight: 800;
+      font-size: 0.84rem;
+      color: #334155;
+    }
+    .diff-btn strong { display: block; font-size: 0.88rem; color: #0f172a; }
+    .diff-btn small  { display: block; font-size: 0.72rem; font-weight: 700; color: #64748b; margin-top: 2px; }
+    .diff-btn.active[data-diff="easy"]   { border-color: #16a34a; background: #f0fdf4; box-shadow: 0 3px 0 #16a34a; }
+    .diff-btn.active[data-diff="medium"] { border-color: #f59e0b; background: #fffbeb; box-shadow: 0 3px 0 #d97706; }
+    .diff-btn.active[data-diff="hard"]   { border-color: #dc2626; background: #fef2f2; box-shadow: 0 3px 0 #dc2626; }
+    .seg-btn.active { background: #0284c7; border-color: #0369a1; color: #ffffff; box-shadow: 0 3px 0 #0c4a6e; }
+
+    .topics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 6px; }
+    .topic-check {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 6px 9px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.8rem;
+      color: #1e293b;
+    }
+    .topic-check:has(input:checked) { border-color: #0284c7; background: #f0f9ff; color: #0369a1; }
+    .topic-check input { width: 16px; height: 16px; accent-color: #0284c7; cursor: pointer; flex-shrink: 0; }
+
+    /* Butonlar */
+    .primary-cta {
+      width: 100%;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #ffffff;
+      font-family: var(--ui-font);
+      font-size: 1.08rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #15803d;
+    }
+    .primary-cta:active { transform: translateY(3px); box-shadow: 0 2px 0 #15803d; }
+
+    .secondary-cta {
+      width: 100%;
+      padding: 10px 16px;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 16px;
+      background: #f1f5f9;
+      color: #334155;
+      font-family: var(--ui-font);
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #cbd5e1;
+    }
+
+    .rematch-cta {
+      width: 100%;
+      padding: 12px 18px;
+      margin-bottom: 10px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      font-family: var(--ui-font);
+      font-size: 1.04rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #c2410c;
+    }
+
+    .btn-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .error-msg { color: #dc2626; font-weight: 800; font-size: 0.86rem; text-align: center; margin-bottom: 7px; min-height: 18px; }
+
+    /* Rehber, Podyum ve Antrenman */
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 9px; margin-bottom: 12px; }
+    .guide-card { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+    .guide-card h4 { font-size: 0.9rem; font-weight: 900; color: #0369a1; }
+    .guide-desc { font-size: 0.79rem; font-weight: 700; color: #475569; line-height: 1.32; }
+    .guide-ex { font-family: var(--arabic-font); direction: rtl; font-size: 1.42rem; font-weight: 700; color: #0f172a; background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 9px; padding: 2px 8px; text-align: center; }
+
+    .podium-banner { text-align: center; padding: 15px; border-radius: 18px; margin-bottom: 12px; color: #ffffff; }
+    .podium-banner.p1 { background: linear-gradient(135deg, #0284c7, #16a34a); }
+    .podium-banner.p2 { background: linear-gradient(135deg, #ea580c, #dc2626); }
+
+    .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .stat-card { border-radius: 15px; padding: 10px; text-align: center; border: 2px solid #bae6fd; background: #f0f9ff; }
+    .stat-card.p2 { border-color: #fca5a5; background: #fef2f2; }
+    .stat-card h4 { font-size: 0.96rem; font-weight: 900; margin-bottom: 4px; color: #0f172a; }
+    .stat-nums { font-size: 0.84rem; font-weight: 800; color: #334155; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+    .review-box { background: #fefce8; border: 2.5px solid #fde047; border-radius: 16px; padding: 11px 13px; margin-bottom: 12px; }
+    .review-box h3 { font-size: 0.94rem; font-weight: 900; color: #854d0e; margin-bottom: 8px; }
+    .review-list { display: flex; flex-direction: column; gap: 7px; max-height: 210px; overflow-y: auto; }
+    .review-item { background: #ffffff; border-radius: 11px; padding: 8px 11px; border: 1.5px solid #fef08a; display: flex; flex-direction: column; gap: 4px; }
+    .review-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .review-arabic { font-family: var(--arabic-font); direction: rtl; font-size: 1.55rem; font-weight: 700; color: #0f172a; }
+    .review-ans { background: #dcfce7; color: #166534; font-weight: 900; padding: 2px 10px; border-radius: 999px; font-size: 0.82rem; }
+    .review-rule { font-size: 0.79rem; font-weight: 700; color: #92400e; background: #fef9c3; padding: 4px 9px; border-radius: 8px; }
+
+    .drill-opts { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+    .drill-btn {
+      width: 100%;
+      min-height: 54px;
+      border: none;
+      border-radius: 15px;
+      padding: 8px 16px;
+      color: #ffffff;
+      font-family: var(--ui-font);
+      font-size: 1.12rem;
+      font-weight: 900;
+      cursor: pointer;
+      background: linear-gradient(180deg, #38bdf8, #0284c7);
+      box-shadow: 0 5px 0 #0c4a6e;
+    }
+    .drill-btn.correct { background: linear-gradient(180deg, #22c55e, #16a34a); box-shadow: 0 5px 0 #15803d; }
+    .drill-btn.wrong   { background: linear-gradient(180deg, #ef4444, #b91c1c); box-shadow: 0 5px 0 #7f1d1d; }
+    .drill-btn.locked  { pointer-events: none; opacity: 0.82; }
+    .drill-arabic { font-family: var(--arabic-font); direction: rtl; font-size: 2.05rem; line-height: 1.6; }
+
+    @media (max-width: 760px) {
+      .mode-grid, .names-grid, .diff-grid, .seg-group, .btn-row-2, .stats-row { grid-template-columns: 1fr; }
+      .hud-overlay { grid-template-columns: 1fr 1fr; }
+      .hud-center { grid-column: 1 / -1; order: -1; }
+      .key-badge { display: none; }
+      .opt-btn { padding: 6px 12px; }
+      #track-section { height: 38%; min-height: 185px; }
+      #play-section { height: 62%; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div id="app">
+    <!-- =======================================================
+         ÜST BÖLÜM: 60FPS 3D PİXAR STADYUM PİSTİ (%42)
+         ======================================================= -->
+    <section id="track-section">
+      <canvas id="track-canvas"></canvas>
+
+      <!-- Üst HUD -->
+      <div class="hud-overlay">
+        <!-- 1. Yarışçı (Mavi Şimşek) -->
+        <div class="racer-hud p1">
+          <div class="gear-dial" id="gear-dial-p1">
+            <small>VİTES</small>
+            <strong id="gear-val-p1">1</strong>
+          </div>
+          <div class="racer-meta">
+            <div class="racer-top">
+              <span class="racer-name" id="hud-name-p1">Mavi Şimşek</span>
+              <span class="racer-speed" id="hud-speed-p1">80 km/s</span>
+            </div>
+            <div class="prog-track"><div class="prog-fill" id="prog-p1"></div></div>
+          </div>
+        </div>
+
+        <!-- Orta: Pist Mesafesi & Araçlar -->
+        <div class="hud-center">
+          <span class="dist-badge" id="hud-dist-badge">🏁 Hedef: 800m</span>
+          <div class="hud-tools">
+            <button class="tool-btn" id="btn-guide-hud" title="Kural Rehberi">📋 Rehber</button>
+            <button class="tool-btn" id="btn-sound" title="Ses">🔊</button>
+            <button class="tool-btn" id="btn-fullscreen" title="Tam Ekran">⛶</button>
+            <button class="tool-btn" id="btn-menu" title="Ana Menü">⚙️</button>
+          </div>
+        </div>
+
+        <!-- 2. Yarışçı (Kırmızı Turbo veya Robo-GT) -->
+        <div class="racer-hud p2">
+          <div class="gear-dial" id="gear-dial-p2">
+            <small>VİTES</small>
+            <strong id="gear-val-p2">1</strong>
+          </div>
+          <div class="racer-meta">
+            <div class="racer-top">
+              <span class="racer-name" id="hud-name-p2">Robo-GT</span>
+              <span class="racer-speed" id="hud-speed-p2">80 km/s</span>
+            </div>
+            <div class="prog-track"><div class="prog-fill" id="prog-p2"></div></div>
+            <div class="ai-think-mini" id="ai-think-mini">🤖 Vites hesaplıyor...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-2-1 Geri Sayım -->
+      <div class="countdown-overlay" id="countdown-overlay">3</div>
+    </section>
+
+    <!-- =======================================================
+         ALT BÖLÜM: SABİT SORU & ŞIK PANELLERİ (%58)
+         ======================================================= -->
+    <section id="play-section" class="single-mode">
+      <!-- SOL / TEKLİ PANEL: 1. YARIŞÇI (MAVİ ŞİMŞEK) -->
+      <div class="racer-panel p1-panel" id="panel-p1">
+        <div class="panel-header">
+          <span class="neutral-tag" id="tag-p1">🏁 Kur'an Okuma Kuralları</span>
+          <span class="combo-badge" id="combo-p1">🔥 Kombo: 0/3</span>
+        </div>
+
+        <div class="question-card">
+          <div class="question-text" id="qtext-p1">Yarış başlamak üzere...</div>
+          <div class="arabic-display" id="qarabic-p1"></div>
+        </div>
+
+        <div class="options-grid" id="opts-p1">
+          <button class="opt-btn" data-racer="p1" data-idx="0"><span class="opt-label">-</span><span class="key-badge">1</span></button>
+          <button class="opt-btn" data-racer="p1" data-idx="1"><span class="opt-label">-</span><span class="key-badge">2</span></button>
+          <button class="opt-btn" data-racer="p1" data-idx="2"><span class="opt-label">-</span><span class="key-badge">3</span></button>
+        </div>
+
+        <div class="cooldown-overlay" id="cooldown-p1">
+          <div class="cooldown-pill">🔧 Motor Hararet! <span id="cd-sec-p1">1.4</span> sn</div>
+          <div class="cooldown-rule" id="cd-rule-p1"></div>
+        </div>
+        <div class="relay-toast" id="relay-p1">🔄 SIRADAKİ YARIŞÇI GEÇSİN!</div>
+      </div>
+
+      <!-- SAĞ PANEL: 2. YARIŞÇI (KIRMIZI TURBO — 2 KİŞİLİK MODDA AÇILIR) -->
+      <div class="racer-panel p2-panel" id="panel-p2">
+        <div class="panel-header">
+          <span class="neutral-tag" id="tag-p2">🏁 Kur'an Okuma Kuralları</span>
+          <span class="combo-badge" id="combo-p2">🔥 Kombo: 0/3</span>
+        </div>
+
+        <div class="question-card">
+          <div class="question-text" id="qtext-p2">Yarış başlamak üzere...</div>
+          <div class="arabic-display" id="qarabic-p2"></div>
+        </div>
+
+        <div class="options-grid" id="opts-p2">
+          <button class="opt-btn" data-racer="p2" data-idx="0"><span class="opt-label">-</span><span class="key-badge">8</span></button>
+          <button class="opt-btn" data-racer="p2" data-idx="1"><span class="opt-label">-</span><span class="key-badge">9</span></button>
+          <button class="opt-btn" data-racer="p2" data-idx="2"><span class="opt-label">-</span><span class="key-badge">0</span></button>
+        </div>
+
+        <div class="cooldown-overlay" id="cooldown-p2">
+          <div class="cooldown-pill">🔧 Motor Hararet! <span id="cd-sec-p2">1.4</span> sn</div>
+          <div class="cooldown-rule" id="cd-rule-p2"></div>
+        </div>
+        <div class="relay-toast" id="relay-p2">🔄 SIRADAKİ YARIŞÇI GEÇSİN!</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================
+       MODAL 1: BAŞLANGIÇ & AYARLAR (1 KİŞİLİK / 2 KİŞİLİK)
+       ========================================================= -->
+  <div class="modal-backdrop" id="setup-modal">
+    <div class="modal-card">
+      <h1 class="modal-title">🏎️ Nitro &amp; Vites Düellosu</h1>
+      <p class="modal-sub">5. Sınıf Kur'an Okuma Kuralları • Doğru Cevapla Vites Yükselt, Süper Turboyla Finişe Uç!</p>
+
+      <!-- Kupa Vitrini (Tek Kişilik Mod) -->
+      <div class="trophy-bar" id="trophy-bar">
+        <div class="trophy-list">
+          <span class="cup-pill" id="cup-bronze">🥉 Bronz Kupa</span>
+          <span class="cup-pill" id="cup-silver">🥈 Gümüş Kupa</span>
+          <span class="cup-pill" id="cup-gold">🥇 Altın Kupa</span>
+        </div>
+        <div class="profile-stats">
+          <span>🏆 Galibiyet: <strong id="stat-wins">0</strong></span>
+          <span>🔥 En İyi Kombo: <strong id="stat-best-combo">0</strong></span>
+        </div>
+      </div>
+
+      <!-- 1. Oyun Modu Seçimi -->
+      <div class="section-box">
+        <div class="section-header"><h3>🎮 Oyun Modu</h3></div>
+        <div class="mode-grid" id="mode-group">
+          <button type="button" class="mode-btn active" data-mode="1p">
+            <strong>🤖 Tek Kişilik (Bota Karşı)</strong>
+            <small>Geniş sabit soru kartı • Robo-GT'ye karşı kupa yarışı</small>
+          </button>
+          <button type="button" class="mode-btn" data-mode="2p">
+            <strong>👥 2 Kişilik (Akıllı Tahta Düellosu)</strong>
+            <small>Çoklu dokunmatik 50/50 ekran • İki öğrenci karşılıklı</small>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2A. Tek Kişilik Zorluk Ayarı -->
+      <div class="section-box" id="box-ai-diff">
+        <div class="section-header"><h3>🤖 Robo-GT Zorluk Seviyesi</h3></div>
+        <div class="diff-grid" id="diff-group">
+          <button type="button" class="diff-btn" data-diff="easy">
+            <strong>🟢 Kolay (Çaylak)</strong>
+            <small>6–8.5 sn • %62 İsabet • 🥉</small>
+          </button>
+          <button type="button" class="diff-btn active" data-diff="medium">
+            <strong>🟡 Orta (Pro GT)</strong>
+            <small>4–6 sn • %78 İsabet • 🥈</small>
+          </button>
+          <button type="button" class="diff-btn" data-diff="hard">
+            <strong>🔴 Zor (Efsane AI)</strong>
+            <small>2.6–4.2 sn • %91 İsabet • 🥇</small>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2B. 2 Kişilik İsimler & Bayrak Yarışı -->
+      <div class="section-box" id="box-2p-opts" style="display: none;">
+        <div class="section-header"><h3>🏁 Yarışçı İsimleri &amp; Sınıf Modu</h3></div>
+        <div class="names-grid" style="margin-bottom: 8px;">
+          <input type="text" id="inp-p1-name" class="text-input" value="Mavi Şimşek" maxlength="16" placeholder="1. Yarışçı Adı" />
+          <input type="text" id="inp-p2-name" class="text-input" value="Kırmızı Turbo" maxlength="16" placeholder="2. Yarışçı Adı" />
+        </div>
+        <label style="display:flex; align-items:center; gap:8px; font-weight:800; font-size:0.84rem; color:#334155; cursor:pointer;">
+          <input type="checkbox" id="chk-relay" style="width:17px; height:17px; accent-color:#16a34a;" />
+          <span>🔄 Bayrak Yarışı Modu (Her 3 soruda bir "Sıradaki Yarışçı Geçsin!" uyarısı)</span>
+        </label>
+      </div>
+
+      <!-- 3. Pist Uzunluğu -->
+      <div class="section-box">
+        <div class="section-header"><h3>🛣️ Pist Uzunluğu</h3></div>
+        <div class="seg-group" id="dist-group">
+          <button type="button" class="seg-btn" data-dist="500">500m (Hızlı Sprint)</button>
+          <button type="button" class="seg-btn active" data-dist="800">800m (Standart)</button>
+          <button type="button" class="seg-btn" data-dist="1200">1200m (Grand Prix)</button>
+        </div>
+      </div>
+
+      <!-- 4. 8 Kategori Konu Seçimi -->
+      <div class="section-box">
+        <div class="section-header">
+          <h3>📚 5. Sınıf Konu Seçimi (8 Kategori • 96 Soru)</h3>
+          <button type="button" class="mini-btn" id="btn-select-all">Tümünü Seç / Kaldır</button>
+        </div>
+        <div class="topics-grid">
+          <label class="topic-check"><input type="checkbox" class="topic-cb" value="harf_ozellik" checked /><span>1. İnce, Kalın, Peltek &amp; Ayrı Harfler</span></label>
+          <label class="topic-check"><input type="checkbox" class="topic-cb" value="hareke_okunus" checked /><span>2. Harekeler &amp; Okunuş</span></label>
+          <label class="topic-check"><input type="checkbox" class="topic-cb" value="cezim_sedde" checked /><span>3. Cezim &amp; Şedde</span></label>
+          <label class="topic-check"><input type="checkbox" class="topic-cb" value="tenvin" checked /><span>4. Tenvin</span></label>
+          <label class="topic-check"><input type="checkbox" class="topic-cb" value="med_asar" checked /><span>5. Med Harfleri &amp; Asar-Çeker</span></label>
+          <label class="topic-check"><input type="checkbox" class="topic-cb" value="lafzatullah" checked /><span>6. Lafzatullah</span></label>
+          <label class="topic-check"><input type="checkbox" class="topic-cb" value="med_kasr_zamir" checked /><span>7. Med-Kasr &amp; Zamir</span></label>
+          <label class="topic-check"><input type="checkbox" class="topic-cb" value="hurufu_mukattaa" checked /><span>8. Hurûf-u Mukattaa</span></label>
+        </div>
+      </div>
+
+      <div class="error-msg" id="setup-error"></div>
+
+      <div class="btn-row-2">
+        <button type="button" class="secondary-cta" id="btn-guide-start">📋 Kural Rehberi</button>
+        <button type="button" class="primary-cta" id="btn-start-race">🚦 YARIŞI BAŞLAT!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: 📋 KURAL REHBERİ (8 KONU ÖZETİ — YARIŞI DURAKLATIR)
+       ========================================================= -->
+  <div class="modal-backdrop hidden" id="guide-modal" style="z-index: 135;">
+    <div class="modal-card">
+      <h2 class="modal-title">📋 Kural Rehberi: 5. Sınıf Kur'an Okuma Kuralları</h2>
+      <p class="modal-sub">Yarış öncesi veya mola anında kuralları hızlıca gözden geçir</p>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h4>1. İnce, Kalın, Peltek &amp; Ayrı Harfler</h4>
+          <div class="guide-desc"><b>Kalın (7):</b> خ ص ض ط ظ غ ق • <b>Peltek (3):</b> ث ذ ظ • <b>Ayrı (6):</b> ا د ذ ر ز و</div>
+          <div class="guide-ex">ق ص ط ض خ غ ظ • ث ذ ظ</div>
+        </div>
+        <div class="guide-card">
+          <h4>2. Harekeler &amp; Okunuş Uyumu</h4>
+          <div class="guide-desc"><b>Üstün:</b> İnce "e" / Kalın "a" • <b>Esre:</b> İnce "i" / Kalın "ı" • <b>Ötre:</b> İnce "ü" / Kalın "u".</div>
+          <div class="guide-ex">كَ (ke) • قَ (ka) • سُ (sü) • قُ (ku)</div>
+        </div>
+        <div class="guide-card">
+          <h4>3. Cezim ( ْ ) &amp; Şedde ( ّ )</h4>
+          <div class="guide-desc"><b>Cezim:</b> Harfi önceki harfe bağlar. <b>Şedde:</b> Harfi iki kere okutur.</div>
+          <div class="guide-ex">قَدْ (kad) • مِنْهُمْ • رَبِّ (rab-bi)</div>
+        </div>
+        <div class="guide-card">
+          <h4>4. Tenvin ( ً ٍ ٌ )</h4>
+          <div class="guide-desc">İnce harfte <b>-en / -in / -ün</b>, kalın harfte <b>-an / -ın / -un</b> sesi verir.</div>
+          <div class="guide-ex">مُسْلِمٌ • كِتَابًا • صِرَاطًا • خَبِيرٌ</div>
+        </div>
+        <div class="guide-card">
+          <h4>5. Med Harfleri &amp; Asar-Çeker</h4>
+          <div class="guide-desc"><b>Med (ا و ي):</b> Harekesiz gelip 1 elif uzatır. <b>Asar ( ٰ ):</b> 1 elif uzatır.</div>
+          <div class="guide-ex">قَالَ • يَقُولُ • قِيلَ • هٰذَا</div>
+        </div>
+        <div class="guide-card">
+          <h4>6. Lafzatullah (اللّٰه)</h4>
+          <div class="guide-desc">Önceki harf <b>üstün/ötre</b> ise <b>kalın</b>, <b>esre</b> ise <b>ince</b> okunur.</div>
+          <div class="guide-ex">قَالَ اللّٰهُ (Kalın) • بِسْمِ اللّٰهِ (İnce)</div>
+        </div>
+        <div class="guide-card">
+          <h4>7. Med-Kasr &amp; Zamir (هُ / هِ)</h4>
+          <div class="guide-desc"><b>مَدْ:</b> Uzat • <b>قَصْر:</b> Kısa oku. <b>Zamir:</b> Öncesi harekeli ise uzar, cezim/medli ise uzamaz.</div>
+          <div class="guide-ex">لَهُ (Uzar) • مِنْهُ / ف۪يهِ (Uzamaz)</div>
+        </div>
+        <div class="guide-card">
+          <h4>8. Hurûf-u Mukattaa</h4>
+          <div class="guide-desc">Sure başlarındaki kesik harflerdir; <b>kendi harf isimleriyle</b> uzatılarak okunur.</div>
+          <div class="guide-ex">الم • يس • طه • حم • ق • ن</div>
+        </div>
+      </div>
+      <button type="button" class="primary-cta" id="btn-close-guide">✅ Anladım, Piste Dön!</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: PODYUM & 🔧 TEKNİK SERVİS (HATA ANALİZİ)
+       ========================================================= -->
+  <div class="modal-backdrop hidden" id="end-modal" style="z-index: 130;">
+    <div class="modal-card">
+      <div class="podium-banner p1" id="podium-banner">
+        <h2 id="podium-title">🏆 Mavi Şimşek Kazandı!</h2>
+        <p id="podium-sub" style="font-weight: 800; opacity: 0.95;"></p>
+        <div id="cup-earned-badge" style="display: none; margin-top: 8px; background: #fef08a; color: #854d0e; padding: 4px 14px; border-radius: 999px; font-weight: 900; font-size: 0.9rem;"></div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <h4 id="end-name-p1">Mavi Şimşek</h4>
+          <div class="stat-nums">
+            <span>✅ <strong id="end-ok-p1">0</strong></span>
+            <span>❌ <strong id="end-err-p1">0</strong></span>
+            <span>🔥 <strong id="end-combo-p1">0</strong></span>
+            <span>⚙️ V<strong id="end-gear-p1">1</strong></span>
+          </div>
+        </div>
+        <div class="stat-card p2">
+          <h4 id="end-name-p2">Robo-GT</h4>
+          <div class="stat-nums">
+            <span>✅ <strong id="end-ok-p2">0</strong></span>
+            <span>❌ <strong id="end-err-p2">0</strong></span>
+            <span>🔥 <strong id="end-combo-p2">0</strong></span>
+            <span>⚙️ V<strong id="end-gear-p2">1</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-box">
+        <h3>🔧 Teknik Servis (Hata Analizi ve Kurallar)</h3>
+        <div class="review-list" id="review-list"></div>
+      </div>
+
+      <button type="button" class="rematch-cta" id="btn-start-drill" style="display: none;">🔄 Yanlışlarımla Rövanş Antrenmanı</button>
+
+      <div class="btn-row-2">
+        <button type="button" class="primary-cta" id="btn-race-again">🏁 Rövanş Yarışı</button>
+        <button type="button" class="secondary-cta" id="btn-go-menu">⚙️ Ana Menü</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 4: 🔄 YANLIŞLARIMLA RÖVANŞ ANTRENMANI (SÜRESİZ)
+       ========================================================= -->
+  <div class="modal-backdrop hidden" id="drill-modal" style="z-index: 145;">
+    <div class="modal-card" style="max-width: 620px;">
+      <h2 class="modal-title">🔄 Yanlışlarımla Rövanş Antrenmanı</h2>
+      <p class="modal-sub">Süre yok! Tüm soruları doğru bilerek kuralları kalıcı hale getir.</p>
+
+      <div id="drill-active">
+        <div style="display:flex; justify-content:space-between; font-weight:900; color:#0369a1; margin-bottom:8px;">
+          <span id="drill-remain">Kalan Soru: 0</span>
+          <span>🎯 Hedef: Hepsini Doğru Bilmek</span>
+        </div>
+        <div class="question-text" id="drill-prompt" style="text-align:center;"></div>
+        <div class="arabic-display" id="drill-arabic" style="text-align:center;"></div>
+        <div class="drill-opts" id="drill-opts">
+          <button class="drill-btn" data-idx="0">-</button>
+          <button class="drill-btn" data-idx="1">-</button>
+          <button class="drill-btn" data-idx="2">-</button>
+        </div>
+        <div id="drill-fb" style="display:none; margin-top:10px; padding:10px 14px; border-radius:14px; font-weight:800; font-size:0.9rem;"></div>
+        <button type="button" class="primary-cta" id="btn-drill-next" style="display:none; margin-top:10px;">➡️ Sonraki Soru</button>
+      </div>
+
+      <div id="drill-done" style="display:none; text-align:center; padding:14px 6px;">
+        <div style="font-size:3.2rem; margin-bottom:6px;">🏅</div>
+        <h3 style="font-size:1.4rem; font-weight:900; color:#166534; margin-bottom:6px;">Harikasın! Antrenman Tamamlandı!</h3>
+        <p style="font-weight:700; color:#475569; margin-bottom:14px;">Takıldığın tüm kuralları başarıyla doğru bildin.</p>
+        <button type="button" class="primary-cta" id="btn-drill-close">🏠 Ana Menüye Dön</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       1. WEB AUDIO API SES MOTORU (ÇEVRİMDIŞI)
+       ========================================================= */
+    const SoundFX = (() => {
+      let ctx = null, enabled = true;
+      function ensure() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+      }
+      function tone(f, d, t = 'sine', off = 0, v = 0.15) {
+        if (!enabled) return;
+        ensure();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator(), g = ctx.createGain(), now = ctx.currentTime + off;
+          osc.type = t; osc.frequency.setValueAtTime(f, now);
+          g.gain.setValueAtTime(v, now); g.gain.exponentialRampToValueAtTime(0.001, now + d);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now); osc.stop(now + d);
+        } catch (e) {}
+      }
+      function noise(d, freq, v = 0.15) {
+        if (!enabled) return;
+        ensure();
+        if (!ctx) return;
+        try {
+          const len = Math.floor(ctx.sampleRate * d), buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+          const src = ctx.createBufferSource(); src.buffer = buf;
+          const flt = ctx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.setValueAtTime(freq, ctx.currentTime);
+          const g = ctx.createGain(); g.gain.setValueAtTime(v, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + d);
+          src.connect(flt); flt.connect(g); g.connect(ctx.destination); src.start();
+        } catch (e) {}
+      }
+      return {
+        toggle() { enabled = !enabled; return enabled; },
+        beep(high = false) { tone(high ? 880 : 440, high ? 0.25 : 0.12, 'triangle', 0, 0.18); },
+        gearUp(gear, turbo = false) {
+          const base = 360 + gear * 70;
+          tone(base, 0.09, 'triangle', 0, 0.14);
+          tone(base * 1.35, 0.15, 'triangle', 0.06, 0.16);
+          if (turbo) {
+            noise(0.32, 1400, 0.18);
+            tone(1046.5, 0.24, 'triangle', 0.12, 0.2);
+          }
+        },
+        overheat() {
+          noise(0.3, 900, 0.18);
+          tone(185, 0.18, 'sawtooth', 0, 0.14);
+          tone(130, 0.22, 'sawtooth', 0.09, 0.13);
+        },
+        fanfare() {
+          [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((f, i) => {
+            tone(f, i === 5 ? 0.5 : 0.12, 'triangle', i * 0.12, 0.22);
+          });
+        }
+      };
+    })();
+
+    /* =========================================================
+       2. 96 SORULUK 5. SINIF KUR'AN OKUMA KURALLARI HAVUZU
+          8 KATEGORİ x 12 SORU — KESİN İNCE/KALIN TÜRKÇE OKUNUŞ
+       ========================================================= */
+    const QUESTION_BANK = [
+      /* 1. İNCE, KALIN, PELTEK & AYRI HARFLER (12 Soru) */
+      { id: 'h1',  cat: 'harf_ozellik', prompt: 'Bu harfin okunuş özelliği nedir?', arabic: 'ق', opts: ['Kalın', 'İnce', 'Peltek'], ans: 0, rule: 'ق (Kaf) kalın harftir; üstünde "a", esrede "ı", ötrede "u" okunur.' },
+      { id: 'h2',  cat: 'harf_ozellik', prompt: 'Bu harfin okunuş özelliği nedir?', arabic: 'ص', opts: ['Kalın', 'İnce', 'Peltek'], ans: 0, rule: 'ص (Sad) kalın harftir.' },
+      { id: 'h3',  cat: 'harf_ozellik', prompt: 'Bu harfin okunuş özelliği nedir?', arabic: 'ظ', opts: ['Kalın + Peltek', 'İnce + Peltek', 'Sadece İnce'], ans: 0, rule: 'ظ (Zı) hem kalın hem peltek okunan tek harftir.' },
+      { id: 'h4',  cat: 'harf_ozellik', prompt: 'Bu harfin okunuş özelliği nedir?', arabic: 'ث', opts: ['İnce + Peltek', 'Kalın', 'Kalın + Peltek'], ans: 0, rule: 'ث (Se) ince ve peltek bir harftir.' },
+      { id: 'h5',  cat: 'harf_ozellik', prompt: 'Bu harfin okunuş özelliği nedir?', arabic: 'ذ', opts: ['İnce + Peltek', 'Kalın', 'Kalın + Peltek'], ans: 0, rule: 'ذ (Zel) ince ve peltek bir harftir.' },
+      { id: 'h6',  cat: 'harf_ozellik', prompt: 'Hangisi <strong>PELTEK</strong> harftir?', arabic: '', opts: ['ث', 'س', 'ص'], ans: 0, arOpts: true, rule: 'Peltek harfler 3 tanedir: ث - ذ - ظ.' },
+      { id: 'h7',  cat: 'harf_ozellik', prompt: 'Hangisi <strong>KALIN</strong> harftir?', arabic: '', opts: ['غ', 'ع', 'ف'], ans: 0, arOpts: true, rule: 'Kalın harfler 7 tanedir: خ ص ض ط ظ غ ق.' },
+      { id: 'h8',  cat: 'harf_ozellik', prompt: 'Hangisi <strong>İNCE</strong> harftir?', arabic: '', opts: ['س', 'ص', 'ط'], ans: 0, arOpts: true, rule: 'س (Sin) ince harftir; ص ve ط kalındır.' },
+      { id: 'h9',  cat: 'harf_ozellik', prompt: 'Hangisi sonraki harfe <strong>BİRLEŞMEZ</strong>?', arabic: '', opts: ['د', 'ب', 'م'], ans: 0, arOpts: true, rule: 'Ayrı yazılan 6 harf vardır: ا د ذ ر ز و.' },
+      { id: 'h10', cat: 'harf_ozellik', prompt: 'Hangisi sonraki harfe <strong>BİRLEŞMEZ</strong>?', arabic: '', opts: ['و', 'ل', 'ن'], ans: 0, arOpts: true, rule: 'و (Vav) kendinden sonraki harfe birleşmez.' },
+      { id: 'h11', cat: 'harf_ozellik', prompt: 'Hangisi sonraki harfe <strong>BİRLEŞİR</strong>?', arabic: '', opts: ['ع', 'ر', 'ذ'], ans: 0, arOpts: true, rule: 'ع harfi sonraki harfe birleşir; ر ve ذ birleşmez.' },
+      { id: 'h12', cat: 'harf_ozellik', prompt: 'Kaç tane <strong>ayrı yazılan</strong> harf var?', arabic: 'دَارٌ', opts: ['3', '2', '1'], ans: 0, rule: 'دَارٌ kelimesindeki د، ا، ر harflerinin 3\'ü de ayrı yazılır.' },
+
+      /* 2. HAREKELER & OKUNUŞ (12 Soru) */
+      { id: 'o1',  cat: 'hareke_okunus', prompt: 'Doğru okunuşu hangisidir?', arabic: 'كَ', opts: ['ke', 'ka', 'ki'], ans: 0, rule: 'ك ince harftir; üstünde "e" sesiyle "ke" okunur.' },
+      { id: 'o2',  cat: 'hareke_okunus', prompt: 'Doğru okunuşu hangisidir?', arabic: 'قَ', opts: ['ka', 'ke', 'kı'], ans: 0, rule: 'ق kalın harftir; üstünde "a" sesiyle "ka" okunur.' },
+      { id: 'o3',  cat: 'hareke_okunus', prompt: 'Doğru okunuşu hangisidir?', arabic: 'صِ', opts: ['sı', 'si', 'sa'], ans: 0, rule: 'ص kalın harftir; esrede "ı" sesiyle "sı" okunur.' },
+      { id: 'o4',  cat: 'hareke_okunus', prompt: 'Doğru okunuşu hangisidir?', arabic: 'قُ', opts: ['ku', 'kü', 'kı'], ans: 0, rule: 'ق kalın harftir; ötrede "u" sesiyle "ku" okunur.' },
+      { id: 'o5',  cat: 'hareke_okunus', prompt: 'Doğru okunuşu hangisidir?', arabic: 'سُ', opts: ['sü', 'su', 'si'], ans: 0, rule: 'س ince harftir; ötrede "ü" sesiyle "sü" okunur.' },
+      { id: 'o6',  cat: 'hareke_okunus', prompt: 'Doğru okunuşu hangisidir?', arabic: 'رِ', opts: ['ri', 'rı', 'ra'], ans: 0, rule: 'ر harfi esre harekesinde ince okunur: "ri".' },
+      { id: 'o7',  cat: 'hareke_okunus', prompt: 'Doğru okunuşu hangisidir?', arabic: 'كَتَبَ', opts: ['ke-te-be', 'ka-ta-ba', 'ke-ta-be'], ans: 0, rule: 'ك، ت، ب ince harftir; üstünde "e" ile "ke-te-be" okunur.' },
+      { id: 'o8',  cat: 'hareke_okunus', prompt: 'Doğru okunuşu hangisidir?', arabic: 'خَلَقَ', opts: ['ha-le-ka', 'he-le-ke', 'ha-la-ka'], ans: 0, rule: 'خ ve ق kalın ("ha", "ka"), ل ince ("le"): "ha-le-ka".' },
+      { id: 'o9',  cat: 'hareke_okunus', prompt: 'Doğru okunuşu hangisidir?', arabic: 'فَتَحَ', opts: ['fe-te-he', 'fa-ta-ha', 'fe-te-ha'], ans: 0, rule: 'ف، ت، ح ince harftir; üstünde "e" ile "fe-te-he" okunur.' },
+      { id: 'o10', cat: 'hareke_okunus', prompt: 'Doğru okunuşu hangisidir?', arabic: 'عَلِمَ', opts: ['e-li-me', 'a-li-me', 'e-lı-ma'], ans: 0, rule: 'ع، ل، م ince harftir: "e-li-me" okunur.' },
+      { id: 'o11', cat: 'hareke_okunus', prompt: 'Doğru okunuşu hangisidir?', arabic: 'كُتِبَ', opts: ['kü-ti-be', 'ku-ti-be', 'kü-tı-ba'], ans: 0, rule: 'ك، ت، ب ince harftir: ötrede "ü", esrede "i", üstünde "e".' },
+      { id: 'o12', cat: 'hareke_okunus', prompt: 'Doğru okunuşu hangisidir?', arabic: 'خُلِقَ', opts: ['hu-li-ka', 'hü-li-ke', 'hu-lı-ka'], ans: 0, rule: 'خ ve ق kalın ("hu", "ka"), ل ince ("li"): "hu-li-ka".' },
+
+      /* 3. CEZİM & ŞEDDE (12 Soru) */
+      { id: 'cs1',  cat: 'cezim_sedde', prompt: 'Harfi <strong>iki kere</strong> okutan işaret hangisidir?', arabic: '', opts: ['Şedde ( ّ )', 'Cezim ( ْ )', 'Esre ( ِ )'], ans: 0, rule: 'Şedde, harfi önce cezimli sonra harekeli olarak iki kez okutur.' },
+      { id: 'cs2',  cat: 'cezim_sedde', prompt: 'Harfi önceki harfe bağlayan işaret hangisidir?', arabic: '', opts: ['Cezim ( ْ )', 'Şedde ( ّ )', 'Ötre ( ُ )'], ans: 0, rule: 'Cezim ( ْ ) harfi harekesiz bırakır ve önceki harfe bağlar.' },
+      { id: 'cs3',  cat: 'cezim_sedde', prompt: 'Doğru okunuşu hangisidir?', arabic: 'قَدْ', opts: ['kad', 'ked', 'kud'], ans: 0, rule: 'ق kalın harftir, üstünde "a" alır: "kad".' },
+      { id: 'cs4',  cat: 'cezim_sedde', prompt: 'Doğru okunuşu hangisidir?', arabic: 'أَلَمْ', opts: ['e-lem', 'a-lam', 'e-lam'], ans: 0, rule: 'أ، ل، م ince harftir; cezimle "e-lem" okunur.' },
+      { id: 'cs5',  cat: 'cezim_sedde', prompt: 'Doğru okunuşu hangisidir?', arabic: 'مِنْهُمْ', opts: ['min-hüm', 'min-hum', 'mın-hum'], ans: 0, rule: 'ه ince harftir, ötrede "ü" sesiyle "min-hüm" okunur.' },
+      { id: 'cs6',  cat: 'cezim_sedde', prompt: 'Doğru okunuşu hangisidir?', arabic: 'قُلْ', opts: ['kul', 'kül', 'kal'], ans: 0, rule: 'ق kalın harftir, ötrede "u" alır: "kul".' },
+      { id: 'cs7',  cat: 'cezim_sedde', prompt: 'Doğru okunuşu hangisidir?', arabic: 'رَبِّ', opts: ['rab-bi', 'reb-bi', 'ra-bi'], ans: 0, rule: 'Üstünlü ر kalın ("ra"), şeddeli ب iki kez okunur: "rab-bi".' },
+      { id: 'cs8',  cat: 'cezim_sedde', prompt: 'Doğru okunuşu hangisidir?', arabic: 'إِنَّ', opts: ['in-ne', 'i-ne', 'in-na'], ans: 0, rule: 'ن ince harftir; şedde ve üstünle "in-ne" okunur.' },
+      { id: 'cs9',  cat: 'cezim_sedde', prompt: 'Doğru okunuşu hangisidir?', arabic: 'ثُمَّ', opts: ['süm-me', 'sum-me', 'süm-ma'], ans: 0, rule: 'ث ve م ince harftir; ötrede "ü", üstünde "e": "süm-me".' },
+      { id: 'cs10', cat: 'cezim_sedde', prompt: 'Doğru okunuşu hangisidir?', arabic: 'تَبَّتْ', opts: ['teb-bet', 'tab-bat', 'te-bet'], ans: 0, rule: 'ت ve ب ince harftir; şeddeli ب ile "teb-bet" okunur.' },
+      { id: 'cs11', cat: 'cezim_sedde', prompt: 'Doğru okunuşu hangisidir?', arabic: 'كُلُّ', opts: ['kül-lü', 'kul-lu', 'kü-lü'], ans: 0, rule: 'ك ve ل ince harftir; ötrede "ü" ile "kül-lü" okunur.' },
+      { id: 'cs12', cat: 'cezim_sedde', prompt: 'Hangisinde <strong>Şedde ( ّ )</strong> vardır?', arabic: '', opts: ['ثُمَّ', 'قَدْ', 'مِنْ'], ans: 0, arOpts: true, rule: 'ثُمَّ kelimesinde م harfinin üzerinde şedde ( ّ ) vardır.' },
+
+      /* 4. TENVİN (12 Soru) */
+      { id: 't1',  cat: 'tenvin', prompt: 'Kelime sonuna <strong>"n"</strong> katan işaret hangisidir?', arabic: '', opts: ['Tenvin', 'Cezim', 'Şedde'], ans: 0, rule: 'İki üstün ( ً ), iki esre ( ٍ ) ve iki ötre ( ٌ ) tenvindir.' },
+      { id: 't2',  cat: 'tenvin', prompt: 'Sonundaki tenvin hangisidir?', arabic: 'كِتَابًا', opts: ['İki Üstün', 'İki Esre', 'İki Ötre'], ans: 0, rule: 'Harfin üzerindeki çift çizgi ( ً ) iki üstündür.' },
+      { id: 't3',  cat: 'tenvin', prompt: 'Sonundaki tenvin hangisidir?', arabic: 'مُسْلِمٌ', opts: ['İki Ötre', 'İki Üstün', 'İki Esre'], ans: 0, rule: 'Harfin üzerindeki çift ötre ( ٌ ) iki ötredir.' },
+      { id: 't4',  cat: 'tenvin', prompt: 'Sonundaki tenvin hangisidir?', arabic: 'يَوْمٍ', opts: ['İki Esre', 'İki Üstün', 'İki Ötre'], ans: 0, rule: 'Harfin altındaki çift çizgi ( ٍ ) iki esredir.' },
+      { id: 't5',  cat: 'tenvin', prompt: 'Doğru okunuşu hangisidir?', arabic: 'مُسْلِمٌ', opts: ['müs-li-mün', 'mus-li-mun', 'müs-li-mun'], ans: 0, rule: 'م، س، ل ince harftir; iki ötrede "-ün" ile "müs-li-mün" okunur.' },
+      { id: 't6',  cat: 'tenvin', prompt: 'Doğru okunuşu hangisidir?', arabic: 'كِتَابًا', opts: ['ki-tâ-ben', 'ki-tâ-ban', 'kı-tâ-ban'], ans: 0, rule: 'ب ince harftir; iki üstünde "-en" ile "ki-tâ-ben" okunur.' },
+      { id: 't7',  cat: 'tenvin', prompt: 'Doğru okunuşu hangisidir?', arabic: 'صِرَاطًا', opts: ['sı-râ-tan', 'si-râ-ten', 'sı-râ-ten'], ans: 0, rule: 'ص ve ط kalın harftir; iki üstünde "-an" ile "sı-râ-tan" okunur.' },
+      { id: 't8',  cat: 'tenvin', prompt: 'Doğru okunuşu hangisidir?', arabic: 'سَلَامٌ', opts: ['se-lâ-mün', 'sa-lâ-mun', 'se-lâ-mun'], ans: 0, rule: 'س، ل، م ince harftir; iki ötrede "-ün" ile "se-lâ-mün" okunur.' },
+      { id: 't9',  cat: 'tenvin', prompt: 'Doğru okunuşu hangisidir?', arabic: 'خَبِيرٌ', opts: ['ha-bî-run', 'he-bî-rün', 'ha-bî-rün'], ans: 0, rule: 'خ kalın ("ha"), ötreli ر kalın ("run"): "ha-bî-run".' },
+      { id: 't10', cat: 'tenvin', prompt: 'Doğru okunuşu hangisidir?', arabic: 'رِزْقًا', opts: ['riz-kan', 'rız-kan', 'riz-ken'], ans: 0, rule: 'Esreli ر ince ("ri"), ق kalın ("kan"): "riz-kan".' },
+      { id: 't11', cat: 'tenvin', prompt: 'Doğru okunuşu hangisidir?', arabic: 'حَقٍّ', opts: ['hak-kın', 'hek-kin', 'hak-kin'], ans: 0, rule: 'ق kalın harftir; iki esrede "-ın" ile "hak-kın" okunur.' },
+      { id: 't12', cat: 'tenvin', prompt: 'İki üstün <strong>kalın</strong> harfte nasıl okunur?', arabic: '', opts: ['-an', '-en', '-ün'], ans: 0, rule: 'İki üstün kalın harflerde "-an", ince harflerde "-en" sesi verir.' },
+
+      /* 5. MED HARFLERİ & ASAR-ÇEKER (12 Soru) */
+      { id: 'm1',  cat: 'med_asar', prompt: 'Med (uzatma) harfleri hangileridir?', arabic: '', opts: ['ا - و - ي', 'ب - ت - ث', 'د - ر - ز'], ans: 0, arOpts: true, rule: 'Med harfleri 3 tanedir: Elif (ا), Vav (و) ve Ya (ي).' },
+      { id: 'm2',  cat: 'med_asar', prompt: 'Hangisinde <strong>Med</strong> harfi vardır?', arabic: '', opts: ['قَالَ', 'وَلَدَ', 'كَتَبَ'], ans: 0, arOpts: true, rule: 'قَالَ kelimesinde harekesiz Elif (ا) üstünü 1 elif uzatır.' },
+      { id: 'm3',  cat: 'med_asar', prompt: 'Hangisinde <strong>Med</strong> harfi vardır?', arabic: '', opts: ['يَقُولُ', 'وَجَدَ', 'يَدُ'], ans: 0, arOpts: true, rule: 'يَقُولُ kelimesinde harekesiz Vav (و) ötreyi uzatır.' },
+      { id: 'm4',  cat: 'med_asar', prompt: 'Hangisinde <strong>Med</strong> harfi vardır?', arabic: '', opts: ['قِيلَ', 'يَوْمَ', 'عَلِمَ'], ans: 0, arOpts: true, rule: 'قِيلَ kelimesinde harekesiz Ya (ي) esreyi uzatır.' },
+      { id: 'm5',  cat: 'med_asar', prompt: 'Hangisinde <strong>Med YOKTUR</strong>?', arabic: '', opts: ['وَعَدَ', 'قَالَ', 'نُورٌ'], ans: 0, arOpts: true, rule: 'وَعَدَ kelimesindeki و harekeli olduğu için med yapmaz.' },
+      { id: 'm6',  cat: 'med_asar', prompt: 'Uzatmayı hangi <strong>med harfi</strong> yapar?', arabic: 'رَسُولٌ', opts: ['Vav (و)', 'Elif (ا)', 'Ya (ي)'], ans: 0, rule: 'رَسُولٌ kelimesinde ötreyi harekesiz Vav (و) uzatır.' },
+      { id: 'm7',  cat: 'med_asar', prompt: '<strong>Asar / Çeker ( ٰ )</strong> işareti ne yapar?', arabic: 'هٰذَا', opts: ['1 elif uzatır', 'İki kere okutur', 'Kısa okutur'], ans: 0, rule: 'Dik üstün (asar/çeker) işareti Elif (ا) gibi 1 elif uzatır.' },
+      { id: 'm8',  cat: 'med_asar', prompt: 'Doğru okunuşu hangisidir?', arabic: 'هٰذَا', opts: ['hâ-zâ', 'he-ze', 'hî-zî'], ans: 0, rule: 'هٰذَا kelimesinde ه üzerinde asar ( ٰ ) olduğu için "hâ-zâ" uzatılır.' },
+      { id: 'm9',  cat: 'med_asar', prompt: 'Doğru okunuşu hangisidir?', arabic: 'ذٰلِكَ', opts: ['zâ-li-ke', 'ze-li-ke', 'zî-li-ke'], ans: 0, rule: 'ذٰلِكَ kelimesinde ذ harfi çeker ile uzatılır: "zâ-li-ke".' },
+      { id: 'm10', cat: 'med_asar', prompt: 'Doğru okunuşu hangisidir?', arabic: 'رَحْمٰنِ', opts: ['rah-mâ-ni', 'reh-me-ni', 'rah-me-nı'], ans: 0, rule: 'Üstünlü ر kalın ("rah"), م çekerle uzar ("mâ"), ن ince ("ni").' },
+      { id: 'm11', cat: 'med_asar', prompt: 'Ters ötre ( ٗ ) hangi med harfi gibidir?', arabic: 'لَهٗ', opts: ['Vav (و)', 'Elif (ا)', 'Ya (ي)'], ans: 0, rule: 'Ters ötre ( ٗ ), Vav (و) med harfi gibi ötreyi 1 elif uzatır.' },
+      { id: 'm12', cat: 'med_asar', prompt: 'Hangisinde <strong>Asar (çeker)</strong> vardır?', arabic: '', opts: ['سَمٰوَاتِ', 'كَتَبَ', 'عَلِمَ'], ans: 0, arOpts: true, rule: 'سَمٰوَاتِ kelimesinde م harfinin üzerinde dik üstün ( ٰ ) vardır.' },
+
+      /* 6. LAFZATULLAH (12 Soru) */
+      { id: 'l1',  cat: 'lafzatullah', prompt: 'Öncesi <strong>üstün/ötre</strong> ise Lafzatullah?', arabic: '', opts: ['Kalın', 'İnce', 'Kısa'], ans: 0, rule: 'Lafzatullah\'tan önceki harf üstün veya ötreli ise kalın okunur.' },
+      { id: 'l2',  cat: 'lafzatullah', prompt: 'Öncesi <strong>esre</strong> ise Lafzatullah?', arabic: '', opts: ['İnce', 'Kalın', 'Kısa'], ans: 0, rule: 'Lafzatullah\'tan önceki harf esreli ise ince okunur.' },
+      { id: 'l3',  cat: 'lafzatullah', prompt: 'Lafzatullah nasıl okunur?', arabic: 'بِسْمِ اللّٰهِ', opts: ['İnce', 'Kalın', 'Kısa'], ans: 0, rule: 'Önceki harf (مِ) esreli olduğu için Lafzatullah ince okunur.' },
+      { id: 'l4',  cat: 'lafzatullah', prompt: 'Lafzatullah nasıl okunur?', arabic: 'وَاللّٰهُ', opts: ['Kalın', 'İnce', 'Kısa'], ans: 0, rule: 'Önceki harf (وَ) üstünlü olduğu için Lafzatullah kalın okunur.' },
+      { id: 'l5',  cat: 'lafzatullah', prompt: 'Lafzatullah nasıl okunur?', arabic: 'رَسُولُ اللّٰهِ', opts: ['Kalın', 'İnce', 'Kısa'], ans: 0, rule: 'Önceki harf (لُ) ötreli olduğu için Lafzatullah kalın okunur.' },
+      { id: 'l6',  cat: 'lafzatullah', prompt: 'Lafzatullah nasıl okunur?', arabic: 'لِلّٰهِ', opts: ['İnce', 'Kalın', 'Kısa'], ans: 0, rule: 'Önceki harf (لِ) esreli olduğu için Lafzatullah ince okunur.' },
+      { id: 'l7',  cat: 'lafzatullah', prompt: 'Lafzatullah nasıl okunur?', arabic: 'قَالَ اللّٰهُ', opts: ['Kalın', 'İnce', 'Kısa'], ans: 0, rule: 'Önceki harf (لَ) üstünlü olduğu için Lafzatullah kalın okunur.' },
+      { id: 'l8',  cat: 'lafzatullah', prompt: 'Lafzatullah nasıl okunur?', arabic: 'بِاللّٰهِ', opts: ['İnce', 'Kalın', 'Kısa'], ans: 0, rule: 'Önceki harf (بِ) esreli olduğu için Lafzatullah ince okunur.' },
+      { id: 'l9',  cat: 'lafzatullah', prompt: 'Lafzatullah nasıl okunur?', arabic: 'نَصْرُ اللّٰهِ', opts: ['Kalın', 'İnce', 'Kısa'], ans: 0, rule: 'Önceki harf (رُ) ötreli olduğu için Lafzatullah kalın okunur.' },
+      { id: 'l10', cat: 'lafzatullah', prompt: 'Lafzatullah nasıl okunur?', arabic: 'دِينِ اللّٰهِ', opts: ['İnce', 'Kalın', 'Kısa'], ans: 0, rule: 'Önceki harf (نِ) esreli olduğu için Lafzatullah ince okunur.' },
+      { id: 'l11', cat: 'lafzatullah', prompt: 'Hangisinde Lafzatullah <strong>İNCE</strong> okunur?', arabic: '', opts: ['بِسْمِ اللّٰهِ', 'قَالَ اللّٰهُ', 'وَاللّٰهُ'], ans: 0, arOpts: true, rule: 'بِسْمِ اللّٰهِ ifadesinde önceki harf esrelidir.' },
+      { id: 'l12', cat: 'lafzatullah', prompt: 'Hangisinde Lafzatullah <strong>KALIN</strong> okunur?', arabic: '', opts: ['رَسُولُ اللّٰهِ', 'لِلّٰهِ', 'بِاللّٰهِ'], ans: 0, arOpts: true, rule: 'رَسُولُ اللّٰهِ ifadesinde önceki harf ötreli olduğu için kalın okunur.' },
+
+      /* 7. MED-KASR & ZAMİR (12 Soru) */
+      { id: 'z1',  cat: 'med_kasr_zamir', prompt: '<strong>مَدْ (Med)</strong> işareti ne demektir?', arabic: 'مَدْ', opts: ['Uzat', 'Kısa oku', 'Dur'], ans: 0, rule: 'مَدْ (Med) işareti, o yerin uzatılarak okunacağını gösterir.' },
+      { id: 'z2',  cat: 'med_kasr_zamir', prompt: '<strong>قَصْر (Kasr)</strong> işareti ne demektir?', arabic: 'قَصْر', opts: ['Kısa oku', 'Çok uzat', 'Şeddele'], ans: 0, rule: 'قَصْر (Kasr) işareti, uzatmadan kısa okumayı gösterir.' },
+      { id: 'z3',  cat: 'med_kasr_zamir', prompt: 'Geçerken <strong>kasr (kısa)</strong> okunan kelime?', arabic: '', opts: ['أَنَا', 'قَالَ', 'هٰذَا'], ans: 0, arOpts: true, rule: 'أَنَا kelimesi geçerken sonundaki elif uzatılmadan "e-ne" diye kısa okunur.' },
+      { id: 'z4',  cat: 'med_kasr_zamir', prompt: 'Zamir (هُ/هِ) ne zaman <strong>uzar</strong>?', arabic: '', opts: ['Öncesi harekeli', 'Öncesi cezimli', 'Öncesi medli'], ans: 0, rule: 'Zamir (هُ/هِ), kendinden önceki harf harekeli ise uzatılarak okunur.' },
+      { id: 'z5',  cat: 'med_kasr_zamir', prompt: 'Bu zamir nasıl okunur?', arabic: 'لَهُ', opts: ['Uzar (le-hû)', 'Uzamaz (le-hü)', 'Kalın (la-hu)'], ans: 0, rule: 'لَهُ kelimesinde zamirden önceki harf (لَ) harekeli olduğu için uzatılır.' },
+      { id: 'z6',  cat: 'med_kasr_zamir', prompt: 'Bu zamir nasıl okunur?', arabic: 'بِهِ', opts: ['Uzar (bi-hî)', 'Uzamaz (bi-hi)', 'Kalın (bı-hı)'], ans: 0, rule: 'بِهِ kelimesinde zamirden önceki harf (بِ) harekeli olduğu için uzatılır.' },
+      { id: 'z7',  cat: 'med_kasr_zamir', prompt: 'Bu zamir nasıl okunur?', arabic: 'مِنْهُ', opts: ['Uzamaz (min-hü)', 'Uzar (min-hû)', 'Kalın (mın-hu)'], ans: 0, rule: 'مِنْهُ kelimesinde önceki harf (نْ) cezimli olduğu için zamir uzatılmaz.' },
+      { id: 'z8',  cat: 'med_kasr_zamir', prompt: 'Bu zamir nasıl okunur?', arabic: 'ف۪يهِ', opts: ['Uzamaz (fî-hi)', 'Uzar (fî-hî)', 'Kısa (fi-hi)'], ans: 0, rule: 'ف۪يهِ kelimesinde zamirden önce med harfi (ي) olduğu için zamir uzatılmaz.' },
+      { id: 'z9',  cat: 'med_kasr_zamir', prompt: 'Bu zamir nasıl okunur?', arabic: 'عَلَيْهِ', opts: ['Uzamaz (e-ley-hi)', 'Uzar (e-ley-hî)', 'Kalın (a-lay-hı)'], ans: 0, rule: 'عَلَيْهِ kelimesinde önceki harf (يْ) cezimli olduğu için zamir uzatılmaz.' },
+      { id: 'z10', cat: 'med_kasr_zamir', prompt: 'Bu zamir nasıl okunur?', arabic: 'رَبُّهُ', opts: ['Uzar (rab-bü-hû)', 'Uzamaz (rab-bü-hü)', 'Kısa (rab-bu)'], ans: 0, rule: 'Zamirden önceki harf (بُّ) harekeli olduğu için zamir uzatılır.' },
+      { id: 'z11', cat: 'med_kasr_zamir', prompt: 'Hangisinde zamir <strong>uzar</strong>?', arabic: '', opts: ['لَهُ', 'مِنْهُ', 'ف۪يهِ'], ans: 0, arOpts: true, rule: 'لَهُ kelimesinde önceki harf harekelidir; مِنْهُ cezimli, ف۪يهِ medlidir.' },
+      { id: 'z12', cat: 'med_kasr_zamir', prompt: 'Hangisinde zamir <strong>uzamaz</strong>?', arabic: '', opts: ['ف۪يهِ', 'بِهِ', 'رَبُّهُ'], ans: 0, arOpts: true, rule: 'ف۪يهِ kelimesinde zamirden önce med harfi (ي) olduğu için zamir uzatılmaz.' },
+
+      /* 8. HURÛF-U MUKATTAA (12 Soru) */
+      { id: 'mk1',  cat: 'hurufu_mukattaa', prompt: 'Sure başındaki kesik harflere ne denir?', arabic: '', opts: ['Hurûf-u Mukattaa', 'Lafzatullah', 'Tenvin'], ans: 0, rule: 'Sure başlarında bulunan ve kendi harf isimleriyle okunan harflere Hurûf-u Mukattaa denir.' },
+      { id: 'mk2',  cat: 'hurufu_mukattaa', prompt: 'Hurûf-u Mukattaa nasıl okunur?', arabic: '', opts: ['Harf isimleriyle', 'Üstünlü gibi', 'Cezimli gibi'], ans: 0, rule: 'Hurûf-u Mukattaa harfleri harekesizdir ve kendi isimleriyle okunur.' },
+      { id: 'mk3',  cat: 'hurufu_mukattaa', prompt: 'Doğru okunuşu hangisidir?', arabic: 'الم', opts: ['Elif-Lâm-Mîm', 'E-le-me', 'El-mü'], ans: 0, rule: 'الم harfleri kendi isimleriyle "Elif - Lâm - Mîm" şeklinde okunur.' },
+      { id: 'mk4',  cat: 'hurufu_mukattaa', prompt: 'Doğru okunuşu hangisidir?', arabic: 'يس', opts: ['Yâ - Sîn', 'Ye-se', 'Yü-sü'], ans: 0, rule: 'يس (Yasin suresi başı) "Yâ - Sîn" şeklinde okunur.' },
+      { id: 'mk5',  cat: 'hurufu_mukattaa', prompt: 'Doğru okunuşu hangisidir?', arabic: 'طه', opts: ['Tâ - Hâ', 'Te-he', 'Tu-hü'], ans: 0, rule: 'طه (Taha suresi başı) "Tâ - Hâ" şeklinde okunur.' },
+      { id: 'mk6',  cat: 'hurufu_mukattaa', prompt: 'Doğru okunuşu hangisidir?', arabic: 'حم', opts: ['Hâ - Mîm', 'He-me', 'Ha-mü'], ans: 0, rule: 'حم harfleri "Hâ - Mîm" şeklinde okunur.' },
+      { id: 'mk7',  cat: 'hurufu_mukattaa', prompt: 'Doğru okunuşu hangisidir?', arabic: 'ق', opts: ['Kâf', 'Ka', 'Kı'], ans: 0, rule: 'Kaf suresi başındaki ق harfi kendi ismiyle "Kâf" şeklinde uzatılarak okunur.' },
+      { id: 'mk8',  cat: 'hurufu_mukattaa', prompt: 'Doğru okunuşu hangisidir?', arabic: 'ن', opts: ['Nûn', 'Ne', 'Ni'], ans: 0, rule: 'Kalem suresi başındaki ن harfi kendi ismiyle "Nûn" şeklinde uzatılarak okunur.' },
+      { id: 'mk9',  cat: 'hurufu_mukattaa', prompt: 'Doğru okunuşu hangisidir?', arabic: 'ص', opts: ['Sâd', 'Sa', 'Sı'], ans: 0, rule: 'Sad suresi başındaki ص harfi kendi ismiyle "Sâd" şeklinde uzatılarak okunur.' },
+      { id: 'mk10', cat: 'hurufu_mukattaa', prompt: 'Doğru okunuşu hangisidir?', arabic: 'الر', opts: ['Elif-Lâm-Râ', 'E-le-ra', 'El-ru'], ans: 0, rule: 'الر harfleri kendi isimleriyle "Elif - Lâm - Râ" şeklinde okunur.' },
+      { id: 'mk11', cat: 'hurufu_mukattaa', prompt: 'Doğru okunuşu hangisidir?', arabic: 'طسم', opts: ['Tâ-Sîn-Mîm', 'Ta-se-me', 'Tı-si-mi'], ans: 0, rule: 'طسم harfleri "Tâ - Sîn - Mîm" şeklinde okunur.' },
+      { id: 'mk12', cat: 'hurufu_mukattaa', prompt: 'Doğru okunuşu hangisidir?', arabic: 'المص', opts: ['Elif-Lâm-Mîm-Sâd', 'Elif-Lâm-Sâd', 'E-le-me-sa'], ans: 0, rule: 'A\'raf suresi başındaki المص "Elif - Lâm - Mîm - Sâd" diye okunur.' }
+    ];
+
+    /* =========================================================
+       3. PROFİL (localStorage) VE YARIŞ DURUMU
+       ========================================================= */
+    const STORAGE_KEY = 'nitro_vites_duello_5_v1';
+    const DIFF_CFG = {
+      easy:   { label: 'Kolay', minMs: 6000, maxMs: 8500, acc: 0.62, cup: 'bronze', cupName: '🥉 Bronz Kupa' },
+      medium: { label: 'Orta',  minMs: 4000, maxMs: 6000, acc: 0.78, cup: 'silver', cupName: '🥈 Gümüş Kupa' },
+      hard:   { label: 'Zor',   minMs: 2600, maxMs: 4200, acc: 0.91, cup: 'gold',   cupName: '🥇 Altın Kupa' }
+    };
+
+    function loadProfile() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { wins: 0, bestCombo: 0, bronze: false, silver: false, gold: false };
+    }
+    function saveProfile() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(profile)); } catch (e) {} }
+
+    let profile = loadProfile();
+
+    function createRacer(name) {
+      return {
+        name,
+        dist: 0,          // metre (0 .. targetDist)
+        gear: 1,          // 1 .. 6
+        maxGear: 1,
+        speed: 75,        // görsel km/s
+        turboTimer: 0,    // mavi süper turbo süresi
+        nitroTimer: 0,    // turuncu nitro süresi
+        smokeTimer: 0,    // hararet duman süresi
+        correct: 0,
+        wrong: 0,
+        combo: 0,
+        maxCombo: 0,
+        answered: 0,
+        locked: false,
+        cdTimer: null,
+        deck: [],
+        currentQ: null
+      };
+    }
+
+    const state = {
+      mode: '1p',         // '1p' | '2p'
+      difficulty: 'medium',
+      targetDist: 800,
+      relayMode: false,
+      running: false,
+      paused: false,
+      pool: [],
+      wrongLog: new Map(),
+      racers: {
+        p1: createRacer('Mavi Şimşek'),
+        p2: createRacer('Robo-GT')
+      },
+      aiTimerMs: 0,
+      aiNextMs: 5000,
+      scrollX: 0,
+      particles: [],
+      floatTexts: []
+    };
+
+    /* =========================================================
+       4. 60FPS 3D PİXAR STADYUM PİSTİ CANVAS MOTORU
+       ========================================================= */
+    const canvas = document.getElementById('track-canvas');
+    const ctx = canvas.getContext('2d');
+    let W = 1200, H = 300;
+    let lastTime = performance.now();
+
+    function resizeCanvas() {
+      const rect = document.getElementById('track-section').getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = Math.max(320, Math.floor(rect.width));
+      H = Math.max(180, Math.floor(rect.height));
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function spawnParticles(x, y, colors, count = 16, dirX = -1) {
+      for (let i = 0; i < count; i++) {
+        state.particles.push({
+          x, y: y + (Math.random() - 0.5) * 14,
+          vx: dirX * (2 + Math.random() * 5),
+          vy: (Math.random() - 0.5) * 3 - 0.8,
+          size: 4 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 1,
+          decay: 0.03 + Math.random() * 0.02
+        });
+      }
+    }
+
+    function addFloat(x, y, text, color = '#fef08a') {
+      state.floatTexts.push({ x, y, text, color, vy: -1.3, life: 1 });
+    }
+
+    // Yandan Görünümlü 3D Pixar Yarış Arabası Çizici
+    function drawSidePixarCar(x, y, scale, c1, c2, c3, num, isTurbo, isNitro, isSmoke, wheelRot) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+
+      // Zemin Gölgesi
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.42)';
+      ctx.beginPath(); ctx.ellipse(0, 18, 54, 9, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Egzoz Alevi (Nitro veya Süper Turbo)
+      if (isTurbo || isNitro) {
+        const len = (isTurbo ? 46 : 24) + Math.random() * 14;
+        const fg = ctx.createLinearGradient(-46, 6, -46 - len, 6);
+        fg.addColorStop(0, '#ffffff');
+        fg.addColorStop(0.4, isTurbo ? '#38bdf8' : '#facc15');
+        fg.addColorStop(1, isTurbo ? '#2563eb' : '#f97316');
+        ctx.fillStyle = fg;
+        ctx.beginPath();
+        ctx.moveTo(-46, 0); ctx.lineTo(-46 - len, 6); ctx.lineTo(-46, 12);
+        ctx.closePath(); ctx.fill();
+      }
+
+      // Spoiler (Arka Kanat)
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(-48, -22, 6, 16);
+      ctx.fillStyle = c1;
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(-56, -26, 20, 6, 3); ctx.fill(); ctx.stroke();
+
+      // Ana 3D Gövde
+      const bodyG = ctx.createLinearGradient(0, -24, 0, 16);
+      bodyG.addColorStop(0, c1);
+      bodyG.addColorStop(0.55, c2);
+      bodyG.addColorStop(1, c3);
+      ctx.fillStyle = bodyG;
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(-48, 12);
+      ctx.lineTo(-48, -6);
+      ctx.quadraticCurveTo(-40, -14, -22, -14);
+      ctx.quadraticCurveTo(-8, -32, 16, -30);
+      ctx.quadraticCurveTo(32, -26, 40, -10);
+      ctx.quadraticCurveTo(54, -8, 56, 4);
+      ctx.lineTo(54, 12);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      // Parlak Cam & Sevimli Pixar Gözü
+      const glassG = ctx.createLinearGradient(0, -26, 0, -8);
+      glassG.addColorStop(0, '#e0f2fe');
+      glassG.addColorStop(1, '#38bdf8');
+      ctx.fillStyle = glassG;
+      ctx.beginPath();
+      ctx.moveTo(-14, -12);
+      ctx.quadraticCurveTo(-4, -26, 14, -25);
+      ctx.quadraticCurveTo(26, -23, 32, -12);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      // Pixar Göz Detayı
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath(); ctx.arc(20, -17, 3.8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(21.5, -18.5, 1.5, 0, Math.PI * 2); ctx.fill();
+
+      // Numara Rozeti
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(-4, 1, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '900 10px Nunito, sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(num, -4, 1.5);
+
+      // Ön Far
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath(); ctx.ellipse(52, 0, 5, 3.5, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Dönen Tekerlekler
+      [-28, 28].forEach(wx => {
+        ctx.save();
+        ctx.translate(wx, 12);
+        ctx.rotate(wheelRot);
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#cbd5e1';
+        ctx.beginPath(); ctx.arc(0, 0, 6.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(-6, 0); ctx.lineTo(6, 0); ctx.moveTo(0, -6); ctx.lineTo(0, 6); ctx.stroke();
+        ctx.restore();
+      });
+
+      // Motor Hararet Dumanı
+      if (isSmoke && Math.random() < 0.45) {
+        state.particles.push({
+          x: x + 36 * scale, y: y - 10 * scale,
+          vx: -1.5, vy: -1.8 - Math.random(),
+          size: 7 + Math.random() * 6, color: 'rgba(148, 163, 184, 0.78)',
+          life: 1, decay: 0.03
+        });
+      }
+
+      ctx.restore();
+    }
+
+    function drawTrack(dt, now) {
+      const t = now * 0.001;
+      const horizonY = H * 0.42;
+
+      // 1. Güneşli Stadyum Gökyüzü
+      const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
+      sky.addColorStop(0, '#0284c7');
+      sky.addColorStop(0.65, '#7dd3fc');
+      sky.addColorStop(1, '#e0f2fe');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, horizonY);
+
+      // Stadyum Tribünleri (Basit Hareketli Renkli Noktalar)
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(0, horizonY - 46, W, 46);
+      const crowdCols = ['#38bdf8', '#facc15', '#ef4444', '#22c55e', '#ffffff'];
+      for (let i = 0; i < Math.ceil(W / 18); i++) {
+        const cx = ((i * 18) - (state.scrollX * 0.15 % 18) + 18) % (W + 18) - 9;
+        const bob = Math.abs(Math.sin(t * 4 + i)) * 3;
+        ctx.fillStyle = crowdCols[i % crowdCols.length];
+        ctx.beginPath(); ctx.arc(cx, horizonY - 30 - bob, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = crowdCols[(i + 2) % crowdCols.length];
+        ctx.beginPath(); ctx.arc(cx + 7, horizonY - 16 - bob * 0.8, 4.5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Stadyum Çimi & Asfalt Pist
+      ctx.fillStyle = '#16a34a';
+      ctx.fillRect(0, horizonY, W, H - horizonY);
+
+      const roadTop = horizonY + 14;
+      const roadBot = H - 14;
+      const roadH = roadBot - roadTop;
+
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(0, roadTop, W, roadH);
+
+      // Akan Kırmızı-Beyaz Bordürler
+      const segW = 36;
+      const off = state.scrollX % (segW * 2);
+      for (let x = -segW * 2; x < W + segW * 2; x += segW) {
+        const idx = Math.floor((x + state.scrollX) / segW);
+        ctx.fillStyle = idx % 2 === 0 ? '#ef4444' : '#ffffff';
+        ctx.fillRect(x - (state.scrollX % segW), roadTop - 7, segW, 7);
+        ctx.fillRect(x - (state.scrollX % segW), roadBot, segW, 7);
+      }
+
+      // Orta Kesikli Şerit Ayırıcı
+      const midY = roadTop + roadH / 2;
+      ctx.strokeStyle = 'rgba(254, 240, 138, 0.85)';
+      ctx.lineWidth = 4;
+      ctx.setLineDash([26, 22]);
+      ctx.lineDashOffset = state.scrollX;
+      ctx.beginPath(); ctx.moveTo(0, midY); ctx.lineTo(W, midY); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Finiş Çizgisi (Sağ Tarafta Damalı Bayrak Şeridi)
+      const finishX = W - 64;
+      const sq = 10;
+      for (let r = 0; r < Math.ceil(roadH / sq); r++) {
+        for (let c = 0; c < 2; c++) {
+          ctx.fillStyle = (r + c) % 2 === 0 ? '#ffffff' : '#0f172a';
+          ctx.fillRect(finishX + c * sq, roadTop + r * sq, sq, Math.min(sq, roadBot - (roadTop + r * sq)));
+        }
+      }
+
+      // Yarışçı Pozisyonları (Soldan Sağa: startX -> finishX)
+      const startX = Math.max(76, W * 0.10);
+      const trackSpan = Math.max(120, finishX - startX - 28);
+      const carScale = Math.min(1.0, Math.max(0.66, roadH / 145));
+
+      const p1 = state.racers.p1;
+      const p2 = state.racers.p2;
+      const p1X = startX + Math.min(1, p1.dist / state.targetDist) * trackSpan;
+      const p2X = startX + Math.min(1, p2.dist / state.targetDist) * trackSpan;
+
+      const lane1Y = roadTop + roadH * 0.27;
+      const lane2Y = roadTop + roadH * 0.75;
+
+      // 1. Yarışçı (Mavi Şimşek)
+      drawSidePixarCar(p1X, lane1Y, carScale, '#7dd3fc', '#0284c7', '#0c4a6e', '10', p1.turboTimer > 0, p1.nitroTimer > 0, p1.smokeTimer > 0, state.scrollX * 0.14);
+
+      // 2. Yarışçı (Kırmızı Turbo veya Robo-GT)
+      const isBot = state.mode === '1p';
+      drawSidePixarCar(
+        p2X, lane2Y, carScale,
+        isBot ? '#fde047' : '#fb7185',
+        isBot ? '#eab308' : '#dc2626',
+        isBot ? '#854d0e' : '#7f1d1d',
+        isBot ? 'AI' : '7',
+        p2.turboTimer > 0, p2.nitroTimer > 0, p2.smokeTimer > 0,
+        state.scrollX * 0.14
+      );
+
+      // Partiküller & Uçan Yazılar
+      for (let i = state.particles.length - 1; i >= 0; i--) {
+        const p = state.particles[i];
+        p.x += p.vx; p.y += p.vy; p.life -= p.decay;
+        if (p.life <= 0) { state.particles.splice(i, 1); continue; }
+        ctx.save(); ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.size * 0.6, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+
+      for (let i = state.floatTexts.length - 1; i >= 0; i--) {
+        const ft = state.floatTexts[i];
+        ft.y += ft.vy; ft.life -= 0.02;
+        if (ft.life <= 0) { state.floatTexts.splice(i, 1); continue; }
+        ctx.save(); ctx.globalAlpha = Math.max(0, ft.life);
+        ctx.font = '900 18px Nunito, sans-serif'; ctx.textAlign = 'center';
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4; ctx.strokeText(ft.text, ft.x, ft.y);
+        ctx.fillStyle = ft.color; ctx.fillText(ft.text, ft.x, ft.y);
+        ctx.restore();
+      }
+    }
+
+    function gameLoop(now) {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      if (state.running && !state.paused) {
+        const avgSpd = (state.racers.p1.speed + state.racers.p2.speed) * 0.5;
+        state.scrollX += avgSpd * dt * 2.2;
+
+        // Zamanlayıcılar & pasif vites ilerlemesi
+        ['p1', 'p2'].forEach(key => {
+          const r = state.racers[key];
+          if (r.nitroTimer > 0) r.nitroTimer = Math.max(0, r.nitroTimer - dt);
+          if (r.turboTimer > 0) r.turboTimer = Math.max(0, r.turboTimer - dt);
+          if (r.smokeTimer > 0) r.smokeTimer = Math.max(0, r.smokeTimer - dt);
+
+          const baseSpd = 65 + r.gear * 28 + (r.turboTimer > 0 ? 90 : (r.nitroTimer > 0 ? 40 : 0));
+          r.speed += (baseSpd - r.speed) * Math.min(1, dt * 6);
+          // Vitese bağlı çok hafif sürekli kayma
+          r.dist += (r.gear * 2.4 + (r.turboTimer > 0 ? 18 : 0)) * dt;
+        });
+
+        // Tek Kişilik Modda Robo-GT Yapay Zeka Döngüsü
+        if (state.mode === '1p') {
+          state.aiTimerMs += dt * 1000;
+          if (state.aiTimerMs >= state.aiNextMs) {
+            state.aiTimerMs = 0;
+            executeAiStep();
+          }
+        }
+
+        updateHUD();
+
+        if (state.racers.p1.dist >= state.targetDist) finishRace('p1');
+        else if (state.racers.p2.dist >= state.targetDist) finishRace('p2');
+      } else {
+        state.scrollX += 90 * dt;
+      }
+
+      drawTrack(dt, now);
+      requestAnimationFrame(gameLoop);
+    }
+
+    /* =========================================================
+       5. SORU ÇEKME, CEVAP İŞLEME & VİTES / TURBO MEKANİĞİ
+       ========================================================= */
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function drawQuestion(racerKey) {
+      const r = state.racers[racerKey];
+      if (r.deck.length === 0) r.deck = shuffle(state.pool);
+      const raw = r.deck.pop();
+      const indexed = raw.opts.map((label, idx) => ({ label, ok: idx === raw.ans }));
+      const sh = shuffle(indexed);
+
+      r.currentQ = {
+        raw,
+        opts: sh.map(x => x.label),
+        correctIdx: sh.findIndex(x => x.ok)
+      };
+
+      // Tarafsız Kopyasız Başlık
+      const tag = document.getElementById(`tag-${racerKey}`);
+      const isTurbo = r.combo >= 2;
+      tag.textContent = isTurbo ? '🔥 SÜPER TURBO HAZIR • Kur\'an Okuma Kuralları' : '🏁 Kur\'an Okuma Kuralları';
+      tag.classList.toggle('turbo', isTurbo);
+
+      document.getElementById(`qtext-${racerKey}`).innerHTML = raw.prompt;
+      const ar = document.getElementById(`qarabic-${racerKey}`);
+      if (raw.arabic) { ar.style.display = 'block'; ar.textContent = raw.arabic; }
+      else { ar.style.display = 'none'; ar.textContent = ''; }
+
+      document.querySelectorAll(`#opts-${racerKey} .opt-btn`).forEach((btn, i) => {
+        btn.classList.remove('correct-flash', 'wrong-flash');
+        const lbl = btn.querySelector('.opt-label');
+        lbl.textContent = r.currentQ.opts[i];
+        lbl.classList.toggle('arabic-opt', Boolean(raw.arOpts));
+      });
+    }
+
+    function getCarCanvasPos(racerKey) {
+      const horizonY = H * 0.42;
+      const roadTop = horizonY + 14;
+      const roadBot = H - 14;
+      const roadH = roadBot - roadTop;
+      const startX = Math.max(76, W * 0.10);
+      const finishX = W - 64;
+      const trackSpan = Math.max(120, finishX - startX - 28);
+      const r = state.racers[racerKey];
+      return {
+        x: startX + Math.min(1, r.dist / state.targetDist) * trackSpan,
+        y: roadTop + roadH * (racerKey === 'p1' ? 0.27 : 0.75)
+      };
+    }
+
+    function handleAnswer(racerKey, optIdx) {
+      if (!state.running || state.paused) return;
+      if (state.mode === '1p' && racerKey === 'p2') return;
+      const r = state.racers[racerKey];
+      if (r.locked || !r.currentQ) return;
+
+      const btns = document.querySelectorAll(`#opts-${racerKey} .opt-btn`);
+      const isCorrect = optIdx === r.currentQ.correctIdx;
+      const pos = getCarCanvasPos(racerKey);
+      r.answered++;
+
+      if (isCorrect) {
+        btns[optIdx].classList.add('correct-flash');
+        r.correct++;
+        r.combo++;
+        if (r.combo > r.maxCombo) r.maxCombo = r.combo;
+        r.gear = Math.min(6, r.gear + 1);
+        if (r.gear > r.maxGear) r.maxGear = r.gear;
+
+        const isTurbo = r.combo % 3 === 0;
+        const boostDist = (state.targetDist / 12) * (isTurbo ? 1.65 : 1.0);
+        r.dist += boostDist;
+
+        if (isTurbo) {
+          r.turboTimer = 1.6;
+          SoundFX.gearUp(r.gear, true);
+          spawnParticles(pos.x - 36, pos.y, ['#38bdf8', '#fef08a', '#ffffff'], 26, -1);
+          addFloat(pos.x, pos.y - 28, `🔥 SÜPER TURBO! V${r.gear}`, '#38bdf8');
+        } else {
+          r.nitroTimer = 0.9;
+          SoundFX.gearUp(r.gear, false);
+          spawnParticles(pos.x - 34, pos.y, ['#facc15', '#f97316', '#ffffff'], 14, -1);
+          addFloat(pos.x, pos.y - 26, `⚡ VİTES ${r.gear}!`, '#4ade80');
+        }
+
+        updateHUD();
+        if (r.dist >= state.targetDist) { finishRace(racerKey); return; }
+
+        if (state.mode === '2p' && state.relayMode && r.answered % 3 === 0) {
+          showRelay(racerKey);
+        }
+
+        r.locked = true;
+        setTimeout(() => {
+          if (!state.running) return;
+          r.locked = false;
+          drawQuestion(racerKey);
+        }, 180);
+
+      } else {
+        btns[optIdx].classList.add('wrong-flash');
+        r.wrong++;
+        r.combo = 0;
+        r.gear = Math.max(1, r.gear - 1);
+        r.smokeTimer = 1.4;
+        SoundFX.overheat();
+        addFloat(pos.x, pos.y - 26, '🔧 HARARET!', '#f87171');
+
+        const raw = r.currentQ.raw;
+        if (!state.wrongLog.has(raw.id)) state.wrongLog.set(raw.id, raw);
+
+        updateHUD();
+        triggerCooldown(racerKey, 1450, `✅ Doğru: ${raw.opts[raw.ans]} • 💡 ${raw.rule}`);
+      }
+    }
+
+    function triggerCooldown(racerKey, ms, ruleText) {
+      const r = state.racers[racerKey];
+      r.locked = true;
+
+      const panel = document.getElementById(`panel-${racerKey}`);
+      const overlay = document.getElementById(`cooldown-${racerKey}`);
+      const secEl = document.getElementById(`cd-sec-${racerKey}`);
+      document.getElementById(`cd-rule-${racerKey}`).textContent = ruleText;
+      const btns = document.querySelectorAll(`#opts-${racerKey} .opt-btn`);
+
+      panel.classList.remove('shake-anim');
+      void panel.offsetWidth;
+      panel.classList.add('shake-anim');
+      btns.forEach(b => b.classList.add('locked'));
+      overlay.classList.add('active');
+
+      const start = performance.now();
+      if (r.cdTimer) clearInterval(r.cdTimer);
+      r.cdTimer = setInterval(() => {
+        if (state.paused) return;
+        const elapsed = performance.now() - start;
+        const remain = Math.max(0, (ms - elapsed) / 1000);
+        secEl.textContent = remain.toFixed(1);
+        if (elapsed >= ms) {
+          clearInterval(r.cdTimer);
+          r.cdTimer = null;
+          overlay.classList.remove('active');
+          btns.forEach(b => b.classList.remove('locked', 'wrong-flash'));
+          r.locked = false;
+          if (state.running) drawQuestion(racerKey);
+        }
+      }, 60);
+    }
+
+    function showRelay(racerKey) {
+      const el = document.getElementById(`relay-${racerKey}`);
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 1900);
+    }
+
+    /* Tek Kişilik Modda Robo-GT Hamlesi */
+    function scheduleNextAi() {
+      const cfg = DIFF_CFG[state.difficulty];
+      state.aiNextMs = cfg.minMs + Math.random() * (cfg.maxMs - cfg.minMs);
+    }
+
+    function executeAiStep() {
+      const r = state.racers.p2;
+      const cfg = DIFF_CFG[state.difficulty];
+      const pos = getCarCanvasPos('p2');
+      const ok = Math.random() < cfg.acc;
+
+      if (ok) {
+        r.correct++;
+        r.combo++;
+        if (r.combo > r.maxCombo) r.maxCombo = r.combo;
+        r.gear = Math.min(6, r.gear + 1);
+        if (r.gear > r.maxGear) r.maxGear = r.gear;
+
+        const isTurbo = r.combo % 3 === 0;
+        r.dist += (state.targetDist / 12) * (isTurbo ? 1.55 : 0.95);
+        if (isTurbo) {
+          r.turboTimer = 1.4;
+          spawnParticles(pos.x - 34, pos.y, ['#38bdf8', '#fde047'], 20, -1);
+          addFloat(pos.x, pos.y - 26, '🤖 SÜPER TURBO!', '#38bdf8');
+        } else {
+          r.nitroTimer = 0.8;
+          spawnParticles(pos.x - 32, pos.y, ['#fde047', '#f97316'], 12, -1);
+          addFloat(pos.x, pos.y - 24, `🤖 VİTES ${r.gear}`, '#fde047');
+        }
+      } else {
+        r.wrong++;
+        r.combo = 0;
+        r.gear = Math.max(1, r.gear - 1);
+        r.smokeTimer = 1.3;
+        addFloat(pos.x, pos.y - 24, '🤖 VİTES KAÇIRDI!', '#f87171');
+      }
+      scheduleNextAi();
+    }
+
+    function updateHUD() {
+      ['p1', 'p2'].forEach(k => {
+        const r = state.racers[k];
+        const pct = Math.min(100, (r.dist / state.targetDist) * 100);
+        document.getElementById(`gear-val-${k}`).textContent = r.gear;
+        document.getElementById(`gear-dial-${k}`).classList.toggle('turbo', r.turboTimer > 0);
+        document.getElementById(`hud-speed-${k}`).textContent = `${Math.round(r.speed)} km/s`;
+        document.getElementById(`prog-${k}`).style.width = `${pct.toFixed(1)}%`;
+
+        const cEl = document.getElementById(`combo-${k}`);
+        if (cEl) {
+          const step = r.combo % 3;
+          cEl.textContent = r.turboTimer > 0 ? '🔥 SÜPER TURBO!' : `🔥 Kombo: ${step}/3`;
+          cEl.className = 'combo-badge' + (r.turboTimer > 0 ? ' super' : (step > 0 ? ' hot' : ''));
+        }
+      });
+    }
+
+    /* =========================================================
+       6. YARIŞ BAŞLATMA, BİTİŞ & RÖVANŞ ANTRENMANI
+       ========================================================= */
+    function clearCooldowns() {
+      ['p1', 'p2'].forEach(k => {
+        const r = state.racers[k];
+        if (r.cdTimer) { clearInterval(r.cdTimer); r.cdTimer = null; }
+        document.getElementById(`cooldown-${k}`).classList.remove('active');
+        document.querySelectorAll(`#opts-${k} .opt-btn`).forEach(b => b.classList.remove('locked', 'wrong-flash', 'correct-flash'));
+      });
+    }
+
+    function startRace() {
+      const cats = Array.from(document.querySelectorAll('.topic-cb:checked')).map(c => c.value);
+      const err = document.getElementById('setup-error');
+      if (cats.length === 0) { err.textContent = '⚠️ Lütfen en az bir konu seçin!'; return; }
+      err.textContent = '';
+
+      state.pool = QUESTION_BANK.filter(q => cats.includes(q.cat));
+      state.wrongLog.clear();
+      state.relayMode = document.getElementById('chk-relay').checked;
+
+      const p1Name = state.mode === '2p'
+        ? (document.getElementById('inp-p1-name').value.trim() || 'Mavi Şimşek')
+        : 'Sen (Mavi #10)';
+      const p2Name = state.mode === '2p'
+        ? (document.getElementById('inp-p2-name').value.trim() || 'Kırmızı Turbo')
+        : `Robo-GT (${DIFF_CFG[state.difficulty].label})`;
+
+      clearCooldowns();
+      state.racers.p1 = createRacer(p1Name);
+      state.racers.p2 = createRacer(p2Name);
+      state.racers.p1.deck = shuffle(state.pool);
+      state.racers.p2.deck = shuffle(state.pool);
+
+      document.getElementById('hud-name-p1').textContent = p1Name;
+      document.getElementById('hud-name-p2').textContent = p2Name;
+      document.getElementById('hud-dist-badge').textContent = `🏁 Hedef: ${state.targetDist}m`;
+      document.getElementById('play-section').classList.toggle('single-mode', state.mode === '1p');
+      document.getElementById('ai-think-mini').classList.toggle('show', state.mode === '1p');
+
+      state.running = false;
+      state.paused = false;
+      state.aiTimerMs = 0;
+      scheduleNextAi();
+      updateHUD();
+
+      document.getElementById('setup-modal').classList.add('hidden');
+      document.getElementById('end-modal').classList.add('hidden');
+      document.getElementById('drill-modal').classList.add('hidden');
+
+      // 3 - 2 - 1 - BAŞLA!
+      const cdEl = document.getElementById('countdown-overlay');
+      const steps = ['3', '2', '1', 'BAŞLA!'];
+      let idx = 0;
+      function tickCD() {
+        cdEl.textContent = steps[idx];
+        cdEl.classList.add('show');
+        SoundFX.beep(idx === 3);
+        setTimeout(() => {
+          cdEl.classList.remove('show');
+          idx++;
+          if (idx < steps.length) setTimeout(tickCD, 150);
+          else {
+            state.running = true;
+            drawQuestion('p1');
+            if (state.mode === '2p') drawQuestion('p2');
+          }
+        }, 540);
+      }
+      tickCD();
+    }
+
+    function finishRace(winnerKey) {
+      state.running = false;
+      clearCooldowns();
+
+      const p1 = state.racers.p1, p2 = state.racers.p2;
+      const winRacer = state.racers[winnerKey];
+      const banner = document.getElementById('podium-banner');
+      const cupBadge = document.getElementById('cup-earned-badge');
+
+      banner.className = `podium-banner ${winnerKey}`;
+      document.getElementById('podium-title').textContent = `🏆 ${winRacer.name} Kazandı!`;
+      document.getElementById('podium-sub').textContent = `${state.targetDist}m pistinde damalı bayrağı ilk göğüsleyen oldu!`;
+
+      if (state.mode === '1p') {
+        if (p1.maxCombo > (profile.bestCombo || 0)) profile.bestCombo = p1.maxCombo;
+        if (winnerKey === 'p1') {
+          SoundFX.fanfare();
+          launchConfetti(160);
+          profile.wins = (profile.wins || 0) + 1;
+          const cfg = DIFF_CFG[state.difficulty];
+          if (!profile[cfg.cup]) {
+            profile[cfg.cup] = true;
+            cupBadge.textContent = `🎉 YENİ KUPA AÇILDI: ${cfg.cupName}!`;
+          } else {
+            cupBadge.textContent = `🏅 ${cfg.cupName} Şampiyonu!`;
+          }
+          cupBadge.style.display = 'inline-block';
+        } else {
+          SoundFX.overheat();
+          cupBadge.style.display = 'none';
+        }
+        saveProfile();
+        renderTrophies();
+      } else {
+        SoundFX.fanfare();
+        launchConfetti(160);
+        cupBadge.style.display = 'none';
+      }
+
+      document.getElementById('end-name-p1').textContent = p1.name;
+      document.getElementById('end-ok-p1').textContent = p1.correct;
+      document.getElementById('end-err-p1').textContent = p1.wrong;
+      document.getElementById('end-combo-p1').textContent = p1.maxCombo;
+      document.getElementById('end-gear-p1').textContent = p1.maxGear;
+
+      document.getElementById('end-name-p2').textContent = p2.name;
+      document.getElementById('end-ok-p2').textContent = p2.correct;
+      document.getElementById('end-err-p2').textContent = p2.wrong;
+      document.getElementById('end-combo-p2').textContent = p2.maxCombo;
+      document.getElementById('end-gear-p2').textContent = p2.maxGear;
+
+      // 🔧 Teknik Servis (Hata Analizi)
+      const list = document.getElementById('review-list');
+      list.innerHTML = '';
+      const wrongs = Array.from(state.wrongLog.values());
+      const drillBtn = document.getElementById('btn-start-drill');
+
+      if (wrongs.length === 0) {
+        list.innerHTML = '<div style="text-align:center; font-weight:800; color:#15803d; padding:8px;">🌟 Motor Kusursuz! Yarış boyunca hiç hata yapılmadı!</div>';
+        drillBtn.style.display = 'none';
+      } else {
+        drillBtn.style.display = 'block';
+        drillBtn.textContent = `🔄 Yanlışlarımla Rövanş Antrenmanı (${wrongs.length} Soru)`;
+        wrongs.forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'review-item';
+          row.innerHTML = `
+            <div class="review-top">
+              <div style="display:flex; align-items:center; gap:8px; font-weight:800; font-size:0.84rem;">
+                ${item.arabic ? `<span class="review-arabic">${item.arabic}</span>` : ''}
+                <span>${item.prompt.replace(/<[^>]+>/g, '')}</span>
+              </div>
+              <span class="review-ans">✅ ${item.opts[item.ans]}</span>
+            </div>
+            <div class="review-rule">💡 Kural: ${item.rule}</div>
+          `;
+          list.appendChild(row);
+        });
+      }
+
+      document.getElementById('end-modal').classList.remove('hidden');
+    }
+
+    /* Süresiz Yanlışlarımla Rövanş Antrenmanı */
+    const drill = { queue: [], cur: null, locked: false };
+    function startDrill() {
+      drill.queue = shuffle(Array.from(state.wrongLog.values()));
+      if (!drill.queue.length) return;
+      document.getElementById('end-modal').classList.add('hidden');
+      document.getElementById('drill-active').style.display = 'block';
+      document.getElementById('drill-done').style.display = 'none';
+      document.getElementById('drill-modal').classList.remove('hidden');
+      nextDrillQ();
+    }
+
+    function nextDrillQ() {
+      if (drill.queue.length === 0) {
+        document.getElementById('drill-active').style.display = 'none';
+        document.getElementById('drill-done').style.display = 'block';
+        SoundFX.fanfare(); launchConfetti(110);
+        return;
+      }
+      drill.locked = false;
+      const raw = drill.queue[0];
+      const indexed = raw.opts.map((label, idx) => ({ label, ok: idx === raw.ans }));
+      const sh = shuffle(indexed);
+      drill.cur = { raw, opts: sh.map(x => x.label), correctIdx: sh.findIndex(x => x.ok) };
+
+      document.getElementById('drill-remain').textContent = `Kalan Soru: ${drill.queue.length}`;
+      document.getElementById('drill-prompt').innerHTML = raw.prompt;
+      const ar = document.getElementById('drill-arabic');
+      ar.style.display = raw.arabic ? 'block' : 'none';
+      ar.textContent = raw.arabic || '';
+
+      document.getElementById('drill-fb').style.display = 'none';
+      document.getElementById('btn-drill-next').style.display = 'none';
+      document.querySelectorAll('#drill-opts .drill-btn').forEach((b, i) => {
+        b.className = 'drill-btn' + (raw.arOpts ? ' drill-arabic' : '');
+        b.textContent = drill.cur.opts[i];
+      });
+    }
+
+    function answerDrill(idx) {
+      if (drill.locked || !drill.cur) return;
+      drill.locked = true;
+      const btns = document.querySelectorAll('#drill-opts .drill-btn');
+      btns.forEach(b => b.classList.add('locked'));
+      const fb = document.getElementById('drill-fb');
+
+      if (idx === drill.cur.correctIdx) {
+        btns[idx].classList.add('correct');
+        SoundFX.gearUp(4, false);
+        fb.style.background = '#dcfce7'; fb.style.color = '#166534';
+        fb.innerHTML = `✅ Harika! Doğru bildin.<br><small>💡 Kural: ${drill.cur.raw.rule}</small>`;
+        drill.queue.shift();
+      } else {
+        btns[idx].classList.add('wrong');
+        btns[drill.cur.correctIdx].classList.add('correct');
+        SoundFX.overheat();
+        fb.style.background = '#fef2f2'; fb.style.color = '#991b1b';
+        fb.innerHTML = `❌ Doğru cevap: <b>${drill.cur.raw.opts[drill.cur.raw.ans]}</b> (Birazdan tekrar soracağız!)<br><small>💡 Kural: ${drill.cur.raw.rule}</small>`;
+        drill.queue.push(drill.queue.shift());
+      }
+      fb.style.display = 'block';
+      document.getElementById('btn-drill-next').style.display = 'block';
+    }
+
+    /* =========================================================
+       7. KUPA VİTRİNİ, KONFETİ VE OLAY DİNLEYİCİLERİ
+       ========================================================= */
+    function renderTrophies() {
+      document.getElementById('cup-bronze').classList.toggle('unlocked', Boolean(profile.bronze));
+      document.getElementById('cup-silver').classList.toggle('unlocked', Boolean(profile.silver));
+      document.getElementById('cup-gold').classList.toggle('unlocked', Boolean(profile.gold));
+      document.getElementById('stat-wins').textContent = profile.wins || 0;
+      document.getElementById('stat-best-combo').textContent = profile.bestCombo || 0;
+    }
+
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confArr = [], confRaf = null;
+    function launchConfetti(cnt = 130) {
+      confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight;
+      const cols = ['#facc15', '#38bdf8', '#22c55e', '#f97316', '#ef4444', '#ffffff'];
+      confArr = Array.from({ length: cnt }, () => ({
+        x: Math.random() * confettiCanvas.width, y: Math.random() * -confettiCanvas.height * 0.4,
+        w: 8 + Math.random() * 8, h: 5 + Math.random() * 6,
+        color: cols[Math.floor(Math.random() * cols.length)],
+        vx: (Math.random() - 0.5) * 4.5, vy: 2.8 + Math.random() * 4.5,
+        rot: Math.random() * 6, vRot: (Math.random() - 0.5) * 0.2
+      }));
+      function loop() {
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        let act = false;
+        for (const p of confArr) {
+          p.x += p.vx; p.y += p.vy; p.rot += p.vRot;
+          if (p.y < confettiCanvas.height + 20) act = true;
+          cCtx.save(); cCtx.translate(p.x, p.y); cCtx.rotate(p.rot);
+          cCtx.fillStyle = p.color; cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          cCtx.restore();
+        }
+        if (act) confRaf = requestAnimationFrame(loop);
+        else cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+      if (confRaf) cancelAnimationFrame(confRaf);
+      loop();
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    // Multi-Touch pointerdown ile 2 kişi aynı anda çakışmadan basabilir!
+    document.querySelectorAll('.opt-btn').forEach(btn => {
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        handleAnswer(btn.dataset.racer, parseInt(btn.dataset.idx, 10));
+      });
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (!state.running || state.paused) return;
+      if (e.key === '1') handleAnswer('p1', 0);
+      else if (e.key === '2') handleAnswer('p1', 1);
+      else if (e.key === '3') handleAnswer('p1', 2);
+      else if (state.mode === '2p' && e.key === '8') handleAnswer('p2', 0);
+      else if (state.mode === '2p' && e.key === '9') handleAnswer('p2', 1);
+      else if (state.mode === '2p' && e.key === '0') handleAnswer('p2', 2);
+    });
+
+    // Mod Seçimi (1P vs 2P)
+    document.querySelectorAll('#mode-group .mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#mode-group .mode-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.mode = btn.dataset.mode;
+        const is1P = state.mode === '1p';
+        document.getElementById('box-ai-diff').style.display = is1P ? 'block' : 'none';
+        document.getElementById('trophy-bar').style.display = is1P ? 'flex' : 'none';
+        document.getElementById('box-2p-opts').style.display = is1P ? 'none' : 'block';
+      });
+    });
+
+    document.querySelectorAll('#diff-group .diff-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#diff-group .diff-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.difficulty = btn.dataset.diff;
+      });
+    });
+
+    document.querySelectorAll('#dist-group .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#dist-group .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.targetDist = parseInt(btn.dataset.dist, 10);
+      });
+    });
+
+    document.getElementById('btn-select-all').addEventListener('click', () => {
+      const cbs = document.querySelectorAll('.topic-cb');
+      const all = Array.from(cbs).every(cb => cb.checked);
+      cbs.forEach(cb => cb.checked = !all);
+    });
+
+    document.getElementById('btn-start-race').addEventListener('click', startRace);
+    document.getElementById('btn-race-again').addEventListener('click', startRace);
+    document.getElementById('btn-go-menu').addEventListener('click', () => {
+      document.getElementById('end-modal').classList.add('hidden');
+      document.getElementById('setup-modal').classList.remove('hidden');
+    });
+
+    function openGuide() {
+      state.paused = true;
+      document.getElementById('guide-modal').classList.remove('hidden');
+    }
+    document.getElementById('btn-guide-hud').addEventListener('click', openGuide);
+    document.getElementById('btn-guide-start').addEventListener('click', openGuide);
+    document.getElementById('btn-close-guide').addEventListener('click', () => {
+      document.getElementById('guide-modal').classList.add('hidden');
+      state.paused = false;
+    });
+
+    document.getElementById('btn-sound').addEventListener('click', () => {
+      const on = SoundFX.toggle();
+      document.getElementById('btn-sound').textContent = on ? '🔊' : '🔇';
+    });
+
+    document.getElementById('btn-fullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    });
+
+    document.getElementById('btn-menu').addEventListener('click', () => {
+      state.running = false;
+      clearCooldowns();
+      document.getElementById('setup-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-start-drill').addEventListener('click', startDrill);
+    document.querySelectorAll('#drill-opts .drill-btn').forEach(b => {
+      b.addEventListener('click', () => answerDrill(parseInt(b.dataset.idx, 10)));
+    });
+    document.getElementById('btn-drill-next').addEventListener('click', nextDrillQ);
+    document.getElementById('btn-drill-close').addEventListener('click', () => {
+      document.getElementById('drill-modal').classList.add('hidden');
+      document.getElementById('start-modal') ? null : null;
+      document.getElementById('setup-modal').classList.remove('hidden');
+    });
+
+    window.onload = function () {
+      resizeCanvas();
+      renderTrophies();
+      requestAnimationFrame(gameLoop);
+    };
+  </script>
+</body>
+</html>
+<!-- TÜBİTAK 2204-B Portal Araştırma Veri Köprüsü -->
+<script>
+(function(){
+  if (window.__kuran5BridgeInstalled) return;
+  window.__kuran5BridgeInstalled = true;
+  function send(ev, extra) {
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage(Object.assign({ type: 'kuran5_telemetry', event: ev }, extra || {}), '*');
+      }
+    } catch(e) {}
+  }
+  try {
+    var origPlay = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function() {
+      send('audio_play');
+      return origPlay.apply(this, arguments);
+    };
+  } catch(e) {}
+  document.addEventListener('click', function(e) {
+    try {
+      var el = e.target && e.target.closest ? e.target.closest('button, [role="button"], .card, .word, .ayah, .letter, .tile, .cell, .option, .choice, .ans-btn, .drill-btn') : null;
+      if (!el) return;
+      send('interaction');
+      var txt = (el.innerText || el.getAttribute('aria-label') || '').toLowerCase();
+      if (txt.indexOf('tamir') !== -1 || txt.indexOf('düzelt') !== -1 || txt.indexOf('tekrar dene') !== -1) {
+        send('tamir');
+      }
+    } catch(err) {}
+  }, true);
+})();
+</script>

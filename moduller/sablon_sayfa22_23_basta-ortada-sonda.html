@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow">
+  <title>Kur'an Harflerinin Yazılışı — 5. Sınıf Sayfa 22–23</title>
+  <link rel="stylesheet" href="../fonts/kuran-font.css" />
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #f0f9ff 0%, #fefce8 55%, #ecfdf5 100%);
+      --card-bg: #ffffff;
+      --primary: #0d9488;
+      --accent: #f59e0b;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --ar-font: 'Scheherazade New', 'Amiri', 'Traditional Arabic', serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      margin: 0;
+      padding: 18px 14px 56px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 1000px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ÜST BAR */
+    .top-bar {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 16px 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      border: 2px solid #e0f2fe;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: linear-gradient(135deg, #14b8a6, #0284c7);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 24px; box-shadow: 0 4px 12px rgba(20, 184, 166, 0.3);
+    }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 800; color: #0f172a; }
+    .brand p { margin: 2px 0 0; font-size: 12.5px; color: var(--text-muted); font-weight: 600; }
+    .mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .btn {
+      border: none; border-radius: 12px; padding: 9px 14px; font-size: 13px;
+      font-weight: 700; cursor: pointer; display: inline-flex; align-items: center;
+      gap: 6px; transition: transform 0.12s, background 0.15s;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary { background: #0d9488; color: #fff; box-shadow: 0 4px 10px rgba(13, 148, 136, 0.25); }
+    .btn-primary:hover { background: #0f766e; }
+    .btn-quiz { background: #f59e0b; color: #fff; box-shadow: 0 4px 10px rgba(245, 158, 11, 0.25); }
+    .btn-quiz:hover { background: #d97706; }
+    .btn-soft { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+    .btn-soft:hover { background: #e2e8f0; }
+    .btn-danger { background: #ef4444; color: #fff; }
+    .btn-repair { background: #fff1f2; color: #be123c; border: 1.5px solid #fda4af; }
+    .btn-repair:hover { background: #ffe4e6; }
+    .err-count-dot {
+      background: #e11d48; color: #fff; font-size: 11px; font-weight: 800;
+      padding: 1px 6px; border-radius: 999px; min-width: 20px; text-align: center;
+    }
+    .err-count-dot.zero { background: #10b981; }
+
+    /* BÖLÜM AYIRAÇLARI */
+    .section-divider {
+      margin: 18px 0 4px; display: flex; align-items: center; gap: 14px;
+    }
+    .section-divider::before, .section-divider::after {
+      content: ''; flex: 1; height: 3px; border-radius: 99px;
+      background: linear-gradient(90deg, transparent, #cbd5e1, transparent);
+    }
+    .divider-pill {
+      background: linear-gradient(135deg, #0d9488, #0284c7);
+      color: #fff; font-size: 13px; font-weight: 800; padding: 6px 16px;
+      border-radius: 999px; letter-spacing: 0.4px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25); white-space: nowrap;
+    }
+    .divider-pill.repair-pill {
+      background: linear-gradient(135deg, #e11d48, #f59e0b);
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+    }
+
+    /* İLERLEME ÇUBUĞU */
+    .progress-card {
+      background: #ffffff; border-radius: 18px; padding: 12px 18px;
+      border: 2px solid #dcfce7; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .prog-info { font-size: 13.5px; font-weight: 700; color: #0f766e; }
+    .prog-track { flex: 1; min-width: 200px; height: 14px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #14b8a6, #f59e0b); border-radius: 999px; transition: width 0.35s ease; }
+
+    /* BÖLÜM 1: KONU ANLATIMI & ÖZEL KURALLAR */
+    .rules-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    }
+    @media (max-width: 820px) { .rules-grid { grid-template-columns: 1fr; } }
+    .info-card {
+      background: #ffffff; border: 2px solid #e2e8f0; border-left: 6px solid #0d9488;
+      border-radius: 16px; padding: 14px 16px; font-size: 13px; color: #334155;
+      line-height: 1.55; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .info-card.ic-rose { border-color: #fecdd3; border-left-color: #e11d48; background: #fffafa; }
+    .info-card.ic-blue { border-color: #dbeafe; border-left-color: #2563eb; }
+    .info-card.ic-amber { border-color: #fde68a; border-left-color: #f59e0b; }
+    .info-card-title { font-weight: 800; font-size: 13.5px; color: #0f172a; margin-bottom: 6px; }
+    .ar-big {
+      font-family: var(--ar-font); font-size: 28px; font-weight: 700;
+      color: #0f172a; direction: rtl; display: inline-block; line-height: 1.25;
+    }
+    .ar-red { color: #dc2626; }
+
+    /* İNTERAKTİF HARF SEÇİCİ & DETAY SAHNESİ */
+    .explorer-box {
+      background: #ffffff; border-radius: 24px; padding: 18px;
+      border: 2px solid #ccfbf1; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .filter-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .f-pill {
+      border: 1.5px solid #cbd5e1; background: #f8fafc; color: #334155;
+      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .f-pill.active { background: #0d9488; color: #fff; border-color: #0d9488; }
+
+    .mini-alphabet {
+      display: grid; grid-template-columns: repeat(14, 1fr); direction: rtl; gap: 7px;
+    }
+    @media (max-width: 780px) { .mini-alphabet { grid-template-columns: repeat(7, 1fr); } }
+    .alpha-btn {
+      position: relative; background: #f8fafc; border: 2px solid #e2e8f0;
+      border-bottom: 4px solid #cbd5e1; border-radius: 14px;
+      padding: 6px 4px; cursor: pointer; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; transition: 0.14s;
+    }
+    .alpha-btn:hover { transform: translateY(-2px); border-color: #14b8a6; background: #f0fdfa; }
+    .alpha-btn.non-join { background: #fff1f2; border-color: #fda4af; border-bottom-color: #e11d48; }
+    .alpha-btn.selected {
+      background: #fffbeb !important; border-color: #f59e0b !important;
+      border-bottom-color: #d97706 !important; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+    }
+    .alpha-btn .ar-ch { font-family: var(--ar-font); font-size: 28px; line-height: 1.1; color: #0f172a; }
+    .alpha-btn .seen-dot {
+      position: absolute; top: 3px; left: 4px; font-size: 10px; opacity: 0;
+    }
+    .alpha-btn.seen .seen-dot { opacity: 1; }
+
+    /* DETAY KARTI (4 KONUM + ÖRNEK KELİMELER) */
+    .detail-stage {
+      background: linear-gradient(135deg, #f8fafc, #f0fdfa);
+      border: 2px solid #99f6e4; border-radius: 20px; padding: 16px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .detail-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .join-tag {
+      font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px;
+    }
+    .join-tag.yes { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .join-tag.no { background: #ffe4e6; color: #be123c; border: 1px solid #fda4af; }
+
+    .forms-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); direction: rtl; gap: 12px;
+    }
+    @media (max-width: 680px) { .forms-grid { grid-template-columns: repeat(2, 1fr); } }
+    .form-card {
+      background: #ffffff; border: 2px solid #e2e8f0; border-bottom: 4px solid #cbd5e1;
+      border-radius: 18px; padding: 12px 10px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .form-label {
+      font-size: 11.5px; font-weight: 800; color: #0f766e; background: #f0fdfa;
+      padding: 3px 10px; border-radius: 999px; direction: ltr;
+    }
+    .form-glyph {
+      font-family: var(--ar-font); font-size: 48px; line-height: 1.15; color: #0f172a;
+    }
+    .form-word {
+      font-family: var(--ar-font); font-size: 36px; line-height: 1.25;
+      background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 12px;
+      padding: 4px 14px; width: 100%;
+    }
+    .hl-char { color: #dc2626; font-weight: 700; }
+    .detail-tip {
+      background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 12px;
+      padding: 9px 14px; font-size: 13px; font-weight: 600; color: #92400e;
+    }
+
+    /* BÖLÜM 2: OYUN ALANI */
+    .game-arena {
+      background: #ffffff; border-radius: 24px; padding: 20px;
+      border: 2px solid #bae6fd; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .arena-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; border-bottom: 2px dashed #e2e8f0; padding-bottom: 14px;
+    }
+    .arena-title h2 { margin: 0; font-size: 19px; font-weight: 800; color: #0f172a; }
+    .arena-title p { margin: 3px 0 0; font-size: 13px; color: var(--text-muted); font-weight: 600; }
+    .badges-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .badge-chip {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800;
+      padding: 5px 11px; border-radius: 999px; background: #f1f5f9; color: #94a3b8;
+      border: 1.5px solid #e2e8f0; transition: 0.25s;
+    }
+    .badge-chip.earned { background: #fef3c7; color: #b45309; border-color: #f59e0b; }
+    .badge-chip.master.earned { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; border-color: #c2410c; }
+
+    .game-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 680px) { .game-tabs { grid-template-columns: 1fr; } }
+    .game-tab {
+      background: #f8fafc; border: 2px solid #e2e8f0; border-bottom: 4px solid #cbd5e1;
+      border-radius: 16px; padding: 12px 14px; text-align: left; cursor: pointer;
+      transition: 0.15s; display: flex; align-items: center; gap: 10px;
+    }
+    .game-tab:hover { border-color: #38bdf8; background: #f0f9ff; }
+    .game-tab.active {
+      background: linear-gradient(135deg, #ecfeff, #f0f9ff);
+      border-color: #0284c7; border-bottom-color: #0369a1;
+    }
+    .game-tab-icon { font-size: 26px; line-height: 1; }
+    .game-tab-info strong { display: block; font-size: 14px; color: #0f172a; }
+    .game-tab-info span { display: block; font-size: 11.5px; color: #64748b; font-weight: 600; margin-top: 2px; }
+
+    .game-panel {
+      display: none; background: #f8fafc; border: 2px solid #e2e8f0;
+      border-radius: 20px; padding: 18px; flex-direction: column; gap: 14px;
+    }
+    .game-panel.active { display: flex; }
+    .game-status-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; background: #ffffff; padding: 10px 16px; border-radius: 14px;
+      border: 1.5px solid #e2e8f0; font-size: 13.5px; font-weight: 800; color: #334155;
+    }
+    .stat-pill { background: #f1f5f9; padding: 4px 10px; border-radius: 10px; color: #0f766e; }
+
+    .stage-center { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .big-prompt-card {
+      min-width: 190px; padding: 16px 28px; background: #ffffff;
+      border: 3px solid #0ea5e9; border-bottom: 6px solid #0284c7; border-radius: 24px;
+      text-align: center; box-shadow: 0 10px 22px rgba(2, 132, 199, 0.12);
+      transition: 0.2s;
+    }
+    .big-prompt-card .ar-show {
+      font-family: var(--ar-font); font-size: 62px; line-height: 1.15; color: #0f172a; direction: rtl;
+    }
+    .big-prompt-card.ok { background: #ecfdf5; border-color: #10b981; border-bottom-color: #059669; }
+    .big-prompt-card.err { background: #fef2f2; border-color: #ef4444; border-bottom-color: #dc2626; animation: shake 0.35s; }
+
+    .opt-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; max-width: 620px; }
+    .opt-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%; max-width: 520px; }
+    .opt-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); direction: rtl; gap: 10px; width: 100%; max-width: 680px; }
+    @media (max-width: 560px) {
+      .opt-grid-3 { grid-template-columns: 1fr; }
+      .opt-grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    .opt-btn {
+      background: #ffffff; border: 2px solid #cbd5e1; border-bottom: 5px solid #94a3b8;
+      border-radius: 16px; padding: 14px 12px; font-size: 14.5px; font-weight: 800;
+      color: #1e293b; cursor: pointer; transition: 0.14s;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    }
+    .opt-btn:hover { transform: translateY(-2px); border-color: #0ea5e9; background: #f0f9ff; }
+    .opt-btn.ok { background: #ecfdf5 !important; border-color: #10b981 !important; border-bottom-color: #059669 !important; color: #065f46; }
+    .opt-btn.err { background: #fef2f2 !important; border-color: #ef4444 !important; animation: shake 0.35s; }
+    .opt-btn .ar-opt { font-family: var(--ar-font); font-size: 40px; line-height: 1.2; }
+
+    .game-feedback { min-height: 26px; text-align: center; font-size: 14.5px; font-weight: 800; color: #334155; }
+    .game-feedback.good { color: #059669; }
+    .game-feedback.bad { color: #dc2626; }
+
+    .result-card {
+      background: #ffffff; border: 2px solid #a7f3d0; border-radius: 20px;
+      padding: 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    .result-card h3 { margin: 0; font-size: 20px; color: #065f46; }
+
+    /* BÖLÜM 3: TAMİR İSTASYONU */
+    .repair-arena {
+      background: #ffffff; border-radius: 24px; padding: 20px;
+      border: 2px solid #fecdd3; box-shadow: 0 10px 28px rgba(225, 29, 72, 0.06);
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .repair-summary {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; background: #fff1f2; border: 1.5px solid #fecdd3; border-radius: 16px; padding: 12px 16px;
+    }
+    .repair-summary.clean { background: #ecfdf5; border-color: #a7f3d0; }
+    .mistake-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; }
+    .mistake-card {
+      background: #fff; border: 2px solid #fda4af; border-bottom: 4px solid #e11d48;
+      border-radius: 18px; padding: 12px; display: flex; flex-direction: column;
+      align-items: center; gap: 6px; text-align: center; position: relative;
+    }
+    .mistake-count {
+      position: absolute; top: 8px; right: 8px; background: #ffe4e6; color: #be123c;
+      font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+    }
+    .mistake-forms {
+      font-family: var(--ar-font); font-size: 26px; direction: rtl; color: #0f172a;
+      background: #f8fafc; padding: 4px 10px; border-radius: 10px; width: 100%;
+    }
+    .mistake-tip { font-size: 11.5px; color: #475569; line-height: 1.35; }
+    .repair-stage {
+      background: #f8fafc; border: 2px solid #fda4af; border-radius: 20px;
+      padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 14px;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- ÜST BAR -->
+  <div class="top-bar">
+    <div class="brand">
+      <div class="brand-icon">✍️</div>
+      <div>
+        <h1>1. Tema • Sayfa 22–23: Harfleri Yazma (Başta, Ortada, Sonda)</h1>
+        <p>5. Sınıf Kur'an-ı Kerim • 1. Konu Anlatımı • 2. Oyunlar • 3. Tamir İstasyonu</p>
+      </div>
+    </div>
+    <div class="mode-tabs">
+      <button class="btn btn-soft" style="background:#ccfbf1;color:#0f766e;border-color:#5eead4;" onclick="document.getElementById('konuAlani').scrollIntoView()">📘 1. Konu</button>
+      <button class="btn btn-soft" style="background:#e0f2fe;color:#0369a1;border-color:#7dd3fc;" onclick="document.getElementById('oyunAlani').scrollIntoView()">🎮 2. Oyunlar</button>
+      <button class="btn btn-repair" onclick="document.getElementById('tamirAlani').scrollIntoView()">🛠️ 3. Tamir <span class="err-count-dot zero" id="topErrCount">0</span></button>
+    </div>
+  </div>
+
+  <!-- BÖLÜM 1: KONU ANLATIMI -->
+  <div class="progress-card" id="konuAlani">
+    <div class="prog-info" id="progText">⭐ 28 harften 1 tanesinin yazılışını inceledin! (%4)</div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <button class="btn btn-soft" style="padding:5px 10px;font-size:11.5px;" onclick="resetSeen()">🔄 Sıfırla</button>
+  </div>
+
+  <!-- ÖZEL KURALLAR (SAYFA 22) -->
+  <div class="rules-grid">
+    <div class="info-card ic-rose">
+      <div class="info-card-title">🚫 Kendinden Sonra Birleşmeyen 6 Harf</div>
+      <div class="ar-big ar-red">ا &nbsp; د &nbsp; ذ &nbsp; ر &nbsp; ز &nbsp; و</div><br/>
+      Bu 6 harf <strong>kendinden önceki</strong> harfle birleşebilir, fakat <strong>kendinden sonraki</strong> harfle asla birleşmez!
+    </div>
+    <div class="info-card ic-blue">
+      <div class="info-card-title">✨ Hemze (Harekeli Elif)</div>
+      Harekeli Elif hemze olarak adlandırılır ve şu şekillerde yazılabilir:<br/>
+      <span class="ar-big" style="font-size:24px;">ء &nbsp; ا &nbsp; أ &nbsp; إ &nbsp; ؤ &nbsp; ئ</span><br/>
+      <small>Örnek: <span style="font-family:var(--ar-font);font-size:20px;">شَيْء • رَأَى • يُؤَيِّدُ • قَائِمٌ</span></small>
+    </div>
+    <div class="info-card ic-amber">
+      <div class="info-card-title">🔵 Yuvarlak Te (ة / ـة)</div>
+      Bazı kelimelerin sonunda yer alan yuvarlak te harfi; önceki harfe birleşirse <strong style="font-family:var(--ar-font);font-size:22px;">ـة</strong>, birleşmezse <strong style="font-family:var(--ar-font);font-size:22px;">ة</strong> şeklinde yazılır.<br/>
+      <small>Örnek: <span style="font-family:var(--ar-font);font-size:20px;">كَلِمَة • حَيٰوة</span></small>
+    </div>
+  </div>
+
+  <!-- İNTERAKTİF HARF YAZILIŞ KEŞİF ALANI -->
+  <div class="explorer-box">
+    <div class="filter-row">
+      <strong style="font-size:15px;color:#0f172a;">🔎 Bir Harf Seç ve Başta–Ortada–Sonda Yazılışını İncele</strong>
+      <div class="filter-pills">
+        <button class="f-pill active" id="fAll" onclick="setFilter('all')">Tümü (28)</button>
+        <button class="f-pill" id="fNonJoin" onclick="setFilter('nonJoin')">🚫 Birleşmeyenler (6)</button>
+        <button class="f-pill" id="fJoin" onclick="setFilter('join')">🔗 Birleşenler (22)</button>
+      </div>
+    </div>
+
+    <div class="mini-alphabet" id="miniAlphabet"></div>
+
+    <div class="detail-stage" id="detailStage"></div>
+  </div>
+
+  <!-- BÖLÜM 2: OYUN VE PEKİŞTİRME ALANI -->
+  <div class="section-divider" id="oyunAlani">
+    <span class="divider-pill">🎮 2. BÖLÜM • YAZILIŞ OYUNLARI VE PEKİŞTİRME</span>
+  </div>
+
+  <div class="game-arena">
+    <div class="arena-header">
+      <div class="arena-title">
+        <h2>🏆 Yazılış Ustası Oyunları</h2>
+        <p>Harflerin başta–ortada–sonda hallerini ve birleşme kuralını oyunlarla pekiştir!</p>
+      </div>
+      <div class="badges-bar">
+        <span class="badge-chip" id="badge1">📍 Konum Rozeti</span>
+        <span class="badge-chip" id="badge2">🔗 Köprü Rozeti</span>
+        <span class="badge-chip" id="badge3">🕵️ Dedektif Rozeti</span>
+        <span class="badge-chip master" id="badgeMaster">👑 Sayfa 22–23 Ustası</span>
+      </div>
+    </div>
+
+    <div class="game-tabs">
+      <button class="game-tab active" id="tabBtn1" onclick="switchGameTab(1)">
+        <span class="game-tab-icon">📍</span>
+        <span class="game-tab-info">
+          <strong>1. Konum Bul</strong>
+          <span>Bu harf başta mı, ortada mı, sonda mı?</span>
+        </span>
+      </button>
+      <button class="game-tab" id="tabBtn2" onclick="switchGameTab(2)">
+        <span class="game-tab-icon">🔗</span>
+        <span class="game-tab-info">
+          <strong>2. Birleşme Köprüsü</strong>
+          <span>Kendinden sonraki harfe birleşir mi?</span>
+        </span>
+      </button>
+      <button class="game-tab" id="tabBtn3" onclick="switchGameTab(3)">
+        <span class="game-tab-icon">🕵️</span>
+        <span class="game-tab-info">
+          <strong>3. Kelime Dedektifi</strong>
+          <span>Harfin doğru yazıldığı kelimeyi yakala!</span>
+        </span>
+      </button>
+    </div>
+
+    <!-- OYUN 1 -->
+    <div class="game-panel active" id="gamePanel1">
+      <div class="game-status-bar">
+        <span id="g1Progress">Soru: 1 / 12</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span class="stat-pill" id="g1Score">Doğru: 0</span>
+          <span class="stat-pill" id="g1Streak">🔥 Seri: 0</span>
+          <button class="btn btn-soft" style="padding:5px 10px;font-size:12px;" onclick="startGame1()">🔄 Yeni Tur</button>
+        </div>
+      </div>
+      <div id="g1Body"></div>
+    </div>
+
+    <!-- OYUN 2 -->
+    <div class="game-panel" id="gamePanel2">
+      <div class="game-status-bar">
+        <span id="g2Progress">Soru: 1 / 12</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span class="stat-pill" id="g2Score">Doğru: 0</span>
+          <span class="stat-pill" id="g2Streak">🔥 Seri: 0</span>
+          <button class="btn btn-soft" style="padding:5px 10px;font-size:12px;" onclick="startGame2()">🔄 Yeni Tur</button>
+        </div>
+      </div>
+      <div id="g2Body"></div>
+    </div>
+
+    <!-- OYUN 3 -->
+    <div class="game-panel" id="gamePanel3">
+      <div class="game-status-bar">
+        <span id="g3Progress">Soru: 1 / 10</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span class="stat-pill" id="g3Score">Doğru: 0</span>
+          <span class="stat-pill" id="g3Streak">🔥 Seri: 0</span>
+          <button class="btn btn-soft" style="padding:5px 10px;font-size:12px;" onclick="startGame3()">🔄 Yeni Tur</button>
+        </div>
+      </div>
+      <div id="g3Body"></div>
+    </div>
+  </div>
+
+  <!-- BÖLÜM 3: HATA DÜZELTME / TAMİR İSTASYONU -->
+  <div class="section-divider" id="tamirAlani">
+    <span class="divider-pill repair-pill">🛠️ 3. BÖLÜM • SANA ÖZEL TAMİR İSTASYONU</span>
+  </div>
+
+  <div class="repair-arena">
+    <div class="arena-header" style="border-bottom-color:#fecdd3;">
+      <div class="arena-title">
+        <h2>🔧 Hata Kumbarası ve Bireysel Tekrar Alanı</h2>
+        <p>Oyunlarda takıldığın harfler burada birikir. 2 aşamalı tamir görevini geçerek hatalarını temizle!</p>
+      </div>
+      <div class="badges-bar">
+        <span class="badge-chip" id="badgeRepair">🛠️ Tamir Ustası (<span id="repairedTotal">0</span>)</span>
+        <button class="btn btn-soft" style="padding:6px 11px;font-size:12px;" onclick="clearMistakes()">🧹 Kumbarayı Temizle</button>
+      </div>
+    </div>
+
+    <div id="repairBody"></div>
+  </div>
+</div>
+
+<script>
+  const LETTERS = [{"ar": "ا", "name": "Elif", "nonJoin": true, "init": "ا", "med": "ـا", "fin": "ـا", "wInit": "أسر", "wMed": "ساد", "wFin": "خطأ", "iInit": 0, "iMed": 1, "iFin": 2, "tip": "Kendinden sonraki harfle birleşmez. Harekeli olduğunda hemze adını alır."}, {"ar": "ب", "name": "Be", "nonJoin": false, "init": "بـ", "med": "ـبـ", "fin": "ـب", "wInit": "بصر", "wMed": "صبر", "wFin": "قلب", "iInit": 0, "iMed": 1, "iFin": 2, "tip": "Tek noktası alttadır; başta ve ortada sadece diş ve alt nokta görünür."}, {"ar": "ت", "name": "Te", "nonJoin": false, "init": "تـ", "med": "ـتـ", "fin": "ـت", "wInit": "ترك", "wMed": "قتل", "wFin": "ثبت", "iInit": 0, "iMed": 1, "iFin": 2, "tip": "Üstte iki noktası vardır; kelime sonunda kapalı (ة / ـة) de olabilir."}, {"ar": "ث", "name": "Se", "nonJoin": false, "init": "ثـ", "med": "ـثـ", "fin": "ـث", "wInit": "ثمن", "wMed": "مثل", "wFin": "بعث", "iInit": 0, "iMed": 1, "iFin": 2, "tip": "Üstte üç noktası vardır; peltek okunur ve her iki yandan birleşir."}, {"ar": "ج", "name": "Cim", "nonJoin": false, "init": "جـ", "med": "ـجـ", "fin": "ـج", "wInit": "جلس", "wMed": "فجر", "wFin": "فلج", "iInit": 0, "iMed": 1, "iFin": 2, "tip": "Noktası alttadır; başta ve ortada kuyruk kısmı düşer."}, {"ar": "ح", "name": "Ha", "nonJoin": false, "init": "حـ", "med": "ـحـ", "fin": "ـح", "wInit": "حطم", "wMed": "ضحك", "wFin": "صلح", "iInit": 0, "iMed": 1, "iFin": 2, "tip": "Noktasızdır; başta ve ortada sadece üst baş kısmı yazılır."}, {"ar": "خ", "name": "Hı", "nonJoin": false, "init": "خـ", "med": "ـخـ", "fin": "ـخ", "wInit": "خرج", "wMed": "نخل", "wFin": "رسخ", "iInit": 0, "iMed": 1, "iFin": 2, "tip": "Üstte tek noktası vardır; başta ve ortada gövdesi kısalır."}, {"ar": "د", "name": "Dal", "nonJoin": true, "init": "د", "med": "ـد", "fin": "ـد", "wInit": "دخل", "wMed": "قدم", "wFin": "سجد", "iInit": 0, "iMed": 1, "iFin": 2, "tip": "Kendinden sonraki harfle birleşmez, sadece önceki harfe tutunur."}, {"ar": "ذ", "name": "Zel", "nonJoin": true, "init": "ذ", "med": "ـذ", "fin": "ـذ", "wInit": "ذهب", "wMed": "نذر", "wFin": "أخذ", "iInit": 0, "iMed": 1, "iFin": 2, "tip": "Kendinden sonraki harfle birleşmez; üstünde tek nokta vardır."}, {"ar": "ر", "name": "Ra", "nonJoin": true, "init": "ر", "med": "ـر", "fin": "ـر", "wInit": "رفع", "wMed": "غرق", "wFin": "عصر", "iInit": 0, "iMed": 1, "iFin": 2, "tip": "Kendinden sonraki harfle birleşmez; satırın altına doğru kavis yapar."}, {"ar": "ز", "name": "Ze", "nonJoin": true, "init": "ز", "med": "ـز", "fin": "ـز", "wInit": "زيد", "wMed": "نزل", "wFin": "كنز", "iInit": 0, "iMed": 1, "iFin": 2, "tip": "Kendinden sonraki harfle birleşmez; Ra harfinin noktalı halidir."}, {"ar": "س", "name": "Sin", "nonJoin": false, "init": "سـ", "med": "ـسـ", "fin": "ـس", "wInit": "سجد", "wMed": "غسق", "wFin": "شمس", "iInit": 0, "iMed": 1, "iFin": 2, "tip": "Üç dişlidir ve noktasızdır; sonda çanak kısmı geri gelir."}, {"ar": "ش", "name": "Şın", "nonJoin": false, "init": "شـ", "med": "ـشـ", "fin": "ـش", "wInit": "شرب", "wMed": "رشد", "wFin": "فش", "iInit": 0, "iMed": 1, "iFin": 1, "tip": "Üç dişli ve üstte üç noktalıdır; her iki yandan birleşir."}, {"ar": "ص", "name": "Sad", "nonJoin": false, "init": "صـ", "med": "ـصـ", "fin": "ـص", "wInit": "صبر", "wMed": "فصل", "wFin": "قصص", "iInit": 0, "iMed": 1, "iFin": 2, "tip": "Noktasızdır; başta ve ortada yuvarlak başı ve küçük dişi kalır."}, {"ar": "ض", "name": "Dad", "nonJoin": false, "init": "ضـ", "med": "ـضـ", "fin": "ـض", "wInit": "ضرب", "wMed": "غضب", "wFin": "بغض", "iInit": 0, "iMed": 1, "iFin": 2, "tip": "Sad harfinin üstte tek noktalı halidir; her iki yandan birleşir."}, {"ar": "ط", "name": "Tı", "nonJoin": false, "init": "طـ", "med": "ـطـ", "fin": "ـط", "wInit": "طلح", "wMed": "بطن", "wFin": "ربط", "iInit": 0, "iMed": 1, "iFin": 2, "tip": "Başta, ortada ve sonda şekli neredeyse hiç değişmez."}, {"ar": "ظ", "name": "Zı", "nonJoin": false, "init": "ظـ", "med": "ـظـ", "fin": "ـظ", "wInit": "ظهر", "wMed": "نظر", "wFin": "حفظ", "iInit": 0, "iMed": 1, "iFin": 2, "tip": "Tı harfinin noktalı halidir; tüm konumlarda şeklini korur."}, {"ar": "ع", "name": "Ayn", "nonJoin": false, "init": "عـ", "med": "ـعـ", "fin": "ـع", "wInit": "عشر", "wMed": "بعد", "wFin": "سمع", "iInit": 0, "iMed": 1, "iFin": 2, "tip": "Ortada ve sonda üst gözü kapalı bir üçgen gibi görünür."}, {"ar": "غ", "name": "Gayn", "nonJoin": false, "init": "غـ", "med": "ـغـ", "fin": "ـغ", "wInit": "غلب", "wMed": "صغر", "wFin": "بلغ", "iInit": 0, "iMed": 1, "iFin": 2, "tip": "Ayn harfinin üstte tek noktalı halidir; ortada gözü kapanır."}, {"ar": "ف", "name": "Fe", "nonJoin": false, "init": "فـ", "med": "ـفـ", "fin": "ـف", "wInit": "فرق", "wMed": "سفر", "wFin": "ألف", "iInit": 0, "iMed": 1, "iFin": 2, "tip": "Üstte tek noktalı yuvarlak başı vardır; her iki yandan birleşir."}, {"ar": "ق", "name": "Kaf", "nonJoin": false, "init": "قـ", "med": "ـقـ", "fin": "ـق", "wInit": "قرأ", "wMed": "حقب", "wFin": "خلق", "iInit": 0, "iMed": 1, "iFin": 2, "tip": "Üstte iki noktalıdır; sonda derin çanağı aşağı doğru iner."}, {"ar": "ك", "name": "Kef", "nonJoin": false, "init": "كـ", "med": "ـكـ", "fin": "ـك", "wInit": "كسب", "wMed": "مكر", "wFin": "ملك", "iInit": 0, "iMed": 1, "iFin": 2, "tip": "Başta ve ortada eğik çizgili (كـ) şeklini alır; sonda bağımsız haline döner."}, {"ar": "ل", "name": "Lam", "nonJoin": false, "init": "لـ", "med": "ـلـ", "fin": "ـل", "wInit": "لبس", "wMed": "فلق", "wFin": "طفل", "iInit": 0, "iMed": 1, "iFin": 2, "tip": "Uzun dikey çizgisi vardır ama Elif'ten farklı olarak sonraki harfe birleşir!"}, {"ar": "م", "name": "Mim", "nonJoin": false, "init": "مـ", "med": "ـمـ", "fin": "ـم", "wInit": "منع", "wMed": "عمل", "wFin": "رحم", "iInit": 0, "iMed": 1, "iFin": 2, "tip": "Başta ve ortada küçük yuvarlak başı kalır; sonda kuyruğu aşağı iner."}, {"ar": "ن", "name": "Nun", "nonJoin": false, "init": "نـ", "med": "ـنـ", "fin": "ـن", "wInit": "نهر", "wMed": "منع", "wFin": "أمن", "iInit": 0, "iMed": 1, "iFin": 2, "tip": "Üstte tek noktası vardır; başta ve ortada Be harfinin üst noktalı haline benzer."}, {"ar": "و", "name": "Vav", "nonJoin": true, "init": "و", "med": "ـو", "fin": "ـو", "wInit": "وقف", "wMed": "ثوب", "wFin": "صلو", "iInit": 0, "iMed": 1, "iFin": 2, "tip": "Kendinden sonraki harfle birleşmez; sadece önceki harfe tutunur."}, {"ar": "ه", "name": "He", "nonJoin": false, "init": "هـ", "med": "ـهـ", "fin": "ـه", "wInit": "هلك", "wMed": "عهد", "wFin": "إله", "iInit": 0, "iMed": 1, "iFin": 2, "tip": "En çok şekil değiştiren harftir: başta (هـ), ortada (ـهـ), sonda (ـه / ه)."}, {"ar": "ي", "name": "Ye", "nonJoin": false, "init": "يـ", "med": "ـيـ", "fin": "ـي", "wInit": "يمن", "wMed": "ليل", "wFin": "بقي", "iInit": 0, "iMed": 1, "iFin": 2, "tip": "Başta ve ortada altta iki noktalı diş (يـ / ـيـ) olur; sonda kıvrımlı haline döner."}];
+  const SEEN_KEY = 'kuran5_s22_23_seen_v1';
+  const BADGES_KEY = 'kuran5_s22_23_badges_v1';
+  const MISTAKES_KEY = 'kuran5_s22_23_mistakes_v1';
+
+  let seenSet = new Set([0]);
+  let selectedIdx = 0;
+  let currentFilter = 'all';
+  let earnedBadges = { g1: false, g2: false, g3: false, repairedCount: 0 };
+  let mistakesStore = {};
+
+  try {
+    const sv = localStorage.getItem(SEEN_KEY);
+    if (sv) seenSet = new Set(JSON.parse(sv));
+    const sb = localStorage.getItem(BADGES_KEY);
+    if (sb) earnedBadges = Object.assign(earnedBadges, JSON.parse(sb));
+    const ms = localStorage.getItem(MISTAKES_KEY);
+    if (ms) mistakesStore = JSON.parse(ms) || {};
+  } catch (e) {}
+
+  function saveSeen() { try { localStorage.setItem(SEEN_KEY, JSON.stringify(Array.from(seenSet))); } catch (e) {} }
+  function saveBadges() { try { localStorage.setItem(BADGES_KEY, JSON.stringify(earnedBadges)); } catch (e) {} renderBadges(); }
+  function saveMistakes() { try { localStorage.setItem(MISTAKES_KEY, JSON.stringify(mistakesStore)); } catch (e) {} renderRepairSection(); }
+
+  function recordMistake(idx, source) {
+    if (idx < 0 || idx >= LETTERS.length) return;
+    if (!mistakesStore[idx]) mistakesStore[idx] = { count: 0, sources: [] };
+    mistakesStore[idx].count++;
+    if (!mistakesStore[idx].sources.includes(source)) mistakesStore[idx].sources.push(source);
+    saveMistakes();
+  }
+
+  function clearMistakes() {
+    mistakesStore = {};
+    repairSession = null;
+    saveMistakes();
+  }
+
+  // Web Audio API hafif ses efektleri
+  let audioCtx = null;
+  function playSfx(type) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      if (type === 'ok') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.start(now); osc.stop(now + 0.23);
+      } else if (type === 'err') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(150, now + 0.18);
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.start(now); osc.stop(now + 0.23);
+      } else if (type === 'win') {
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+          const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = 'sine'; o.connect(g); g.connect(audioCtx.destination);
+          o.frequency.setValueAtTime(freq, now + i * 0.09);
+          g.gain.setValueAtTime(0.10, now + i * 0.09);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.22);
+          o.start(now + i * 0.09); o.stop(now + i * 0.09 + 0.24);
+        });
+      }
+    } catch (e) {}
+  }
+
+  function shuffleArr(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  // Arapça kelimede hedef indeksteki harfi kırmızı vurgula
+  function highlightWord(word, charIdx) {
+    const chars = Array.from(word);
+    return chars.map((ch, i) => i === charIdx ? `<span class="hl-char">${ch}</span>` : ch).join('');
+  }
+
+  /* ---------- BÖLÜM 1: KONU ANLATIMI ---------- */
+  function setFilter(f) {
+    currentFilter = f;
+    document.getElementById('fAll').classList.toggle('active', f === 'all');
+    document.getElementById('fNonJoin').classList.toggle('active', f === 'nonJoin');
+    document.getElementById('fJoin').classList.toggle('active', f === 'join');
+    renderAlphabet();
+  }
+
+  function renderAlphabet() {
+    const wrap = document.getElementById('miniAlphabet');
+    wrap.innerHTML = '';
+    LETTERS.forEach((item, idx) => {
+      if (currentFilter === 'nonJoin' && !item.nonJoin) return;
+      if (currentFilter === 'join' && item.nonJoin) return;
+      const btn = document.createElement('button');
+      btn.className = 'alpha-btn' + (item.nonJoin ? ' non-join' : '') + (idx === selectedIdx ? ' selected' : '') + (seenSet.has(idx) ? ' seen' : '');
+      btn.innerHTML = `<span class="seen-dot">⭐</span><span class="ar-ch">${item.ar}</span>`;
+      btn.onclick = () => selectLetter(idx);
+      wrap.appendChild(btn);
+    });
+  }
+
+  function selectLetter(idx) {
+    selectedIdx = idx;
+    seenSet.add(idx);
+    saveSeen();
+    renderAlphabet();
+    renderDetail();
+    updateProgress();
+  }
+
+  function renderDetail() {
+    const it = LETTERS[selectedIdx];
+    const stage = document.getElementById('detailStage');
+    const prevIdx = (selectedIdx - 1 + LETTERS.length) % LETTERS.length;
+    const nextIdx = (selectedIdx + 1) % LETTERS.length;
+
+    stage.innerHTML = `
+      <div class="detail-head">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="join-tag ${it.nonJoin ? 'no' : 'yes'}">
+            ${it.nonJoin ? '🚫 Kendinden Sonraki Harfle Birleşmez' : '🔗 Kendinden Sonraki Harfle Birleşir'}
+          </span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-soft" style="padding:6px 12px;font-size:12px;" onclick="selectLetter(${prevIdx})">⬅️ Önceki</button>
+          <button class="btn btn-primary" style="padding:6px 12px;font-size:12px;" onclick="selectLetter(${nextIdx})">Sonraki ➡️</button>
+        </div>
+      </div>
+
+      <div class="forms-grid">
+        <div class="form-card">
+          <span class="form-label">Alfabede (Bağımsız)</span>
+          <div class="form-glyph">${it.ar}</div>
+          <div style="font-size:12px;color:#64748b;font-weight:700;">Tek başına yazılışı</div>
+        </div>
+        <div class="form-card">
+          <span class="form-label">Başta</span>
+          <div class="form-glyph ar-red">${it.init}</div>
+          <div class="form-word">${highlightWord(it.wInit, it.iInit)}</div>
+        </div>
+        <div class="form-card">
+          <span class="form-label">Ortada</span>
+          <div class="form-glyph ar-red">${it.med}</div>
+          <div class="form-word">${highlightWord(it.wMed, it.iMed)}</div>
+        </div>
+        <div class="form-card">
+          <span class="form-label">Sonda</span>
+          <div class="form-glyph ar-red">${it.fin}</div>
+          <div class="form-word">${highlightWord(it.wFin, it.iFin)}</div>
+        </div>
+      </div>
+
+      <div class="detail-tip">💡 <strong>Yazılış İpucu:</strong> ${it.tip}</div>
+    `;
+  }
+
+  function updateProgress() {
+    const count = seenSet.size, total = LETTERS.length;
+    const pct = Math.round((count / total) * 100);
+    document.getElementById('progText').textContent = `⭐ ${total} harften ${count} tanesinin yazılışını inceledin! (%${pct})`;
+    document.getElementById('progFill').style.width = pct + '%';
+  }
+
+  function resetSeen() {
+    seenSet = new Set([selectedIdx]);
+    saveSeen();
+    renderAlphabet();
+    updateProgress();
+  }
+
+  /* ---------- ROZETLER ---------- */
+  function renderBadges() {
+    document.getElementById('badge1').classList.toggle('earned', !!earnedBadges.g1);
+    document.getElementById('badge2').classList.toggle('earned', !!earnedBadges.g2);
+    document.getElementById('badge3').classList.toggle('earned', !!earnedBadges.g3);
+    document.getElementById('badgeMaster').classList.toggle('earned', !!(earnedBadges.g1 && earnedBadges.g2 && earnedBadges.g3));
+    document.getElementById('repairedTotal').textContent = earnedBadges.repairedCount || 0;
+    document.getElementById('badgeRepair').classList.toggle('earned', (earnedBadges.repairedCount || 0) > 0);
+  }
+
+  function switchGameTab(n) {
+    [1, 2, 3].forEach(i => {
+      document.getElementById('tabBtn' + i).classList.toggle('active', i === n);
+      document.getElementById('gamePanel' + i).classList.toggle('active', i === n);
+    });
+    if (n === 1 && !g1.started) startGame1();
+    if (n === 2 && !g2.started) startGame2();
+    if (n === 3 && !g3.started) startGame3();
+  }
+
+  /* ---------- OYUN 1: KONUM BUL (BAŞTA / ORTADA / SONDA) ---------- */
+  let g1 = { started: false, queue: [], pos: 0, score: 0, streak: 0, locked: false, hadWrong: false };
+
+  function startGame1() {
+    // Birleşen harflerden 12 soru (her birine rastgele init / med / fin)
+    const joinIds = LETTERS.map((l, i) => !l.nonJoin ? i : -1).filter(i => i >= 0);
+    const chosen = shuffleArr(joinIds).slice(0, 12);
+    const positions = ['init', 'med', 'fin'];
+    g1 = {
+      started: true,
+      queue: chosen.map(idx => ({ idx, posType: positions[Math.floor(Math.random() * 3)] })),
+      pos: 0, score: 0, streak: 0, locked: false, hadWrong: false
+    };
+    renderG1();
+  }
+
+  function renderG1() {
+    const total = g1.queue.length;
+    document.getElementById('g1Score').textContent = `Doğru: ${g1.score}`;
+    document.getElementById('g1Streak').textContent = `🔥 Seri: ${g1.streak}`;
+
+    if (g1.pos >= total) {
+      document.getElementById('g1Progress').textContent = `Tamamlandı (${total}/${total})`;
+      const passed = g1.score >= 9;
+      if (passed) { earnedBadges.g1 = true; saveBadges(); playSfx('win'); }
+      document.getElementById('g1Body').innerHTML = `
+        <div class="result-card">
+          <h3>${passed ? '🎉 Harika! Konum Rozetini Kazandın!' : '👏 Turu Tamamladın!'}</h3>
+          <div style="font-size:15px;font-weight:700;color:#334155;">12 soruda ilk denemede <strong>${g1.score}</strong> doğru yaptın.${passed ? '' : ' (Rozet için en az 9 doğru gerekir)'}</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+            <button class="btn btn-primary" onclick="startGame1()">🔄 Tekrar Oyna</button>
+            <button class="btn btn-repair" onclick="document.getElementById('tamirAlani').scrollIntoView()">🛠️ Tamir İstasyonuna Git</button>
+          </div>
+        </div>`;
+      return;
+    }
+
+    document.getElementById('g1Progress').textContent = `Soru: ${g1.pos + 1} / ${total}`;
+    const q = g1.queue[g1.pos];
+    const it = LETTERS[q.idx];
+    const glyph = q.posType === 'init' ? it.init : (q.posType === 'med' ? it.med : it.fin);
+
+    document.getElementById('g1Body').innerHTML = `
+      <div class="stage-center">
+        <div class="big-prompt-card" id="g1Card">
+          <div class="ar-show">${glyph}</div>
+        </div>
+        <div class="game-feedback" id="g1Fb">Bu yazılış şekli kelimenin neresinde kullanılır?</div>
+        <div class="opt-grid-3">
+          <button class="opt-btn" onclick="answerG1('init')">➡️ Başta</button>
+          <button class="opt-btn" onclick="answerG1('med')">↔️ Ortada</button>
+          <button class="opt-btn" onclick="answerG1('fin')">⬅️ Sonda</button>
+        </div>
+      </div>`;
+  }
+
+  function answerG1(choice) {
+    if (g1.locked) return;
+    const q = g1.queue[g1.pos];
+    const card = document.getElementById('g1Card');
+    const fb = document.getElementById('g1Fb');
+    if (choice === q.posType) {
+      g1.locked = true;
+      if (!g1.hadWrong) { g1.score++; g1.streak++; }
+      card.classList.remove('err'); card.classList.add('ok');
+      fb.className = 'game-feedback good';
+      fb.textContent = '✅ Doğru! Harika gözlem!';
+      playSfx('ok');
+      setTimeout(() => { g1.pos++; g1.locked = false; g1.hadWrong = false; renderG1(); }, 800);
+    } else {
+      g1.hadWrong = true; g1.streak = 0;
+      recordMistake(q.idx, 'Konum Bul');
+      document.getElementById('g1Streak').textContent = '🔥 Seri: 0';
+      card.classList.remove('err'); void card.offsetWidth; card.classList.add('err');
+      fb.className = 'game-feedback bad';
+      fb.textContent = '💡 İpucu: Çizginin (bağlantı kolunun) hangi tarafta olduğuna dikkat et!';
+      playSfx('err');
+    }
+  }
+
+  /* ---------- OYUN 2: BİRLEŞME KÖPRÜSÜ ---------- */
+  let g2 = { started: false, queue: [], pos: 0, score: 0, streak: 0, locked: false, hadWrong: false };
+
+  function startGame2() {
+    const nonJoinIds = LETTERS.map((l, i) => l.nonJoin ? i : -1).filter(i => i >= 0);
+    const joinIds = LETTERS.map((l, i) => !l.nonJoin ? i : -1).filter(i => i >= 0);
+    const pick = [...nonJoinIds, ...shuffleArr(joinIds).slice(0, 6)];
+    g2 = { started: true, queue: shuffleArr(pick), pos: 0, score: 0, streak: 0, locked: false, hadWrong: false };
+    renderG2();
+  }
+
+  function renderG2() {
+    const total = g2.queue.length;
+    document.getElementById('g2Score').textContent = `Doğru: ${g2.score}`;
+    document.getElementById('g2Streak').textContent = `🔥 Seri: ${g2.streak}`;
+
+    if (g2.pos >= total) {
+      document.getElementById('g2Progress').textContent = `Tamamlandı (${total}/${total})`;
+      const passed = g2.score >= 10;
+      if (passed) { earnedBadges.g2 = true; saveBadges(); playSfx('win'); }
+      document.getElementById('g2Body').innerHTML = `
+        <div class="result-card">
+          <h3>${passed ? '🔗 Süpersin! Köprü Rozetini Kazandın!' : '👏 Turu Tamamladın!'}</h3>
+          <div style="font-size:15px;font-weight:700;color:#334155;">12 harfte ilk denemede <strong>${g2.score}</strong> doğru bildin.${passed ? '' : ' (Rozet için en az 10 doğru gerekir)'}</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+            <button class="btn btn-primary" onclick="startGame2()">🔄 Tekrar Oyna</button>
+            <button class="btn btn-repair" onclick="document.getElementById('tamirAlani').scrollIntoView()">🛠️ Tamir İstasyonuna Git</button>
+          </div>
+        </div>`;
+      return;
+    }
+
+    document.getElementById('g2Progress').textContent = `Soru: ${g2.pos + 1} / ${total}`;
+    const idx = g2.queue[g2.pos];
+    const it = LETTERS[idx];
+
+    document.getElementById('g2Body').innerHTML = `
+      <div class="stage-center">
+        <div class="big-prompt-card" id="g2Card">
+          <div class="ar-show">${it.ar}</div>
+        </div>
+        <div class="game-feedback" id="g2Fb">Bu harf kendinden SONRA gelen harfle birleşir mi?</div>
+        <div class="opt-grid-2">
+          <button class="opt-btn" style="background:#ecfdf5;border-color:#6ee7b7;border-bottom-color:#059669;color:#065f46;" onclick="answerG2(false)">🔗 Evet, Birleşir</button>
+          <button class="opt-btn" style="background:#fff1f2;border-color:#fda4af;border-bottom-color:#e11d48;color:#be123c;" onclick="answerG2(true)">🚫 Hayır, Birleşmez</button>
+        </div>
+      </div>`;
+  }
+
+  function answerG2(pickedNonJoin) {
+    if (g2.locked) return;
+    const idx = g2.queue[g2.pos];
+    const it = LETTERS[idx];
+    const card = document.getElementById('g2Card');
+    const fb = document.getElementById('g2Fb');
+
+    if (pickedNonJoin === it.nonJoin) {
+      g2.locked = true;
+      if (!g2.hadWrong) { g2.score++; g2.streak++; }
+      card.classList.remove('err'); card.classList.add('ok');
+      fb.className = 'game-feedback good';
+      fb.textContent = it.nonJoin ? '✅ Doğru! Bu harf kendinden sonra birleşmeyen 6 harften biridir.' : '✅ Doğru! Bu harf kendinden sonraki harfle birleşir.';
+      playSfx('ok');
+      setTimeout(() => { g2.pos++; g2.locked = false; g2.hadWrong = false; renderG2(); }, 850);
+    } else {
+      g2.hadWrong = true; g2.streak = 0;
+      recordMistake(idx, 'Birleşme Köprüsü');
+      document.getElementById('g2Streak').textContent = '🔥 Seri: 0';
+      card.classList.remove('err'); void card.offsetWidth; card.classList.add('err');
+      fb.className = 'game-feedback bad';
+      fb.textContent = '💡 Hatırla: Kendinden sonra birleşmeyen 6 harf (ا د ذ ر ز و) idi!';
+      playSfx('err');
+    }
+  }
+
+  /* ---------- OYUN 3: KELİME DEDEKTİFİ ---------- */
+  let g3 = { started: false, questions: [], pos: 0, score: 0, streak: 0, locked: false, hadWrong: false };
+
+  function startGame3() {
+    const allIdx = shuffleArr(LETTERS.map((_, i) => i)).slice(0, 10);
+    const posTypes = ['init', 'med', 'fin'];
+    const questions = allIdx.map(targetIdx => {
+      const pType = posTypes[Math.floor(Math.random() * 3)];
+      const others = shuffleArr(LETTERS.map((_, i) => i).filter(i => i !== targetIdx)).slice(0, 3);
+      const choices = shuffleArr([targetIdx, ...others]).map(idx => {
+        const l = LETTERS[idx];
+        const w = pType === 'init' ? l.wInit : (pType === 'med' ? l.wMed : l.wFin);
+        return { idx, word: w };
+      });
+      return { targetIdx, pType, choices };
+    });
+    g3 = { started: true, questions, pos: 0, score: 0, streak: 0, locked: false, hadWrong: false };
+    renderG3();
+  }
+
+  function renderG3() {
+    const total = g3.questions.length;
+    document.getElementById('g3Score').textContent = `Doğru: ${g3.score}`;
+    document.getElementById('g3Streak').textContent = `🔥 Seri: ${g3.streak}`;
+
+    if (g3.pos >= total) {
+      document.getElementById('g3Progress').textContent = `Tamamlandı (${total}/${total})`;
+      const passed = g3.score >= 8;
+      if (passed) { earnedBadges.g3 = true; saveBadges(); playSfx('win'); }
+      document.getElementById('g3Body').innerHTML = `
+        <div class="result-card">
+          <h3>${passed ? '🕵️ Bravo! Dedektif Rozetini Kazandın!' : '👏 Turu Tamamladın!'}</h3>
+          <div style="font-size:15px;font-weight:700;color:#334155;">10 soruda ilk denemede <strong>${g3.score}</strong> doğru yakaladın.${passed ? '' : ' (Rozet için en az 8 doğru gerekir)'}</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+            <button class="btn btn-primary" onclick="startGame3()">🔄 Tekrar Oyna</button>
+            <button class="btn btn-repair" onclick="document.getElementById('tamirAlani').scrollIntoView()">🛠️ Tamir İstasyonuna Git</button>
+          </div>
+        </div>`;
+      return;
+    }
+
+    document.getElementById('g3Progress').textContent = `Soru: ${g3.pos + 1} / ${total}`;
+    const q = g3.questions[g3.pos];
+    const it = LETTERS[q.targetIdx];
+    const posLabel = q.pType === 'init' ? 'BAŞTA' : (q.pType === 'med' ? 'ORTADA' : 'SONDA');
+
+    const choicesHtml = q.choices.map((c, ci) => `
+      <button class="opt-btn" id="g3Opt${ci}" onclick="answerG3(${c.idx}, ${ci})">
+        <span class="ar-opt">${c.word}</span>
+      </button>
+    `).join('');
+
+    document.getElementById('g3Body').innerHTML = `
+      <div class="stage-center">
+        <div class="big-prompt-card" id="g3Card" style="padding:12px 24px;">
+          <div style="font-size:13px;font-weight:800;color:#0284c7;">Bu harfin <span style="color:#dc2626;">${posLabel}</span> olduğu kelime hangisi?</div>
+          <div class="ar-show" style="font-size:54px;">${it.ar}</div>
+        </div>
+        <div class="game-feedback" id="g3Fb">Doğru kelimeye tıkla!</div>
+        <div class="opt-grid-4">${choicesHtml}</div>
+      </div>`;
+  }
+
+  function answerG3(pickedIdx, ci) {
+    if (g3.locked) return;
+    const q = g3.questions[g3.pos];
+    const btn = document.getElementById('g3Opt' + ci);
+    const fb = document.getElementById('g3Fb');
+
+    if (pickedIdx === q.targetIdx) {
+      g3.locked = true;
+      if (!g3.hadWrong) { g3.score++; g3.streak++; }
+      btn.classList.add('ok');
+      fb.className = 'game-feedback good';
+      fb.textContent = '✅ Süper! Doğru kelimeyi buldun!';
+      playSfx('ok');
+      setTimeout(() => { g3.pos++; g3.locked = false; g3.hadWrong = false; renderG3(); }, 850);
+    } else {
+      g3.hadWrong = true; g3.streak = 0;
+      recordMistake(q.targetIdx, 'Kelime Dedektifi');
+      document.getElementById('g3Streak').textContent = '🔥 Seri: 0';
+      btn.classList.remove('err'); void btn.offsetWidth; btn.classList.add('err');
+      fb.className = 'game-feedback bad';
+      fb.textContent = '🤔 Bu kelime değil! Harfin noktalarına ve şekline tekrar bak.';
+      playSfx('err');
+    }
+  }
+
+  /* ---------- BÖLÜM 3: TAMİR İSTASYONU ---------- */
+  let repairSession = null;
+
+  function getMistakeIndices() {
+    return Object.keys(mistakesStore)
+      .map(k => parseInt(k, 10))
+      .filter(i => mistakesStore[i] && mistakesStore[i].count > 0)
+      .sort((a, b) => mistakesStore[b].count - mistakesStore[a].count);
+  }
+
+  function renderRepairSection() {
+    const ids = getMistakeIndices();
+    const topDot = document.getElementById('topErrCount');
+    topDot.textContent = ids.length;
+    topDot.classList.toggle('zero', ids.length === 0);
+
+    if (repairSession) { renderRepairSession(); return; }
+
+    const body = document.getElementById('repairBody');
+    if (ids.length === 0) {
+      body.innerHTML = `
+        <div class="repair-summary clean">
+          <div>
+            <strong style="color:#065f46;font-size:15px;">🌟 Harikasın! Hata kumbaran şu an tertemiz!</strong>
+            <div style="font-size:13px;color:#047857;margin-top:3px;">Oyunlarda takıldığın bir harf olduğunda burada otomatik birikecek ve sana özel tamir görevi açılacak.</div>
+          </div>
+          <button class="btn btn-primary" onclick="startBonusRepair()">💪 Zor Harflerle Pratik Yap</button>
+        </div>`;
+      return;
+    }
+
+    const cardsHtml = ids.map(idx => {
+      const it = LETTERS[idx];
+      const info = mistakesStore[idx];
+      return `
+        <div class="mistake-card">
+          <span class="mistake-count">${info.count} hata</span>
+          <div style="font-family:var(--ar-font);font-size:38px;line-height:1.1;color:#0f172a;">${it.ar}</div>
+          <div class="mistake-forms">${it.init} &nbsp;|&nbsp; ${it.med} &nbsp;|&nbsp; ${it.fin}</div>
+          <div class="mistake-tip">${it.tip}</div>
+        </div>`;
+    }).join('');
+
+    body.innerHTML = `
+      <div class="repair-summary">
+        <div>
+          <strong style="color:#be123c;font-size:15px;">📌 Kumbarada ${ids.length} harf tamir bekliyor!</strong>
+          <div style="font-size:13px;color:#881337;margin-top:3px;">Önce kartlardaki başta–ortada–sonda şekillerini incele, sonra <strong>Sana Özel Tamir Görevini</strong> başlat!</div>
+        </div>
+        <button class="btn btn-danger" style="font-size:14px;padding:10px 18px;" onclick="startRepairSession()">🛠️ Tamir Görevini Başlat</button>
+      </div>
+      <div class="mistake-grid">${cardsHtml}</div>`;
+  }
+
+  function startBonusRepair() {
+    const hardChars = ["ا", "د", "ذ", "ر", "ز", "و", "ع", "ك", "ه", "ي"];
+    const hardIds = LETTERS.map((l, i) => hardChars.includes(l.ar) ? i : -1).filter(i => i >= 0);
+    repairSession = { queue: shuffleArr(hardIds).slice(0, 5), pos: 0, stage: 'join', locked: false, hadError: false, fixedNow: 0, isBonus: true };
+    renderRepairSession();
+  }
+
+  function startRepairSession() {
+    const ids = getMistakeIndices();
+    if (ids.length === 0) return;
+    repairSession = { queue: ids.slice(0, 6), pos: 0, stage: 'join', locked: false, hadError: false, fixedNow: 0, isBonus: false };
+    renderRepairSession();
+  }
+
+  function exitRepairSession() { repairSession = null; renderRepairSection(); }
+
+  function renderRepairSession() {
+    const s = repairSession;
+    const body = document.getElementById('repairBody');
+
+    if (s.pos >= s.queue.length) {
+      playSfx('win');
+      const fixedCount = s.fixedNow;
+      repairSession = null;
+      body.innerHTML = `
+        <div class="result-card" style="border-color:#fda4af;">
+          <h3 style="color:#be123c;">🎉 Tamir Görevi Tamamlandı!</h3>
+          <div style="font-size:15px;font-weight:700;color:#334155;">
+            ${s.isBonus ? 'Zor harflerle harika bir yazılış pratiği yaptın!' : `Bu görevde <strong>${fixedCount}</strong> harfi hatasız tamir edip kumbaradan sildin! ✅`}
+          </div>
+          <button class="btn btn-primary" onclick="renderRepairSection()">📋 Kumbaraya Dön</button>
+        </div>`;
+      return;
+    }
+
+    const idx = s.queue[s.pos];
+    const it = LETTERS[idx];
+    const stepText = `Tamir Edilen Harf: ${s.pos + 1} / ${s.queue.length}`;
+
+    if (s.stage === 'join') {
+      body.innerHTML = `
+        <div class="repair-stage">
+          <div class="game-status-bar" style="width:100%;">
+            <span>🛠️ ${stepText} • Aşama 1/2: Birleşme Kuralı</span>
+            <button class="btn btn-soft" style="padding:5px 10px;font-size:12px;" onclick="exitRepairSession()">❌ Çık</button>
+          </div>
+          <div class="big-prompt-card" id="repCard"><div class="ar-show">${it.ar}</div></div>
+          <div class="game-feedback" id="repFb">Bu harf kendinden SONRA gelen harfle birleşir mi?</div>
+          <div class="opt-grid-2">
+            <button class="opt-btn" onclick="answerRepairJoin(false)">🔗 Evet, Birleşir</button>
+            <button class="opt-btn" onclick="answerRepairJoin(true)">🚫 Hayır, Birleşmez</button>
+          </div>
+        </div>`;
+    } else {
+      const pType = ['init', 'med', 'fin'][Math.floor(Math.random() * 3)];
+      s.currentPosType = pType;
+      const posLabel = pType === 'init' ? 'BAŞTA' : (pType === 'med' ? 'ORTADA' : 'SONDA');
+      const others = shuffleArr(LETTERS.map((_, i) => i).filter(i => i !== idx)).slice(0, 3);
+      const choices = shuffleArr([idx, ...others]).map(i => ({
+        i, w: pType === 'init' ? LETTERS[i].wInit : (pType === 'med' ? LETTERS[i].wMed : LETTERS[i].wFin)
+      }));
+      const choicesHtml = choices.map((c, ci) => `
+        <button class="opt-btn" id="repW${ci}" onclick="answerRepairWord(${c.i}, ${ci})">
+          <span class="ar-opt">${c.w}</span>
+        </button>`).join('');
+
+      body.innerHTML = `
+        <div class="repair-stage">
+          <div class="game-status-bar" style="width:100%;">
+            <span>🛠️ ${stepText} • Aşama 2/2: Kelime İçinde Tanı</span>
+            <button class="btn btn-soft" style="padding:5px 10px;font-size:12px;" onclick="exitRepairSession()">❌ Çık</button>
+          </div>
+          <div class="big-prompt-card" style="padding:10px 22px;">
+            <div style="font-size:13px;font-weight:800;color:#be123c;">Bu harfin <span style="text-decoration:underline;">${posLabel}</span> olduğu kelimeyi seç:</div>
+            <div class="ar-show" style="font-size:52px;">${it.ar}</div>
+          </div>
+          <div class="game-feedback" id="repFb">Doğru kelimeye dokun!</div>
+          <div class="opt-grid-4">${choicesHtml}</div>
+        </div>`;
+    }
+  }
+
+  function answerRepairJoin(pickedNonJoin) {
+    if (!repairSession || repairSession.locked) return;
+    const idx = repairSession.queue[repairSession.pos];
+    const it = LETTERS[idx];
+    const card = document.getElementById('repCard');
+    const fb = document.getElementById('repFb');
+
+    if (pickedNonJoin === it.nonJoin) {
+      repairSession.locked = true;
+      card.classList.remove('err'); card.classList.add('ok');
+      fb.className = 'game-feedback good';
+      fb.textContent = '✅ Süper! Şimdi 2. aşamaya geçiyoruz...';
+      playSfx('ok');
+      setTimeout(() => { repairSession.stage = 'word'; repairSession.locked = false; renderRepairSession(); }, 750);
+    } else {
+      repairSession.hadError = true;
+      card.classList.remove('err'); void card.offsetWidth; card.classList.add('err');
+      fb.className = 'game-feedback bad';
+      fb.textContent = '💡 İpucu: ' + it.tip;
+      playSfx('err');
+    }
+  }
+
+  function answerRepairWord(pickedIdx, ci) {
+    if (!repairSession || repairSession.locked) return;
+    const targetIdx = repairSession.queue[repairSession.pos];
+    const btn = document.getElementById('repW' + ci);
+    const fb = document.getElementById('repFb');
+
+    if (pickedIdx === targetIdx) {
+      repairSession.locked = true;
+      btn.classList.add('ok');
+      fb.className = 'game-feedback good';
+      if (!repairSession.isBonus && !repairSession.hadError) {
+        delete mistakesStore[targetIdx];
+        repairSession.fixedNow++;
+        earnedBadges.repairedCount = (earnedBadges.repairedCount || 0) + 1;
+        saveBadges();
+        try { localStorage.setItem(MISTAKES_KEY, JSON.stringify(mistakesStore)); } catch (e) {}
+        fb.textContent = '✅ Harika! Bu harf TAMİR EDİLDİ ve kumbaradan silindi!';
+      } else if (repairSession.isBonus) {
+        fb.textContent = '✅ Doğru! Sıradaki harfe geçiyoruz...';
+      } else {
+        fb.textContent = '✅ Doğru! Bir sonraki turda hatasız yaparsan kumbaradan silinecek.';
+      }
+      playSfx('ok');
+      setTimeout(() => {
+        repairSession.pos++;
+        repairSession.stage = 'join';
+        repairSession.hadError = false;
+        repairSession.locked = false;
+        renderRepairSession();
+      }, 900);
+    } else {
+      repairSession.hadError = true;
+      btn.classList.remove('err'); void btn.offsetWidth; btn.classList.add('err');
+      fb.className = 'game-feedback bad';
+      fb.textContent = '🤔 Bu kelime değil, harfin yazılış şekline tekrar dikkat et!';
+      playSfx('err');
+    }
+  }
+
+  // Başlangıç
+  renderAlphabet();
+  renderDetail();
+  updateProgress();
+  renderBadges();
+  startGame1();
+  renderRepairSection();
+
+  /* =========================================================
+     %80 TAMAMLAMA TAKİBİ & ANA PORTAL OYUN KİLİDİ KÖPRÜSÜ (m02)
+     ========================================================= */
+  (function initKuran5LockTracker() {
+    const LOCK_KEY = 'kuran5_game_lock_v1';
+    const MOD_ID = 'm02';
+    const MOD_TITLE = "Sayfa 22–23: Harflerin Başta, Ortada, Sonda Yazılışı";
+    const COMPLETION_THRESHOLD = 80;
+    const MOD_RESET_KEY = 'kuran5_mod_reset_epoch_' + MOD_ID;
+    let lastCompletedState = false;
+    let toastShown = false;
+
+    const container = document.querySelector('.container');
+    const topBar = document.querySelector('.top-bar');
+    const bar = document.createElement('div');
+    bar.id = 'k5LockStatusBar';
+    bar.style.cssText = 'background:#ffffff;border:2px solid #cbd5e1;border-radius:16px;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;color:#334155;box-shadow:0 4px 12px rgba(15,23,42,0.04);';
+    if (container && topBar) topBar.insertAdjacentElement('afterend', bar);
+
+    function readLockStore() {
+      try {
+        const raw = localStorage.getItem(LOCK_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            if (!parsed.modules) parsed.modules = {};
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return { selectedGroup: null, resetEpoch: 0, modules: {} };
+    }
+
+    function applyTeacherResetIfNeeded(forceEpoch) {
+      try {
+        const store = readLockStore();
+        const targetEpoch = typeof forceEpoch === 'number' ? forceEpoch : (store.resetEpoch || 0);
+        const myEpoch = parseInt(localStorage.getItem(MOD_RESET_KEY) || '0', 10) || 0;
+        if (targetEpoch > myEpoch) {
+          localStorage.setItem(MOD_RESET_KEY, String(targetEpoch));
+          localStorage.removeItem(SEEN_KEY);
+          localStorage.removeItem(BADGES_KEY);
+          localStorage.removeItem(MISTAKES_KEY);
+          seenSet = new Set([0]);
+          earnedBadges = { g1: false, g2: false, g3: false, repairedCount: 0 };
+          mistakesStore = {};
+          repairSession = null;
+          lastCompletedState = false;
+          toastShown = false;
+          renderAlphabet();
+          renderDetail();
+          updateProgress();
+          renderBadges();
+          renderRepairSection();
+        }
+      } catch (e) {}
+    }
+
+    function evaluateCompletion() {
+      const totalLetters = LETTERS.length;
+      const doneLetters = seenSet.size;
+      const pendingMistakes = getMistakeIndices().length;
+      const missing = [];
+
+      if (doneLetters < totalLetters) {
+        missing.push(`1. Bölüm (Yazılış İnceleme): Harflerin yazılışını incele (${doneLetters}/${totalLetters})`);
+      }
+      if (!earnedBadges.g1) {
+        missing.push('2. Bölüm (Oyun 1): Konum Bul oyununu geç');
+      }
+      if (!earnedBadges.g2) {
+        missing.push('2. Bölüm (Oyun 2): Birleşme Köprüsü oyununu geç');
+      }
+      if (!earnedBadges.g3) {
+        missing.push('2. Bölüm (Oyun 3): Kelime Dedektifi oyununu geç');
+      }
+      if (pendingMistakes > 0) {
+        missing.push(`3. Bölüm (Tamir İstasyonu): Hata kumbarasındaki ${pendingMistakes} harfi tamir et`);
+      }
+
+      const coreRatio = ((doneLetters / totalLetters) + (earnedBadges.g1 ? 1 : 0) + (earnedBadges.g2 ? 1 : 0) + (earnedBadges.g3 ? 1 : 0)) / 4;
+      const percent = Math.min(100, Math.round(coreRatio * 100));
+      const completed = percent >= COMPLETION_THRESHOLD;
+
+      return { completed, percent, missing: completed ? [] : missing };
+    }
+
+    function renderStatusBar(st) {
+      if (!bar) return;
+      if (st.completed) {
+        bar.style.background = 'linear-gradient(135deg,#ecfdf5,#d1fae5)';
+        bar.style.borderColor = '#10b981';
+        bar.style.color = '#065f46';
+        const extra = st.percent < 100 ? ` <span style="font-weight:600;opacity:0.85;">(İstersen %100'e tamamlayabilirsin)</span>` : '';
+        bar.innerHTML = `<span>🏆 <strong>Tamamlandı (%${st.percent} — Hedef %${COMPLETION_THRESHOLD})!</strong> Bu modül oyun kilidi için kaydedildi ✅${extra}</span>`;
+      } else {
+        bar.style.background = '#fffbeb';
+        bar.style.borderColor = '#fcd34d';
+        bar.style.color = '#92400e';
+        const preview = st.missing[0] || '';
+        const more = st.missing.length > 1 ? ` (+${st.missing.length - 1} eksik daha)` : '';
+        bar.innerHTML = `
+          <span>🔒 <strong>Bu modülü tamamlamak için en az %${COMPLETION_THRESHOLD}'ini bitirmelisin — Şu an: %${st.percent}</strong> • Sıradaki: ${preview}${more}</span>
+          <button type="button" class="btn btn-soft" style="padding:4px 10px;font-size:12px;" id="k5ShowMissingBtn">📋 Eksikleri Gör (${st.missing.length})</button>
+        `;
+        const btn = document.getElementById('k5ShowMissingBtn');
+        if (btn) {
+          btn.onclick = function() {
+            const cur = evaluateCompletion();
+            alert(`Bu modülü tamamlamak için en az %${COMPLETION_THRESHOLD}'ini bitirmelisin — Şu an: %${cur.percent}.\n\nKalan etkinlikler:\n\n• ` + cur.missing.join('\n• '));
+          };
+        }
+      }
+    }
+
+    function syncCompletion(isInitial) {
+      const st = evaluateCompletion();
+      renderStatusBar(st);
+
+      try {
+        const store = readLockStore();
+        store.modules[MOD_ID] = {
+          completed: st.completed,
+          percent: st.percent,
+          missing: st.missing,
+          title: MOD_TITLE,
+          updatedAt: new Date().toLocaleString('tr-TR')
+        };
+        localStorage.setItem(LOCK_KEY, JSON.stringify(store));
+      } catch (e) {}
+
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({
+            type: 'kuran5_telemetry',
+            event: 'module_progress',
+            moduleId: MOD_ID,
+            title: MOD_TITLE,
+            completed: st.completed,
+            percent: st.percent,
+            missing: st.missing
+          }, '*');
+          if (st.completed && (!lastCompletedState || isInitial)) {
+            window.parent.postMessage({
+              type: 'kuran5_telemetry',
+              event: 'module_completed',
+              moduleId: MOD_ID,
+              title: MOD_TITLE,
+              completed: true,
+              percent: st.percent,
+              missing: []
+            }, '*');
+          }
+        }
+      } catch (e) {}
+
+      if (st.completed && !lastCompletedState && !isInitial && !toastShown) {
+        toastShown = true;
+        const toast = document.createElement('div');
+        toast.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#059669;color:#fff;padding:12px 20px;border-radius:14px;font-weight:800;font-size:14px;box-shadow:0 12px 30px rgba(5,150,105,0.4);z-index:9999;text-align:center;';
+        toast.textContent = `🎉 Harika! Bu modülü %${st.percent} (hedef %${COMPLETION_THRESHOLD}) ile tamamladın! Oyun kilidi ilerlemen güncellendi.`;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 4500);
+      }
+      lastCompletedState = st.completed;
+    }
+
+    const _origSaveSeen = saveSeen;
+    saveSeen = function() { _origSaveSeen.apply(this, arguments); syncCompletion(false); };
+    const _origSaveBadges = saveBadges;
+    saveBadges = function() { _origSaveBadges.apply(this, arguments); syncCompletion(false); };
+    const _origSaveMistakes = saveMistakes;
+    saveMistakes = function() { _origSaveMistakes.apply(this, arguments); syncCompletion(false); };
+    const _origRenderRepair = renderRepairSection;
+    renderRepairSection = function() { _origRenderRepair.apply(this, arguments); syncCompletion(false); };
+
+    window.addEventListener('message', function(ev) {
+      if (!ev.data || typeof ev.data !== 'object') return;
+      if (ev.data.type === 'kuran5_lock_reset') {
+        applyTeacherResetIfNeeded(ev.data.resetEpoch || Date.now());
+        syncCompletion(false);
+      } else if (ev.data.type === 'kuran5_lock_query') {
+        syncCompletion(true);
+      }
+    });
+
+    window.addEventListener('beforeunload', function(e) {
+      if (window.parent === window) {
+        const st = evaluateCompletion();
+        if (!st.completed) {
+          e.preventDefault();
+          e.returnValue = '';
+        }
+      }
+    });
+
+    applyTeacherResetIfNeeded();
+    syncCompletion(true);
+  })();
+</script>
+</body>
+</html>
+
+<!-- TÜBİTAK 2204-B Portal Araştırma Veri Köprüsü -->
+<script>
+(function(){
+  if (window.__kuran5BridgeInstalled) return;
+  window.__kuran5BridgeInstalled = true;
+  function send(ev, extra) {
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage(Object.assign({ type: 'kuran5_telemetry', event: ev }, extra || {}), '*');
+      }
+    } catch(e) {}
+  }
+  try {
+    var origPlay = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function() {
+      send('audio_play');
+      return origPlay.apply(this, arguments);
+    };
+  } catch(e) {}
+  document.addEventListener('click', function(e) {
+    try {
+      var el = e.target && e.target.closest ? e.target.closest('button, [role="button"], .card, .word, .ayah, .letter, .tile, .cell, .option, .choice') : null;
+      if (!el) return;
+      send('interaction');
+      var txt = (el.innerText || el.getAttribute('aria-label') || '').toLowerCase();
+      if (txt.indexOf('tamir') !== -1 || txt.indexOf('düzelt') !== -1 || txt.indexOf('tekrar dene') !== -1) {
+        send('tamir');
+      }
+    } catch(err) {}
+  }, true);
+})();
+</script>
+

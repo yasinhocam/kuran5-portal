@@ -1,0 +1,3427 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>5. Sınıf Kur'an-ı Kerim Etkileşimli Öğrenme Portalı | TÜBİTAK 2204-B</title>
+<link rel="stylesheet" href="fonts/kuran-font.css">
+<style>
+  :root {
+    --ar-font: 'Scheherazade New', 'Amiri', 'Traditional Arabic', serif;
+    --primary: #0f5c5c;
+    --primary-dark: #0a4242;
+    --primary-light: #e6f4f1;
+    --accent: #d97706;
+    --accent-light: #fef3c7;
+    --game: #6d28d9;
+    --game-light: #ede9fe;
+    --success: #059669;
+    --success-light: #d1fae5;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --radius: 14px;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  /* =========================================================
+     ÖĞRENCİ GİRİŞ EKRANI (5. SINIF DOSTU TAM EKRAN)
+     ========================================================= */
+  .login-screen {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a4242 0%, #0f5c5c 48%, #157a7a 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px 36px;
+    position: relative;
+  }
+  .login-teacher-corner {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+  }
+  .login-card {
+    background: #ffffff;
+    border-radius: 22px;
+    max-width: 520px;
+    width: 100%;
+    padding: 26px 24px 24px;
+    box-shadow: 0 24px 60px rgba(6, 36, 36, 0.38);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .login-mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: #f1f5f9;
+    padding: 5px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+  }
+  .login-mode-btn {
+    min-height: 46px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 8px 10px;
+    line-height: 1.25;
+    transition: all 0.16s;
+  }
+  .login-mode-btn:hover { color: var(--primary-dark); }
+  .login-mode-btn.active {
+    background: #ffffff;
+    color: var(--primary-dark);
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.1);
+  }
+  .login-mode-btn.active.diger-mode {
+    color: #b45309;
+  }
+  .diger-branch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .diger-branch-grid .branch-btn {
+    min-height: 46px;
+    font-size: 0.94rem;
+    border-radius: 12px;
+  }
+  .group-choice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .group-choice-btn {
+    min-height: 56px;
+    border: 2px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    border-radius: 14px;
+    font-size: 0.94rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 8px 10px;
+    transition: all 0.16s;
+  }
+  .group-choice-btn small {
+    font-size: 0.72rem;
+    font-weight: 600;
+    opacity: 0.82;
+  }
+  .group-choice-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+  .group-choice-btn.active.cuz {
+    background: #0284c7;
+    color: #fff;
+    border-color: #0284c7;
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28);
+  }
+  .group-choice-btn.active.kuran {
+    background: #7c3aed;
+    color: #fff;
+    border-color: #7c3aed;
+    box-shadow: 0 6px 16px rgba(124, 58, 237, 0.28);
+  }
+  .proje-group-preview {
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 11px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: var(--text);
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .proje-group-preview.show { display: flex; }
+  .confirm-student-box {
+    background: linear-gradient(135deg, #f0fdfa 0%, #ecfdf5 100%);
+    border: 2px solid #6ee7b7;
+    border-radius: 16px;
+    padding: 18px 16px;
+    text-align: center;
+    margin: 12px 0 6px;
+  }
+  .confirm-student-q {
+    font-size: 1.06rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    line-height: 1.45;
+  }
+  .confirm-student-meta {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .login-header {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+  .login-logo {
+    width: 66px;
+    height: 66px;
+    margin: 0 auto 12px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--primary-dark), #147a7a);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    box-shadow: 0 8px 20px rgba(15, 92, 92, 0.28);
+  }
+  .login-header h1 {
+    font-size: 1.28rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    line-height: 1.25;
+  }
+  .login-header p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+  .login-step {
+    margin-bottom: 16px;
+  }
+  .login-step-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .branch-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .branch-btn {
+    min-height: 52px;
+    border: 2px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    border-radius: 14px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.16s;
+  }
+  .branch-btn:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary-dark);
+  }
+  .branch-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 6px 16px rgba(15, 92, 92, 0.28);
+  }
+  .login-select, .login-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 14px;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--text);
+    background: #fff;
+    outline: none;
+    transition: border-color 0.16s, box-shadow 0.16s;
+  }
+  .login-select:focus, .login-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(15, 92, 92, 0.15);
+  }
+  .login-select:disabled, .login-input:disabled {
+    background: #f1f5f9;
+    color: #94a3b8;
+    cursor: not-allowed;
+  }
+  .pin-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .pin-input-wrap .login-input {
+    padding-right: 48px;
+    letter-spacing: 0.12em;
+    font-variant-numeric: tabular-nums;
+  }
+  .pin-eye-btn {
+    position: absolute;
+    right: 6px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    background: transparent;
+    border-radius: 9px;
+    font-size: 1.05rem;
+    cursor: pointer;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pin-eye-btn:hover { background: #f1f5f9; color: var(--text); }
+  .login-hint {
+    font-size: 0.77rem;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+  .login-error {
+    background: var(--danger-light);
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    border-radius: 11px;
+    padding: 10px 12px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: none;
+  }
+  .login-error.show { display: block; }
+  .btn-login-submit {
+    width: 100%;
+    min-height: 52px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--primary) 0%, #059669 100%);
+    color: #fff;
+    font-size: 1.04rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(15, 92, 92, 0.28);
+    transition: transform 0.12s, box-shadow 0.16s, opacity 0.16s;
+  }
+  .btn-login-submit:hover { box-shadow: 0 10px 24px rgba(15, 92, 92, 0.36); }
+  .btn-login-submit:active { transform: scale(0.98); }
+  .login-footer-note {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 0.77rem;
+    color: rgba(255, 255, 255, 0.86);
+  }
+
+  /* =========================================================
+     ÜST BAR & PORTAL GENEL STİLLER
+     ========================================================= */
+  .topbar {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, #147a7a 100%);
+    color: #fff;
+    padding: 14px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 4px 20px rgba(10, 66, 66, 0.25);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: rgba(255,255,255,0.16);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; border: 1px solid rgba(255,255,255,0.25);
+    flex-shrink: 0;
+  }
+  .brand h1 { font-size: 1.12rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+  .brand p { font-size: 0.78rem; opacity: 0.88; }
+
+  .user-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .student-banner {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 0.84rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .student-name-text { font-weight: 800; color: #fff; }
+  .student-chip {
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .student-chip.grup-cuz { background: #0284c7; }
+  .student-chip.grup-kuran { background: #7c3aed; }
+  .student-chip.tur-proje { background: #059669; border: 1px solid rgba(255,255,255,0.35); }
+  .student-chip.tur-diger { background: #d97706; border: 1px solid rgba(255,255,255,0.35); }
+
+  .btn {
+    border: none; border-radius: 10px; padding: 8px 14px;
+    min-height: 40px;
+    font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform 0.12s, box-shadow 0.15s, background 0.15s;
+    text-decoration: none;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-amber { background: #f59e0b; color: #1e293b; }
+  .btn-amber:hover { background: #fbbf24; }
+  .btn-light { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+  .btn-light:hover { background: rgba(255,255,255,0.28); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-success:hover { background: #047857; }
+  .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+  .btn-outline:hover { background: #f8fafc; }
+  .btn-game { background: var(--game); color: #fff; }
+  .btn-game:hover { background: #5b21b6; }
+  .btn-danger { background: #dc2626; color: #fff; }
+  .btn-danger:hover { background: #b91c1c; }
+  .btn-logout {
+    background: #ef4444;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 8px 15px;
+    min-height: 42px;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(185, 28, 28, 0.3);
+  }
+  .btn-logout:hover { background: #dc2626; }
+
+  .container { max-width: 1240px; margin: 0 auto; padding: 22px 20px 48px; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px; margin-bottom: 22px;
+  }
+  .stat-card {
+    background: var(--card); border-radius: var(--radius);
+    padding: 15px 17px; box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; gap: 13px;
+  }
+  .stat-ico {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 21px; flex-shrink: 0;
+  }
+  .stat-label { font-size: 0.74rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+  .stat-val { font-size: 1.28rem; font-weight: 800; color: var(--text); }
+  .progress-wrap { width: 100%; height: 7px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, var(--primary), #10b981); width: 0%; transition: width 0.4s ease; }
+
+  .tabs {
+    display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;
+    border-bottom: 2px solid var(--border); padding-bottom: 10px;
+  }
+  .tab-btn {
+    background: #fff; border: 1px solid var(--border); color: var(--muted);
+    padding: 10px 18px; min-height: 44px; border-radius: 10px; font-size: 0.92rem; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 12px rgba(15, 92, 92, 0.25); }
+  .tab-btn.active.game-tab { background: var(--game); border-color: var(--game); box-shadow: 0 4px 12px rgba(109, 40, 217, 0.25); }
+
+  .unit-block { margin-bottom: 26px; }
+  .unit-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px dashed #cbd5e1;
+  }
+  .unit-title { font-size: 1.05rem; font-weight: 800; color: var(--primary-dark); display: flex; align-items: center; gap: 8px; }
+  .unit-count { font-size: 0.8rem; font-weight: 700; color: var(--primary); background: var(--primary-light); padding: 3px 10px; border-radius: 999px; }
+
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+  .item-card {
+    background: var(--card); border-radius: var(--radius);
+    border: 1px solid var(--border); padding: 16px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+  }
+  .item-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1); border-color: var(--primary); }
+  .item-card.completed { border-color: #6ee7b7; background: linear-gradient(180deg, #ffffff 0%, #f0fdf9 100%); }
+  .item-card.game-card:hover { border-color: var(--game); }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .badge-page { font-size: 0.74rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--primary-light); color: var(--primary-dark); }
+  .game-card .badge-page { background: var(--game-light); color: var(--game); }
+  .status-pill { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #f1f5f9; color: var(--muted); }
+  .status-pill.done { background: var(--success-light); color: #065f46; }
+  .card-title { font-size: 1.0rem; font-weight: 700; color: var(--text); margin-top: 3px; }
+  .card-desc { font-size: 0.81rem; color: var(--muted); margin-top: 2px; }
+  .card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .card-tag-pill {
+    font-size: 0.71rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    background: #f5f3ff; color: var(--game); border: 1px solid #ddd6fe;
+  }
+  .item-card.game-locked .card-tag-pill {
+    background: #f1f5f9; color: var(--muted); border-color: #cbd5e1;
+  }
+  .card-meta {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
+    font-size: 0.75rem; color: var(--muted); padding-top: 8px; border-top: 1px solid #f1f5f9;
+  }
+  .card-actions { display: flex; gap: 8px; }
+  .card-actions .btn { flex: 1; justify-content: center; padding: 8px 10px; font-size: 0.82rem; min-height: 42px; }
+
+  .badges-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+  .badge-card {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px; text-align: center; opacity: 0.55; filter: grayscale(0.8);
+    transition: all 0.25s;
+  }
+  .badge-card.unlocked {
+    opacity: 1; filter: none; border-color: #fbbf24;
+    background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+    box-shadow: 0 6px 18px rgba(217, 119, 6, 0.14);
+  }
+  .badge-emoji { font-size: 40px; margin-bottom: 8px; }
+  .badge-name { font-weight: 800; font-size: 0.95rem; margin-bottom: 4px; }
+  .badge-req { font-size: 0.78rem; color: var(--muted); }
+
+  /* TAM EKRAN MODÜL / OYUN GÖRÜNTÜLEYİCİ */
+  .viewer-overlay {
+    position: fixed; inset: 0; background: #0f172a; z-index: 200;
+    display: none; flex-direction: column;
+  }
+  .viewer-overlay.open { display: flex; }
+  .viewer-bar {
+    background: var(--primary-dark); color: #fff; padding: 8px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    flex-wrap: wrap; box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+  .viewer-bar.game-mode { background: #4c1d95; }
+  .viewer-title { font-weight: 700; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+  .viewer-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .timer-chip {
+    background: rgba(255,255,255,0.16); padding: 4px 9px;
+    border-radius: 999px; font-size: 0.75rem; font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .viewer-frame { flex: 1; width: 100%; border: none; background: #fff; }
+
+  /* MODALLAR */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(3px); z-index: 300; display: none;
+    align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff; border-radius: 18px; max-width: 500px; width: 100%;
+    padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+    max-height: 92vh; overflow-y: auto;
+  }
+  .modal.modal-wide { max-width: 980px; }
+  .modal h2 { font-size: 1.16rem; color: var(--primary-dark); margin-bottom: 6px; }
+  .modal p.sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; color: var(--text); }
+  .form-group input, .form-group select {
+    width: 100%; padding: 10px 12px; min-height: 44px; border: 1px solid #cbd5e1;
+    border-radius: 10px; font-size: 0.95rem; outline: none; background: #fff;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 92, 92, 0.15); }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+
+  .table-scroll { width: 100%; overflow-x: auto; }
+  .report-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 8px; }
+  .report-table th, .report-table td { border: 1px solid var(--border); padding: 7px 8px; text-align: left; }
+  .report-table th { background: var(--primary-light); color: var(--primary-dark); white-space: nowrap; }
+  .report-table tbody tr.selected-row { background: #ecfdf5; }
+  .report-table tbody tr.clickable-row { cursor: pointer; }
+  .report-table tbody tr.clickable-row:hover { background: #f8fafc; }
+  .report-table tbody tr.selected-row:hover { background: #d1fae5; }
+  .hidden { display: none !important; }
+
+  /* ÖĞRETMEN KİLİDİ & OYUN KİLİDİ STİLLERİ */
+  .btn-teacher {
+    background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85);
+    border: 1px solid rgba(255,255,255,0.22); padding: 6px 11px;
+    min-height: 36px;
+    font-size: 0.76rem; font-weight: 600; border-radius: 999px;
+  }
+  .btn-teacher:hover { background: rgba(255,255,255,0.2); color: #fff; }
+  .btn-teacher.unlocked {
+    background: rgba(16, 185, 129, 0.28); border-color: #6ee7b7; color: #ecfdf5;
+  }
+
+  .group-gate-panel {
+    background: #fff; border: 2px solid #ddd6fe; border-radius: 16px;
+    padding: 16px 18px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  .group-gate-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; margin-bottom: 12px;
+  }
+  .auto-group-badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 8px 14px; border-radius: 12px; font-size: 0.86rem; font-weight: 800;
+    background: var(--game-light); color: var(--game); border: 1.5px solid #c4b5fd;
+  }
+  .auto-group-badge.cuz {
+    background: #e0f2fe; color: #0369a1; border-color: #7dd3fc;
+  }
+  .gate-status-box {
+    background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px;
+    padding: 12px 14px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .gate-status-box.unlocked { background: #ecfdf5; border-color: #6ee7b7; }
+  .gate-status-box.teacher { background: #fffbeb; border-color: #fcd34d; }
+  .gate-head-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 0.88rem; font-weight: 700;
+  }
+  .gate-prog-track {
+    width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden;
+  }
+  .gate-prog-fill {
+    height: 100%; background: linear-gradient(90deg, #7c3aed, #10b981);
+    width: 0%; transition: width 0.35s ease; border-radius: 999px;
+  }
+  .prereq-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .prereq-pill {
+    border: 1.5px solid #cbd5e1; background: #fff; color: var(--text);
+    border-radius: 10px; padding: 7px 11px; min-height: 40px; font-size: 0.79rem; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    transition: all 0.14s; text-align: left;
+  }
+  .prereq-pill:hover { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); }
+  .prereq-pill.done {
+    background: #ecfdf5; border-color: #6ee7b7; color: #065f46;
+  }
+  .prereq-pill .pct-tag {
+    background: #f1f5f9; color: #475569; padding: 1px 6px; border-radius: 999px; font-size: 0.7rem;
+  }
+  .prereq-pill.done .pct-tag { background: #d1fae5; color: #065f46; }
+
+  .item-card.game-locked {
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    border: 1.5px dashed #cbd5e1;
+  }
+  .item-card.game-locked:hover {
+    border-color: #94a3b8; transform: translateY(-2px);
+  }
+  .status-pill.locked { background: #fee2e2; color: #991b1b; }
+  .status-pill.teacher-open { background: #fef3c7; color: #92400e; }
+  .lock-card-box {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 11px;
+    padding: 10px 11px; display: flex; flex-direction: column; gap: 7px;
+  }
+  .lock-card-prog {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    font-size: 0.75rem; font-weight: 700; color: #475569;
+  }
+  .lock-missing-list {
+    display: flex; flex-direction: column; gap: 5px; margin-top: 2px;
+  }
+  .lock-missing-link {
+    width: 100%; border: 1px solid #e2e8f0; background: #f8fafc; color: #1e293b;
+    border-radius: 8px; padding: 7px 9px; min-height: 36px; font-size: 0.76rem; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+    gap: 6px; text-align: left; transition: all 0.14s;
+  }
+  .lock-missing-link:hover {
+    background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark);
+  }
+  .btn-locked { background: #64748b; color: #fff; }
+  .btn-locked:hover { background: #475569; }
+
+  .missing-detail-list {
+    list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 12px 0;
+    max-height: 46vh; overflow-y: auto;
+  }
+  .missing-detail-item {
+    background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 12px;
+    padding: 10px 12px; font-size: 0.83rem; color: #78350f;
+  }
+  .missing-detail-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    font-weight: 800; margin-bottom: 4px; color: #0f172a;
+  }
+  .missing-sub-list {
+    margin: 4px 0 0 16px; font-size: 0.78rem; color: #92400e; display: flex; flex-direction: column; gap: 3px;
+  }
+  .yasin-quick-row {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;
+  }
+  .yasin-chip-btn {
+    border: 1px solid #cbd5e1; background: #fff; color: #0f172a; border-radius: 8px;
+    padding: 5px 9px; min-height: 34px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+  }
+  .yasin-chip-btn:hover { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); }
+  .yasin-chip-btn.done { background: #d1fae5; border-color: #10b981; color: #065f46; }
+  .inline-err { color: #dc2626; font-size: 0.8rem; font-weight: 700; margin-top: 6px; min-height: 18px; }
+  .lock-chip-mini {
+    font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+    background: #fef3c7; color: #92400e; border: 1px solid #fde68a;
+  }
+  .lock-chip-mini.done { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+
+  /* ÖĞRETMEN PANELİ ÖZEL BİLEŞENLER */
+  .teacher-section {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .teacher-section h3 {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .teacher-bypass-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .teacher-controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .filter-chip {
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: var(--text);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 34px;
+  }
+  .filter-chip.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .teacher-student-actions {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.4fr) auto auto auto;
+    gap: 8px;
+    align-items: center;
+  }
+  .teacher-student-actions select {
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 0.86rem;
+    font-weight: 600;
+    background: #fff;
+  }
+  .mini-pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .mini-pill.cuz { background: #e0f2fe; color: #0369a1; }
+  .mini-pill.kuran { background: #ede9fe; color: #6d28d9; }
+  .mini-pill.proje { background: #d1fae5; color: #065f46; }
+  .mini-pill.diger { background: #fef3c7; color: #92400e; }
+  .mini-pill.ok { background: #d1fae5; color: #065f46; }
+  .mini-pill.wait { background: #fef3c7; color: #92400e; }
+  .mini-pill.empty { background: #f1f5f9; color: #64748b; }
+  .filter-sep {
+    width: 1px;
+    height: 24px;
+    background: #cbd5e1;
+    margin: 0 2px;
+  }
+
+  /* MOBİL VE TABLET UYUMLULUK (375px taşma önleme) */
+  @media (max-width: 760px) {
+    .teacher-student-actions { grid-template-columns: 1fr; }
+    .topbar { padding: 12px 14px; }
+    .brand h1 { font-size: 0.98rem; }
+    .brand p { display: none; }
+    .container { padding: 14px 12px 36px; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat-card { padding: 11px 12px; gap: 9px; }
+    .stat-val { font-size: 1.05rem; }
+    .viewer-bar { padding: 6px 10px; flex-wrap: nowrap; overflow-x: auto; gap: 6px; }
+    .viewer-title { flex-wrap: nowrap; white-space: nowrap; font-size: 0.8rem; }
+    .viewer-actions { flex-wrap: nowrap; }
+    .viewer-bar .btn { padding: 6px 9px; min-height: 36px; font-size: 0.76rem; white-space: nowrap; }
+    .login-card { padding: 22px 18px 20px; }
+  }
+  @media (max-width: 420px) {
+    .stats-grid { grid-template-columns: 1fr; }
+    .tab-btn { flex: 1 1 auto; justify-content: center; padding: 9px 10px; font-size: 0.82rem; }
+    .login-mode-btn { font-size: 0.78rem; padding: 7px 6px; }
+    .diger-branch-grid { grid-template-columns: repeat(2, 1fr); }
+    .group-choice-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     ÖĞRENCİ GİRİŞ EKRANI (ŞİFRESİZ • İKİLİ GİRİŞ)
+     ========================================================= -->
+<section class="login-screen" id="loginScreen">
+  <div class="login-teacher-corner">
+    <button type="button" class="btn btn-teacher" id="btnTeacherLockLogin" onclick="openTeacherModal()" title="Öğretmen Paneli (PIN: 1461)">🔐 Öğretmen Kilidi</button>
+  </div>
+
+  <div class="login-card">
+    <div class="login-header">
+      <div class="login-logo">📖</div>
+      <h1>5. Sınıf Kur'an-ı Kerim Portalı</h1>
+      <p>Şifresiz giriş! Kendi sınıf bölümünü seçerek kaldığın yerden devam et.</p>
+    </div>
+
+    <div class="login-mode-tabs" role="tablist" aria-label="Öğrenci giriş türü">
+      <button type="button" class="login-mode-btn active" id="tabLoginProje" role="tab" aria-selected="true" onclick="switchLoginMode('proje')">🎯 Proje Sınıfları<br><small style="font-weight:700;opacity:0.85;">(5-E / 5-F)</small></button>
+      <button type="button" class="login-mode-btn diger-mode" id="tabLoginDiger" role="tab" aria-selected="false" onclick="switchLoginMode('diger')">🌍 Diğer Sınıflar<br><small style="font-weight:700;opacity:0.85;">(5-B, 5-C, 5-D...)</small></button>
+    </div>
+
+    <div class="login-error" id="loginErrorBox"></div>
+
+    <!-- SEKME 1: PROJE SINIFLARI (5-E / 5-F) -->
+    <div id="loginPaneProje">
+      <div class="login-step">
+        <div class="login-step-label"><span class="step-num">1</span> Şubeni Seç</div>
+        <div class="branch-grid" id="loginBranchGrid"></div>
+      </div>
+
+      <div class="login-step">
+        <label class="login-step-label" for="loginStudentSelect"><span class="step-num">2</span> Listeden Kendi Adını Seç</label>
+        <select class="login-select" id="loginStudentSelect" disabled onchange="onLoginStudentChange()">
+          <option value="">Önce yukarıdan şubeni seç...</option>
+        </select>
+        <div class="proje-group-preview" id="projeGroupPreview">
+          <span id="projePreviewName">—</span>
+          <span class="mini-pill" id="projePreviewGroup">—</span>
+        </div>
+        <div class="login-hint">Şifre istenmez; çalışma grubun (Cüz / Kur'an) otomatik atanır.</div>
+      </div>
+
+      <button type="button" class="btn-login-submit" onclick="submitProjeLogin()">🚀 Giriş Yap</button>
+    </div>
+
+    <!-- SEKME 2: DİĞER SINIFLAR -->
+    <div id="loginPaneDiger" class="hidden">
+      <div class="login-step">
+        <div class="login-step-label"><span class="step-num">1</span> Şubeni Seç</div>
+        <div class="diger-branch-grid" id="digerBranchGrid">
+          <button type="button" class="branch-btn diger-branch-btn" data-branch="5-B" onclick="selectDigerBranch('5-B')">5-B</button>
+          <button type="button" class="branch-btn diger-branch-btn" data-branch="5-C" onclick="selectDigerBranch('5-C')">5-C</button>
+          <button type="button" class="branch-btn diger-branch-btn" data-branch="5-D" onclick="selectDigerBranch('5-D')">5-D</button>
+          <button type="button" class="branch-btn diger-branch-btn" data-branch="5-G" onclick="selectDigerBranch('5-G')">5-G</button>
+          <button type="button" class="branch-btn diger-branch-btn" data-branch="5-H" onclick="selectDigerBranch('5-H')">5-H</button>
+          <button type="button" class="branch-btn diger-branch-btn" data-branch="Diğer" onclick="selectDigerBranch('Diğer')">Diğer</button>
+        </div>
+      </div>
+
+      <div class="login-step">
+        <label class="login-step-label" for="digerNameInput"><span class="step-num">2</span> Adın ve Soyadının Baş Harfi</label>
+        <input
+          type="text"
+          class="login-input"
+          id="digerNameInput"
+          maxlength="40"
+          autocomplete="off"
+          placeholder="Örn: Yasin U."
+          oninput="hideLoginError()"
+          onkeydown="if(event.key==='Enter') submitDigerLogin()"
+        >
+        <div class="login-hint">Gizlilik için gerçek soyadını yazma; sadece baş harfini yaz (Örn: Yasin U.).</div>
+      </div>
+
+      <div class="login-step">
+        <div class="login-step-label"><span class="step-num">3</span> Çalışma Grubunu Seç</div>
+        <div class="group-choice-grid">
+          <button type="button" class="group-choice-btn cuz" id="btnDigerGroupCuz" onclick="selectDigerGroup('cuz')">
+            <span>📘 Cüz Grubu</span>
+            <small>Harfler, yazılış ve harekeler</small>
+          </button>
+          <button type="button" class="group-choice-btn kuran" id="btnDigerGroupKuran" onclick="selectDigerGroup('kuran')">
+            <span>🕌 Kur'an Grubu</span>
+            <small>Yâsîn Suresi ve tilavet</small>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-login-submit" onclick="submitDigerLogin()">🚀 Portala Giriş Yap</button>
+    </div>
+  </div>
+
+  <div class="login-footer-note">
+    💾 Çalışmaların bu cihazda kendi profiline özel kaydedilir. Ders bitiminde <strong>🚪 Çıkış Yap</strong> butonuna basmayı unutma!
+  </div>
+</section>
+
+<!-- PROJE ÖĞRENCİSİ GİRİŞ ONAY MODALI -->
+<div class="modal-backdrop" id="loginConfirmModal">
+  <div class="modal" style="max-width: 440px;">
+    <h2>👋 Giriş Onayı</h2>
+    <p class="sub">Yanlışlıkla arkadaşının profiline girmemek için bilgilerini kontrol et:</p>
+    <div class="confirm-student-box">
+      <div class="confirm-student-q" id="loginConfirmText">Merhaba —, — — —, bu sen misin?</div>
+      <div class="confirm-student-meta" id="loginConfirmMeta"></div>
+    </div>
+    <div class="modal-actions" style="justify-content: space-between; margin-top: 18px;">
+      <button type="button" class="btn btn-outline" onclick="closeLoginConfirmModal()">← Hayır, Değiştir</button>
+      <button type="button" class="btn btn-success" id="btnConfirmProjeLogin" onclick="confirmProjeLogin()">✅ Evet, Benim! Giriş Yap</button>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     ANA PORTAL (GİRİŞ SONRASI GÖRÜNÜR)
+     ========================================================= -->
+<header class="topbar hidden" id="portalHeader">
+  <div class="brand">
+    <div class="brand-icon">📖</div>
+    <div>
+      <h1>5. Sınıf Kur'an-ı Kerim Etkileşimli Öğrenme Portalı</h1>
+      <p>Bireysel Öğrenme Hızına Uyarlanabilir Modüller &amp; Oyun Arenası • TÜBİTAK 2204-B</p>
+    </div>
+  </div>
+  <div class="user-controls">
+    <div class="student-banner" id="hdrStudentBanner" title="Aktif öğrenci profili">
+      <span>👤</span>
+      <span class="student-name-text" id="hdrStudentName">—</span>
+      <span class="student-chip" id="hdrStudentClass">—</span>
+      <span class="student-chip" id="hdrStudentGroup">—</span>
+      <span class="student-chip" id="hdrStudentType">—</span>
+    </div>
+    <button type="button" class="btn btn-amber" onclick="openReportModal()">📊 Rapor</button>
+    <button type="button" class="btn btn-teacher" id="btnTeacherLock" onclick="openTeacherModal()" title="Öğretmen Paneli (Oyun kilitleri, özet tablo ve yedekler)">🔐 Öğretmen Kilidi</button>
+    <button type="button" class="btn btn-logout" onclick="logoutStudent()" title="Çalışmalarını kaydedip güvenli çıkış yap">🚪 Çıkış Yap</button>
+  </div>
+</header>
+
+<main class="container hidden" id="portalMain">
+  <section class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-ico" style="background: var(--primary-light); color: var(--primary);">📚</div>
+      <div style="flex:1;">
+        <div class="stat-label">Tamamlanan Modül</div>
+        <div class="stat-val"><span id="statModDone">0</span> / <span id="statModTotal">0</span></div>
+        <div class="progress-wrap"><div class="progress-bar" id="barMod"></div></div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-ico" style="background: var(--game-light); color: var(--game);">🎮</div>
+      <div style="flex:1;">
+        <div class="stat-label">Oynanan Oyun</div>
+        <div class="stat-val"><span id="statGameDone">0</span> / <span id="statGameTotal">0</span></div>
+        <div class="progress-wrap"><div class="progress-bar" id="barGame" style="background: linear-gradient(90deg,#6d28d9,#a855f7);"></div></div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-ico" style="background: #e0f2fe; color: #0369a1;">🔊</div>
+      <div>
+        <div class="stat-label">Toplam Dinleme</div>
+        <div class="stat-val" id="statAudio">0</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-ico" style="background: var(--accent-light); color: var(--accent);">⏱️</div>
+      <div>
+        <div class="stat-label">Çalışma Süresi</div>
+        <div class="stat-val" id="statTime">0 sn</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-ico" style="background: var(--success-light); color: var(--success);">🏅</div>
+      <div>
+        <div class="stat-label">Kazanılan Rozet</div>
+        <div class="stat-val"><span id="statBadges">0</span> / <span id="statBadgeTotal">0</span></div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tabs">
+    <button type="button" class="tab-btn active" id="tabModules" onclick="switchTab('modules')">📘 Ders Modülleri (<span id="tabModCount">0</span>)</button>
+    <button type="button" class="tab-btn game-tab" id="tabGames" onclick="switchTab('games')">🎮 Oyun Arenası (<span id="tabGameCount">0</span>)</button>
+    <button type="button" class="tab-btn" id="tabBadges" onclick="switchTab('badges')">🏅 Başarı Rozetleri (<span id="tabBadgeCount">0</span>)</button>
+  </nav>
+
+  <section id="viewModules"></section>
+  <section id="viewGames" class="hidden"></section>
+  <section id="viewBadges" class="hidden"></section>
+</main>
+
+<!-- TAM EKRAN MODÜL / OYUN GÖRÜNTÜLEYİCİ -->
+<div class="viewer-overlay" id="viewerOverlay">
+  <div class="viewer-bar" id="viewerBar">
+    <div class="viewer-title">
+      <button type="button" class="btn btn-light" onclick="closeViewer()">← Portala Dön</button>
+      <span id="viewerName">Modül Başlığı</span>
+      <span class="timer-chip" id="viewerTimer">⏱️ 00:00</span>
+      <span class="timer-chip" id="viewerAudioChip">🔊 0 dinleme</span>
+    </div>
+    <div class="viewer-actions">
+      <button type="button" class="btn btn-light" id="btnViewerFullscreen" onclick="toggleViewerFullscreen()" title="Tam ekran aç veya kapat">⛶ Tam Ekran</button>
+      <button type="button" class="btn btn-success" id="btnToggleDone" onclick="toggleCurrentDone()">✓ Tamamladım</button>
+      <a class="btn btn-light" id="btnOpenNewTab" href="#" target="_blank">↗ Yeni Sekme</a>
+    </div>
+  </div>
+  <iframe class="viewer-frame" id="viewerFrame" src="about:blank" allow="fullscreen; autoplay" allowfullscreen></iframe>
+</div>
+
+<!-- ARAŞTIRMA RAPORU MODALI -->
+<div class="modal-backdrop" id="reportModal">
+  <div class="modal modal-wide" style="max-width: 860px;">
+    <h2>📊 Öğrenci Süreç ve Araştırma Raporu</h2>
+    <p class="sub" id="reportSummaryText"></p>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+      <button type="button" class="btn btn-success" onclick="exportCSV(false)">⬇️ Bu Öğrencinin Raporunu İndir (.csv)</button>
+      <button type="button" class="btn btn-primary" onclick="exportCSV(true)">📦 Bu PC'deki Tüm Öğrencileri İndir (.csv)</button>
+    </div>
+    <div class="table-scroll" id="reportTableWrap"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary" onclick="closeReportModal()">Kapat</button>
+    </div>
+  </div>
+</div>
+
+<!-- KİLİTLİ OYUN / EKSİK AŞAMA UYARI MODALI -->
+<div class="modal-backdrop" id="lockInfoModal">
+  <div class="modal" style="max-width: 600px;">
+    <h2 id="lockInfoTitle">🔒 Bu Oyun Henüz Kilitli</h2>
+    <p class="sub" id="lockInfoSub"></p>
+    <div id="lockInfoBody"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" onclick="closeLockInfoModal()">Kapat</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODÜLDEN ÇIKIŞ EKSİK UYARI MODALI -->
+<div class="modal-backdrop" id="exitWarnModal">
+  <div class="modal" style="max-width: 560px;">
+    <h2 id="exitWarnTitle">⚠️ Bu Modül Henüz %80'e Ulaşmadı</h2>
+    <p class="sub" id="exitWarnSub">Bu modülü tamamlamak için en az %80'ini bitirmelisin:</p>
+    <ul class="missing-detail-list" id="exitWarnList"></ul>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" onclick="forceCloseViewer()">← Yine de Portala Dön</button>
+      <button type="button" class="btn btn-primary" onclick="closeExitWarnModal()">📖 Çalışmaya Devam Et</button>
+    </div>
+  </div>
+</div>
+
+<!-- ÖĞRETMEN PANELİ MODALI (ŞİFRE: 1461) -->
+<div class="modal-backdrop" id="teacherModal">
+  <div class="modal" id="teacherModalDialog" style="max-width: 440px;">
+    <h2>🔐 Öğretmen Paneli</h2>
+
+    <!-- PIN GİRİŞ EKRANI -->
+    <div id="teacherLockedView">
+      <p class="sub">Oyun kilitlerini yönetmek, bu bilgisayardaki öğrenci ilerlemelerini görmek, öğrenci sıfırlamak veya JSON yedek almak/yüklemek için öğretmen şifresini girin.</p>
+      <div class="form-group">
+        <label for="inpTeacherPin">Öğretmen Şifresi</label>
+        <input type="password" inputmode="numeric" id="inpTeacherPin" placeholder="Şifreyi girin" autocomplete="off" onkeydown="if(event.key==='Enter') submitTeacherPin()">
+        <div class="inline-err" id="teacherPinErr"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" onclick="closeTeacherModal()">Vazgeç</button>
+        <button type="button" class="btn btn-primary" onclick="submitTeacherPin()">🔓 Panele Gir</button>
+      </div>
+    </div>
+
+    <!-- AÇILMIŞ ÖĞRETMEN PANELİ -->
+    <div id="teacherUnlockedView" class="hidden">
+      <p class="sub" id="teacherStatusSub">Öğretmen yetkisi doğrulandı. Aşağıdan oyun kilitlerini, öğrenci ilerlemelerini ve yedekleri yönetebilirsiniz.</p>
+
+      <!-- 1) Oturumluk Oyun Kilidi Bypass -->
+      <div class="teacher-section">
+        <h3>🎮 Oturumluk Oyun Kilidi (Bypass)</h3>
+        <div class="teacher-bypass-bar">
+          <div style="font-size:0.83rem; color:var(--text);" id="teacherBypassInfo">Normal %80 kilit kuralları devrede.</div>
+          <button type="button" class="btn btn-success" id="btnToggleBypass" onclick="toggleTeacherBypass()">🔓 Bu Oturum İçin Tüm Oyunları Aç</button>
+        </div>
+      </div>
+
+      <!-- 2) Seçili Öğrenci Yedek & Sıfırlama -->
+      <div class="teacher-section">
+        <h3>🧰 Seçili Öğrenci İşlemleri (Yedek İndir / Yükle / Sıfırla)</h3>
+        <div class="teacher-student-actions">
+          <select id="teacherStudentSelect" onchange="onTeacherSelectChange()"></select>
+          <button type="button" class="btn btn-primary" onclick="downloadSelectedStudentBackup()" title="Seçili öğrencinin tüm verilerini .json olarak indir">⬇️ Yedek İndir (.json)</button>
+          <button type="button" class="btn btn-success" onclick="triggerBackupUpload()" title="Başka bilgisayardan alınan .json yedeğini yükle">⬆️ Yedek Yükle</button>
+          <button type="button" class="btn btn-danger" onclick="resetSelectedStudentProfile()" title="Seçili öğrencinin tüm ilerlemesini sıfırla">🗑️ İlerlemeyi Sıfırla</button>
+        </div>
+        <input type="file" id="teacherBackupFileInput" accept=".json,application/json" class="hidden" onchange="handleBackupFileSelected(event)">
+        <div style="font-size:0.76rem; color:var(--muted); margin-top:7px;">
+          İpucu: <strong>Yedek Yükle</strong> ile seçilen `.json` dosyasındaki öğrenci profili (`kuran5_profil_proje_...` veya `kuran5_profil_diger_...`) otomatik güncellenir; öğrenci şu an oturum açmışsa canlı ekrana anında yansır.
+        </div>
+      </div>
+
+      <!-- 3) Bu Bilgisayardaki Öğrenci Özet Tablosu -->
+      <div class="teacher-section">
+        <h3>📋 Bu Bilgisayardaki Öğrenci İlerleme Özeti</h3>
+        <div class="teacher-controls-row">
+          <button type="button" class="filter-chip active" id="fltAll" onclick="setTeacherBranchFilter('ALL')">Tümü</button>
+          <button type="button" class="filter-chip" id="fltProje" onclick="setTeacherBranchFilter('PROJE')">🎯 Proje Sınıfları</button>
+          <button type="button" class="filter-chip" id="fltDiger" onclick="setTeacherBranchFilter('DIGER')">🌍 Diğer Sınıflar</button>
+          <span class="filter-sep" aria-hidden="true"></span>
+          <button type="button" class="filter-chip" id="flt5E" onclick="setTeacherBranchFilter('5-E')">5-E</button>
+          <button type="button" class="filter-chip" id="flt5F" onclick="setTeacherBranchFilter('5-F')">5-F</button>
+          <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.79rem; font-weight:700; color:var(--muted); margin-left:auto; cursor:pointer;">
+            <input type="checkbox" id="chkShowAllRoster" onchange="renderTeacherSummaryTable()"> Henüz giriş yapmayan proje öğrencilerini de göster
+          </label>
+        </div>
+        <div class="table-scroll" id="teacherSummaryWrap"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" onclick="exportCSV(true)">📦 Tüm PC CSV İndir</button>
+        <button type="button" class="btn btn-amber" onclick="lockTeacherPanel()">🔒 Öğretmen Oturumunu Kapat</button>
+        <button type="button" class="btn btn-primary" onclick="closeTeacherModal()">Kapat</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Kök dizindeki yerel öğrenci listesi (çevrimdışı) -->
+<script src="ogrenciler.js"></script>
+<script>
+/* =========================================================
+   1. MÜFREDAT MODÜLLERİ, OYUNLAR VE ROZETLER (KORUNDU)
+   ========================================================= */
+const UNITS = [
+  {
+    id: 'u1',
+    title: '1. Bölüm: Harfler ve Harekeler',
+    icon: '🔤',
+    items: [
+      { id: 'm01', page: 'Sayfa 17', title: 'Kur\'an Harflerini Tanıyalım', desc: 'Harflerin isimleri, ince–kalın ve peltek özellikleri', file: 'moduller/sablon_sayfa17_harfler.html' },
+      { id: 'm02', page: 'Sayfa 22–23', title: 'Harflerin Başta, Ortada, Sonda Yazılışı', desc: 'Bitişen ve ayrı yazılan harflerin konumları', file: 'moduller/sablon_sayfa22_23_basta-ortada-sonda.html' },
+      { id: 'm03', page: 'Sayfa 27–28', title: 'Üstün Harekesi', desc: 'İnce harflerde "e", kalın harflerde "a" okunuşu ve 25 kelime okuyuşu', file: 'moduller/sablon_sayfa27_28_ustun_5sinif.html' },
+      { id: 'm04', page: 'Sayfa 30–31', title: 'Esre Harekesi', desc: 'İnce harflerde "i", kalın harflerde "ı" okunuşu ve 25 kelime okuyuşu', file: 'moduller/sablon_sayfa30_31_esre_5sinif.html' },
+      { id: 'm05', page: 'Sayfa 33–34', title: 'Ötre Harekesi', desc: 'İnce harflerde "ü", kalın harflerde "u" okunuşu ve 25 kelime okuyuşu', file: 'moduller/sablon_sayfa33_34_otre_5sinif.html' }
+    ]
+  },
+  {
+    id: 'u2',
+    title: '2. Bölüm: Cezim, Şedde ve Tenvin',
+    icon: '⚡',
+    items: [
+      { id: 'm06', page: 'Sayfa 52–54', title: 'Cezim', desc: 'Harfleri birbirine bağlayarak durdurma kuralı', file: 'moduller/sablon_sayfa52_54_cezim_5sinif.html' },
+      { id: 'm07', page: 'Sayfa 55–56', title: 'Şedde', desc: 'Üzerinde şedde olan harfi iki harf gibi tutarak okuma', file: 'moduller/sablon_sayfa55_56_sedde_5sinif.html' },
+      { id: 'm08', page: 'Sayfa 59–64', title: 'Tenvin', desc: 'İki üstün, iki esre ve iki ötre okunuşları', file: 'moduller/sablon_sayfa59_64_tenvin_5sinif.html' }
+    ]
+  },
+  {
+    id: 'u3',
+    title: '3. Bölüm: Med Harfleri ve Asar–Çeker',
+    icon: '〰️',
+    items: [
+      { id: 'm09', page: 'Sayfa 80–82', title: 'Med Harfi Elif (ا)', desc: 'Üstünlü harfi bir elif miktarı uzatma', file: 'moduller/sablon_sayfa80_82_med_elif_5sinif.html' },
+      { id: 'm10', page: 'Sayfa 83–84', title: 'Med Harfi Vav (و)', desc: 'Ötreli harfi bir elif miktarı uzatma', file: 'moduller/sablon_sayfa83_84_med_vav_5sinif.html' },
+      { id: 'm11', page: 'Sayfa 85–86', title: 'Med Harfi Ye (ي)', desc: 'Esreli harfi bir elif miktarı uzatma', file: 'moduller/sablon_sayfa85_86_med_ye_5sinif.html' },
+      { id: 'm12', page: 'Sayfa 90–91', title: 'Âsar ve Çeker', desc: 'Dik çizgi (çeker) ile uzatma uygulamaları', file: 'moduller/sablon_sayfa90_91_asar_ceker_5sinif.html' }
+    ]
+  },
+  {
+    id: 'u4',
+    title: '4. Bölüm: Özel Okuma Kuralları',
+    icon: '⭐',
+    items: [
+      { id: 'm13', page: 'Sayfa 96–97', title: 'Lafzatullah\'ın Okunuşu', desc: 'Öncesi üstün/ötre iken kalın, esre iken ince okunuş', file: 'moduller/sablon_sayfa96_97_lafzatullah_5sinif.html' },
+      { id: 'm14', page: 'Sayfa 98–99', title: 'Med ve Kasır', desc: 'Uzun med işareti (ٓ) ve kasır (قصر) kuralı', file: 'moduller/sablon_sayfa98_99_med_kasir_5sinif.html' },
+      { id: 'm15', page: 'Sayfa 100–101', title: 'Zamirinin Okunuşu', desc: 'Zamir harfinin uzatıldığı ve kısa okunduğu durumlar', file: 'moduller/sablon_sayfa100_101_zamir_5sinif.html' },
+      { id: 'm16', page: 'Sayfa 102', title: 'Hurufımukattaa', desc: 'Sure başlarındaki kesik harflerin okunuşu', file: 'moduller/sablon_sayfa102_hurufimukattaa_5sinif.html' }
+    ]
+  },
+  {
+    id: 'u5',
+    title: '5. Bölüm: Sure ve Ayet Tilavet Uygulamaları',
+    icon: '🕌',
+    items: [
+      { id: 'm26', page: "Kur'an Grubu • Atölye", title: '🔬 5. Sınıf Okuma Kuralları Mikro-Atölyesi', desc: 'İnce/Kalın Râ & Lafzatullah, Med–Kasır, Vakıf–Vasl ve Zor Kelime Hece Parçalama • 4 Sekme + Mini Tamir', file: 'kuran_okuma_atolyesi.html', kuranFeatured: true },
+      { id: 'm17', page: 'Sayfa 109', title: 'Fâtiha Suresi', desc: 'Kelime/ayet modu, sesli takip ve tilavet tamiri', file: 'moduller/sablon_sayfa109_fatiha_5sinif_v2.html' },
+      { id: 'm18', page: 'Sayfa 108', title: 'Bakara Suresi (1–5. Ayetler)', desc: 'Elif-Lâm-Mîm ve ilk 5 ayet etkileşimli çalışma', file: 'moduller/sablon_sayfa108_bakara_1_5_5sinif.html' },
+      { id: 'm19', page: 'Sayfa 107', title: 'Bakara Suresi (6–16. Ayetler)', desc: 'Ayet ayet takip, oyunlar ve Tilavet Tamir İstasyonu', file: 'moduller/sablon_sayfa107_bakara_6_16_5sinif.html' },
+      { id: 'm20', page: 'Yâsîn • Sayfa 1', title: 'Yâsîn Suresi 1. Sayfa (1–12. Ayetler)', desc: 'Mushaf 439. sayfa • Canlı kelime takibi, oyunlar ve tilavet tamiri', file: 'moduller/yasin_sayfa1.html' },
+      { id: 'm21', page: 'Yâsîn • Sayfa 2', title: 'Yâsîn Suresi 2. Sayfa (13–27. Ayetler)', desc: 'Mushaf 440. sayfa • Canlı kelime takibi, oyunlar ve tilavet tamiri', file: 'moduller/yasin_sayfa2.html' },
+      { id: 'm22', page: 'Yâsîn • Sayfa 3', title: 'Yâsîn Suresi 3. Sayfa (28–40. Ayetler)', desc: 'Mushaf 441. sayfa • Canlı kelime takibi, oyunlar ve tilavet tamiri', file: 'moduller/yasin_sayfa3.html' },
+      { id: 'm23', page: 'Yâsîn • Sayfa 4', title: 'Yâsîn Suresi 4. Sayfa (41–54. Ayetler)', desc: 'Mushaf 442. sayfa • Canlı kelime takibi, oyunlar ve tilavet tamiri', file: 'moduller/yasin_sayfa4.html' },
+      { id: 'm24', page: 'Yâsîn • Sayfa 5', title: 'Yâsîn Suresi 5. Sayfa (55–70. Ayetler)', desc: 'Mushaf 443. sayfa • Canlı kelime takibi, oyunlar ve tilavet tamiri', file: 'moduller/yasin_sayfa5.html' },
+      { id: 'm25', page: 'Yâsîn • Sayfa 6', title: 'Yâsîn Suresi 6. Sayfa (71–83. Ayetler)', desc: 'Mushaf 444. sayfa (Son) • Canlı kelime takibi, oyunlar ve tilavet tamiri', file: 'moduller/yasin_sayfa6.html' }
+    ]
+  }
+];
+
+const GAMES = [
+  { id: 'g01', tag: 'Strateji', title: 'Ada Fethi: Kur\'an Takımadası', desc: 'Soruları doğru bilerek adaları fethet!', file: 'oyunlar/ada_fethi_kur_an_tak_madas_5_s_n_f.html' },
+  { id: 'g02', tag: 'Filo Savaşı', title: 'Amiral Battı: Kur\'an Filosu', desc: 'Okuma kurallarını bil, rakip filoyu bul!', file: 'oyunlar/amiral_batt_kur_an_filosu_5_s_n_f.html' },
+  { id: 'g03', tag: 'Düello', title: 'Hedef 4: Kur\'an Strateji Düellosu', desc: '4 taşı art arda sıralayarak maçı kazan!', file: 'oyunlar/hedef_4_kur_an_strateji_d_ellosu_5_s_n_f.html' },
+  { id: 'g04', tag: 'Kart Düellosu', title: 'Kale Kuşatması: Kur\'an Kart Düellosu', desc: 'Mancınıklı kale savaşında kuralları konuştur!', file: 'oyunlar/kale_ku_atmas_kur_an_kart_d_ellosu_5_s_n_f.html' },
+  { id: 'g05', tag: 'Maç Modu', title: 'Kur\'an Futbolu (Yapay Zekaya Karşı)', desc: 'Kolay, orta ve zor seviyede yapay zekaya gol at!', file: 'oyunlar/kur_an_futbolu_yapay_zekaya_kar_5_s_n_f.html' },
+  {
+    id: 'g06',
+    tag: 'Yarış',
+    tags: ['5. Sınıf', '1-2 Kişilik', 'Yarış'],
+    title: 'Nitro & Vites Düellosu',
+    desc: 'Doğru cevaplarla vites yükselt, Süper Turbo ile rakiplerini geç! Hem tek kişilik (bota karşı) hem de akıllı tahtada 2 kişilik oynanabilir.',
+    file: 'oyunlar/nitro-vites-duellosu.html'
+  },
+  {
+    id: 'g07',
+    tag: 'Refleks & Yarış',
+    tags: ['5. Sınıf', 'Tek Kişilik', 'Refleks & Yarış'],
+    title: 'Kur\'an Yarışı: 3 Şeritli Kapı Yarışı',
+    desc: '3 şeritli 3D otoyolda doğru cevap kapısından geç, altın topla ve garajda arabanı modifiye et!',
+    file: 'oyunlar/uc-seritli-kapi-yarisi.html'
+  },
+  {
+    id: 'g08',
+    tag: 'Macera',
+    tags: ['5. Sınıf', '3D Açık Dünya', 'Macera'],
+    title: 'Kur\'an Kaşifi 3D: 4 Dünya Büyük Macera',
+    desc: 'Yeşil Köy, Karlı Vadi, Altın Çöl ve Dev Kale dünyalarını 3D gez, kafesteki arkadaşlarını kurtar ve Kur\'an Kaşifi Tacı\'nı kazan!',
+    file: 'oyunlar/kuran-kasifi-3d.html'
+  },
+  {
+    id: 'g09',
+    tag: 'Yarış',
+    tags: ['5. Sınıf', 'Kariyer Modu', 'Yarış'],
+    title: 'Kur\'an Grand Prix: 4 Etaplı Şampiyonluk',
+    desc: '4 farklı temalı pistte şampiyonluk puanı topla, Pit-Stop alanıyla hatalarını telafi et ve sezon kupasını kaldır!',
+    file: 'oyunlar/kuran-grand-prix.html'
+  }
+];
+
+const ALL_MODULES = UNITS.flatMap(u => u.items);
+const ALL_ITEMS = [...ALL_MODULES, ...GAMES];
+
+const BADGES = [
+  { id: 'b1', emoji: '🌱', name: 'İlk Adım', req: 'En az 1 ders modülünü tamamla', check: (st) => countDone(st, ALL_MODULES) >= 1 },
+  { id: 'b2', emoji: '🔤', name: 'Harf & Hareke Ustası', req: `1. Bölümdeki ${UNITS[0].items.length} modülü tamamla`, check: (st) => UNITS[0].items.every(i => isModuleEffectivelyDone(st, i.id)) },
+  { id: 'b3', emoji: '〰️', name: 'Med & Kural Kâşifi', req: `3. ve 4. Bölümdeki ${UNITS[2].items.length + UNITS[3].items.length} modülü tamamla`, check: (st) => [...UNITS[2].items, ...UNITS[3].items].every(i => isModuleEffectivelyDone(st, i.id)) },
+  { id: 'b4', emoji: '🕌', name: 'Tilavet Yıldızı', req: 'Fâtiha ve Bakara (1–16) modüllerini tamamla', check: (st) => ['m17', 'm18', 'm19'].every(id => isModuleEffectivelyDone(st, id)) },
+  { id: 'b7', emoji: '🌙', name: 'Yâsîn Tilavet Ustası', req: 'Yâsîn Suresi\'nin 6 sayfasını tamamla', check: (st) => ['m20', 'm21', 'm22', 'm23', 'm24', 'm25'].every(id => isModuleEffectivelyDone(st, id)) },
+  { id: 'b5', emoji: '🎮', name: 'Oyun Şampiyonu', req: 'En az 3 farklı oyunu oyna', check: (st) => GAMES.filter(g => (st.items[g.id]?.visits || 0) > 0).length >= 3 },
+  { id: 'b6', emoji: '🏆', name: '5. Sınıf Kur\'an Elçisi', req: `Tüm ${ALL_MODULES.length} ders modülünü tamamla`, check: (st) => countDone(st, ALL_MODULES) === ALL_MODULES.length }
+];
+
+/* =========================================================
+   2. İZOLE PROFİL & KİLİT SABİTLERİ
+   ========================================================= */
+const PROFILE_PREFIX = 'kuran5_profil_';
+const ACTIVE_STUDENT_KEY = 'kuran5_active_student_no';
+const SESSION_STUDENT_KEY = 'kuran5_session_student_no';
+const LOCK_STORAGE_KEY = 'kuran5_game_lock_v1';
+const TEACHER_PANEL_KEY = 'kuran5_teacher_panel_auth_v1';
+const TEACHER_BYPASS_KEY = 'kuran5_teacher_unlock_session_v1';
+const TEACHER_PIN = '1461';
+
+const COMPLETION_THRESHOLD = 80;
+const YASIN_IDS = ['m20', 'm21', 'm22', 'm23', 'm24', 'm25'];
+const PREREQ_MOD_IDS = ['m02', 'm03', 'm04', 'm05', 'm20', 'm21'];
+const ALL_TRACKED_MOD_IDS = ['m01', 'm02', 'm03', 'm04', 'm05', 'm26', ...YASIN_IDS];
+
+const DEFAULT_MISSING = {
+  m01: ['1. Bölüm (Harf Dinleme): 28 harfi dinle', '2. Bölüm: 3 harf oyununu (Harf Sepeti, Benzer Harfler, 60 Sn Harf Avı) geç — En az %80 hedefi'],
+  m02: ['1. Bölüm (Yazılış İnceleme): 28 harfin yazılışını incele', '2. Bölüm: 3 yazılış oyununu (Konum Bul, Birleşme Köprüsü, Kelime Dedektifi) geç — Toplam en az %80'],
+  m03: ['Sayfa 27 (Üstünlü Harfler): 28 harfi dinle', 'Sayfa 28 (Kelime Okuyuşları): 25 kelimeyi dinle', '2. Bölüm: 3 üstün oyununu geç — Toplam en az %80'],
+  m04: ['Sayfa 30 (Esreli Harfler): 28 harfi dinle', 'Sayfa 31 (Kelime Okuyuşları): 25 kelimeyi dinle', '2. Bölüm: 3 esre oyununu geç — Toplam en az %80'],
+  m05: ['Sayfa 33 (Ötreli Harfler): 28 harfi dinle', 'Sayfa 34 (Kelime Okuyuşları): 25 kelimeyi dinle', '2. Bölüm: 3 ötre oyununu geç — Toplam en az %80'],
+  m26: ['4 Mikro-Atölye sekmesinin (Râ/Lafzatullah, Med–Kasır, Durak/Geçiş, Zor Kelime) tamamında en az %80 başarıya ulaş'],
+  m20: ['1. Bölüm: Yâsîn 1. Sayfa (1–12. Ayetler) bölümlerini dinle', '2. Bölüm: 4 tilavet oyununu geç — Toplam en az %80'],
+  m21: ['1. Bölüm: Yâsîn 2. Sayfa (13–27. Ayetler) bölümlerini dinle', '2. Bölüm: 4 tilavet oyununu geç — Toplam en az %80'],
+  m22: ['1. Bölüm: Yâsîn 3. Sayfa bölümlerini dinle', '2. Bölüm: 4 tilavet oyununu geç — Toplam en az %80'],
+  m23: ['1. Bölüm: Yâsîn 4. Sayfa bölümlerini dinle', '2. Bölüm: 4 tilavet oyununu geç — Toplam en az %80'],
+  m24: ['1. Bölüm: Yâsîn 5. Sayfa bölümlerini dinle', '2. Bölüm: 4 tilavet oyununu geç — Toplam en az %80'],
+  m25: ['1. Bölüm: Yâsîn 6. Sayfa bölümlerini dinle', '2. Bölüm: 4 tilavet oyununu geç — Toplam en az %80']
+};
+
+// Tüm 25 ders modülü ve 5 bağımsız oyunun yerel storage anahtarları (öğrenci bazlı tam izolasyon)
+const ALL_SUBMODULE_STORAGE_KEYS = [
+  // Ön koşul modülleri (11 dosya)
+  'kuran5_sayfa17_stars_v4', 'kuran5_sayfa17_badges_v4', 'kuran5_sayfa17_hunt_best_v4', 'kuran5_sayfa17_mistakes_v4',
+  'kuran5_s22_23_seen_v1', 'kuran5_s22_23_badges_v1', 'kuran5_s22_23_mistakes_v1',
+  'kuran5_s27_28_lstars_v1', 'kuran5_s27_28_wstars_v1', 'kuran5_s27_28_badges_v1', 'kuran5_s27_28_mistakes_v1',
+  'kuran5_s30_31_lstars_v1', 'kuran5_s30_31_wstars_v1', 'kuran5_s30_31_badges_v1', 'kuran5_s30_31_mistakes_v1',
+  'kuran5_s33_34_lstars_v1', 'kuran5_s33_34_wstars_v1', 'kuran5_s33_34_badges_v1', 'kuran5_s33_34_mistakes_v1',
+  'kuran_yasin_sayfa1_stars_v1', 'kuran_yasin_sayfa1_badges_v1', 'kuran_yasin_sayfa1_mistakes_v1', 'kuran_yasin_sayfa1_sync_v1',
+  'kuran_yasin_sayfa2_stars_v1', 'kuran_yasin_sayfa2_badges_v1', 'kuran_yasin_sayfa2_mistakes_v1', 'kuran_yasin_sayfa2_sync_v1',
+  'kuran_yasin_sayfa3_stars_v1', 'kuran_yasin_sayfa3_badges_v1', 'kuran_yasin_sayfa3_mistakes_v1', 'kuran_yasin_sayfa3_sync_v1',
+  'kuran_yasin_sayfa4_stars_v1', 'kuran_yasin_sayfa4_badges_v1', 'kuran_yasin_sayfa4_mistakes_v1', 'kuran_yasin_sayfa4_sync_v1',
+  'kuran_yasin_sayfa5_stars_v1', 'kuran_yasin_sayfa5_badges_v1', 'kuran_yasin_sayfa5_mistakes_v1', 'kuran_yasin_sayfa5_sync_v1',
+  'kuran_yasin_sayfa6_stars_v1', 'kuran_yasin_sayfa6_badges_v1', 'kuran_yasin_sayfa6_mistakes_v1', 'kuran_yasin_sayfa6_sync_v1',
+  // Diğer 14 ders modülü
+  'kuran_s52_54_cezim_stars_v1', 'kuran_s52_54_cezim_badges_v1', 'kuran_s52_54_cezim_mistakes_v1',
+  'kuran_s55_56_sedde_stars_v1', 'kuran_s55_56_sedde_badges_v1', 'kuran_s55_56_sedde_mistakes_v1',
+  'kuran_s59_64_tenvin_stars_v1', 'kuran_s59_64_tenvin_badges_v1', 'kuran_s59_64_tenvin_mistakes_v1',
+  'kuran_s80_82_med_elif_stars_v1', 'kuran_s80_82_med_elif_badges_v1', 'kuran_s80_82_med_elif_mistakes_v1',
+  'kuran_s83_84_med_vav_stars_v1', 'kuran_s83_84_med_vav_badges_v1', 'kuran_s83_84_med_vav_mistakes_v1',
+  'kuran_s85_86_med_ye_stars_v1', 'kuran_s85_86_med_ye_badges_v1', 'kuran_s85_86_med_ye_mistakes_v1',
+  'kuran_s90_91_asar_ceker_stars_v1', 'kuran_s90_91_asar_ceker_badges_v1', 'kuran_s90_91_asar_ceker_mistakes_v1',
+  'kuran_s96_97_lafzatullah_stars_v1', 'kuran_s96_97_lafzatullah_badges_v1', 'kuran_s96_97_lafzatullah_mistakes_v1',
+  'kuran_s98_99_med_kasir_stars_v1', 'kuran_s98_99_med_kasir_badges_v1', 'kuran_s98_99_med_kasir_mistakes_v1',
+  'kuran_s100_101_zamir_stars_v1', 'kuran_s100_101_zamir_badges_v1', 'kuran_s100_101_zamir_mistakes_v1',
+  'kuran_s102_mukattaa_stars_v1', 'kuran_s102_mukattaa_badges_v1', 'kuran_s102_mukattaa_mistakes_v1',
+  'kuran_s109_fatiha_stars_v2', 'kuran_s109_fatiha_badges_v2', 'kuran_s109_fatiha_mistakes_v2', 'kuran_s109_fatiha_sync_v2',
+  'kuran_s108_bakara1_5_stars_v2', 'kuran_s108_bakara1_5_badges_v2', 'kuran_s108_bakara1_5_mistakes_v2', 'kuran_s108_bakara1_5_sync_v2',
+  'kuran_s107_bakara6_16_stars_v2', 'kuran_s107_bakara6_16_badges_v2', 'kuran_s107_bakara6_16_mistakes_v2', 'kuran_s107_bakara6_16_sync_v2',
+  // 5. Sınıf Okuma Kuralları Mikro-Atölyesi (m26)
+  'kuran5_okuma_atolyesi_state_v1', 'kuran5_okuma_atolyesi_mistakes_v1',
+  // 9 Bağımsız Oyun profili
+  'ada_fethi_kuran_5_profile_v1',
+  'amiral_batti_kuran_5_profile_v1',
+  'hedef4_kuran_5_profile_v1',
+  'kale_kusatmasi_kuran_5_profile_v1',
+  'kuran_futbolu_ai_5_profile_v1',
+  'nitro_vites_duello_5_v1',
+  'kuran_yarisi_3serit_5_v1',
+  'kuran_kasifi_3d_4dunya_v1',
+  'kuran_grand_prix_5_v1'
+];
+const SUBMODULE_KEY_SET = new Set(ALL_SUBMODULE_STORAGE_KEYS);
+
+const PREREQ_GROUPS = {
+  cuz: {
+    id: 'cuz',
+    name: 'Cüz Grubu',
+    icon: '📘',
+    stages: [
+      { key: 'm02', modId: 'm02', label: 'Başta, Ortada ve Sonda Yazılışlar (Sayfa 22–23)', type: 'single' },
+      { key: 'm03', modId: 'm03', label: 'Üstün Harekesi + 25 Kelime Okuyuşu (Sayfa 27–28)', type: 'single' },
+      { key: 'm04', modId: 'm04', label: 'Esre Harekesi + 25 Kelime Okuyuşu (Sayfa 30–31)', type: 'single' },
+      { key: 'm05', modId: 'm05', label: 'Ötre Harekesi + 25 Kelime Okuyuşu (Sayfa 33–34)', type: 'single' }
+    ]
+  },
+  kuran: {
+    id: 'kuran',
+    name: "Kur'an Grubu",
+    icon: '🕌',
+    stages: [
+      { key: 'm20', modId: 'm20', label: 'Yâsîn Suresi 1. Sayfa (1–12. Ayetler)', type: 'single' },
+      { key: 'm21', modId: 'm21', label: 'Yâsîn Suresi 2. Sayfa (13–27. Ayetler)', type: 'single' }
+    ]
+  }
+};
+
+/* =========================================================
+   3. ÇALIŞMA DURUMU DEĞİŞKENLERİ
+   ========================================================= */
+let activeProfile = null;
+let activeTab = 'modules';
+let currentOpenItem = null;
+let sessionStartMs = null;
+let lastTimerFlushMs = null;
+let sessionAudioCount = 0;
+let timerInterval = null;
+let autoSaveInterval = null;
+let loginMode = 'proje';
+let selectedLoginBranch = '';
+let selectedDigerBranch = '';
+let selectedDigerGroup = '';
+let pendingConfirmStudent = null;
+let teacherBranchFilter = 'ALL';
+let teacherSelectedProfileId = '';
+
+/* =========================================================
+   4. ÖĞRENCİ LİSTESİ & İZOLE PROFİL YÖNETİMİ
+      - Proje Sınıfları: kuran5_profil_proje_${ogrenci.id}
+      - Diğer Sınıflar:  kuran5_profil_diger_${sinif}_${temizAd}
+   ========================================================= */
+function getRoster() {
+  return Array.isArray(window.OGRENCILER) ? window.OGRENCILER : [];
+}
+
+function getStudentFromRosterById(studentId) {
+  const target = String(studentId || '').trim();
+  if (!target) return null;
+  return getRoster().find(s => String(s.id || '').trim() === target) || null;
+}
+
+function slugifyStudentName(rawName) {
+  const cleaned = String(rawName || '')
+    .trim()
+    .replace(/[Çç]/g, 'c')
+    .replace(/[Ğğ]/g, 'g')
+    .replace(/[İIıi]/g, 'i')
+    .replace(/[Öö]/g, 'o')
+    .replace(/[Şş]/g, 's')
+    .replace(/[Üü]/g, 'u')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '');
+  return cleaned || 'ogrenci';
+}
+
+function makeProjeProfileId(studentId) {
+  return 'proje_' + String(studentId || '').trim();
+}
+
+function makeDigerProfileId(sinif, rawName) {
+  return 'diger_' + String(sinif || 'Diğer').trim() + '_' + slugifyStudentName(rawName);
+}
+
+function profileKey(profileId) {
+  const raw = String(profileId || '').trim();
+  if (raw.startsWith(PROFILE_PREFIX)) return raw;
+  return PROFILE_PREFIX + raw;
+}
+
+function extractProfileIdFromKey(storageKey) {
+  const k = String(storageKey || '').trim();
+  return k.startsWith(PROFILE_PREFIX) ? k.slice(PROFILE_PREFIX.length) : k;
+}
+
+function inferOgrenciTuru(profileId, rawObj) {
+  const pid = extractProfileIdFromKey(profileId);
+  if (pid.startsWith('proje_')) return 'proje';
+  if (pid.startsWith('diger_')) return 'diger';
+  if (rawObj && (rawObj.ogrenciTuru === 'proje' || rawObj.ogrenciTuru === 'diger')) {
+    return rawObj.ogrenciTuru;
+  }
+  return 'proje';
+}
+
+function createEmptyProfile(stu) {
+  const nowStr = new Date().toLocaleString('tr-TR');
+  const tur = stu.ogrenciTuru === 'diger' ? 'diger' : 'proje';
+  const pid = stu.profileId
+    ? extractProfileIdFromKey(stu.profileId)
+    : (tur === 'proje' ? makeProjeProfileId(stu.id) : makeDigerProfileId(stu.sinif, stu.ad));
+  const grupVal = stu.grup === 'kuran' ? 'kuran' : 'cuz';
+  return {
+    version: 2,
+    profileId: pid,
+    storageKey: profileKey(pid),
+    id: tur === 'proje' ? String(stu.id || pid.replace(/^proje_/, '')).trim() : pid,
+    ogrenciTuru: tur,
+    sinif: stu.sinif || '',
+    ad: stu.ad || '',
+    grup: grupVal,
+    grupEtiket: stu.grupEtiket || (grupVal === 'kuran' ? "Kur'an" : 'Cüz'),
+    createdAt: nowStr,
+    lastLoginAt: nowStr,
+    lastSavedAt: nowStr,
+    items: {},
+    lockState: { modules: {} },
+    moduleStorage: {},
+    telemetryEvents: []
+  };
+}
+
+function normalizeProfile(rawObj, fallbackStu, forcedProfileId) {
+  const pidCandidate = forcedProfileId
+    || rawObj?.profileId
+    || (fallbackStu && fallbackStu.profileId)
+    || (fallbackStu && fallbackStu.ogrenciTuru === 'diger' ? makeDigerProfileId(fallbackStu.sinif, fallbackStu.ad) : null)
+    || (fallbackStu && fallbackStu.id ? makeProjeProfileId(fallbackStu.id) : null)
+    || (rawObj && rawObj.ogrenciTuru === 'diger' ? makeDigerProfileId(rawObj.sinif, rawObj.ad) : null)
+    || (rawObj && rawObj.id ? makeProjeProfileId(rawObj.id) : null)
+    || (rawObj && rawObj.no ? String(rawObj.no).trim() : '');
+
+  const pid = extractProfileIdFromKey(pidCandidate);
+  const tur = (fallbackStu && fallbackStu.ogrenciTuru)
+    || inferOgrenciTuru(pid, rawObj);
+
+  let rosterStu = null;
+  if (tur === 'proje') {
+    const stuId = (fallbackStu && fallbackStu.id)
+      || (pid.startsWith('proje_') ? pid.slice('proje_'.length) : '')
+      || rawObj?.id
+      || '';
+    rosterStu = getStudentFromRosterById(stuId);
+  }
+
+  const baseStu = rosterStu
+    ? Object.assign({}, rosterStu, { ogrenciTuru: 'proje', profileId: makeProjeProfileId(rosterStu.id) })
+    : (fallbackStu || {
+        profileId: pid,
+        id: rawObj?.id || pid,
+        ogrenciTuru: tur,
+        sinif: rawObj?.sinif || '',
+        ad: rawObj?.ad || '',
+        grup: rawObj?.grup || 'cuz',
+        grupEtiket: rawObj?.grupEtiket || (rawObj?.grup === 'kuran' ? "Kur'an" : 'Cüz')
+      });
+
+  const empty = createEmptyProfile(baseStu);
+  const p = Object.assign(empty, rawObj || {});
+
+  if (rosterStu) {
+    p.profileId = makeProjeProfileId(rosterStu.id);
+    p.storageKey = profileKey(p.profileId);
+    p.id = String(rosterStu.id).trim();
+    p.ogrenciTuru = 'proje';
+    p.sinif = rosterStu.sinif;
+    p.ad = rosterStu.ad;
+    p.grup = rosterStu.grup === 'kuran' ? 'kuran' : 'cuz';
+    p.grupEtiket = rosterStu.grupEtiket || (p.grup === 'kuran' ? "Kur'an" : 'Cüz');
+  } else {
+    p.profileId = pid || p.profileId;
+    p.storageKey = profileKey(p.profileId);
+    p.ogrenciTuru = tur;
+    p.id = p.id || p.profileId;
+    if (fallbackStu && fallbackStu.sinif) p.sinif = fallbackStu.sinif;
+    if (fallbackStu && fallbackStu.ad) p.ad = fallbackStu.ad;
+    if (fallbackStu && fallbackStu.grup) {
+      p.grup = fallbackStu.grup === 'kuran' ? 'kuran' : 'cuz';
+      p.grupEtiket = p.grup === 'kuran' ? "Kur'an" : 'Cüz';
+    } else {
+      p.grup = p.grup === 'kuran' ? 'kuran' : 'cuz';
+      p.grupEtiket = p.grupEtiket || (p.grup === 'kuran' ? "Kur'an" : 'Cüz');
+    }
+  }
+
+  delete p.no;
+  if (!p.items || typeof p.items !== 'object') p.items = {};
+  Object.keys(p.items).forEach(k => {
+    if (p.items[k] && typeof p.items[k] === 'object' && !p.items[k].ogrenciTuru) {
+      p.items[k].ogrenciTuru = p.ogrenciTuru;
+    }
+  });
+  if (!p.lockState || typeof p.lockState !== 'object') p.lockState = { modules: {} };
+  if (!p.lockState.modules || typeof p.lockState.modules !== 'object') p.lockState.modules = {};
+  if (!p.moduleStorage || typeof p.moduleStorage !== 'object') p.moduleStorage = {};
+  if (!Array.isArray(p.telemetryEvents)) p.telemetryEvents = [];
+  reevaluateProfileCompletion(p);
+  return p;
+}
+
+function safeParseStorageJson(str, fallback) {
+  if (typeof str !== 'string') return fallback;
+  try {
+    const parsed = JSON.parse(str);
+    return parsed !== null && parsed !== undefined ? parsed : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+function computePercentFromModuleStorage(ms, modId) {
+  if (!ms || typeof ms !== 'object') return null;
+  if (modId === 'm01') {
+    if (!ms.kuran5_sayfa17_stars_v4 && !ms.kuran5_sayfa17_badges_v4) return null;
+    const stars = safeParseStorageJson(ms.kuran5_sayfa17_stars_v4, []);
+    const badges = safeParseStorageJson(ms.kuran5_sayfa17_badges_v4, {});
+    const doneL = Array.isArray(stars) ? Math.min(28, new Set(stars).size) : 0;
+    const ratio = ((doneL / 28) + (badges.g1 ? 1 : 0) + (badges.g2 ? 1 : 0) + (badges.g3 ? 1 : 0)) / 4;
+    return Math.min(100, Math.round(ratio * 100));
+  }
+  if (modId === 'm02') {
+    if (!ms.kuran5_s22_23_seen_v1 && !ms.kuran5_s22_23_badges_v1) return null;
+    const seen = safeParseStorageJson(ms.kuran5_s22_23_seen_v1, []);
+    const badges = safeParseStorageJson(ms.kuran5_s22_23_badges_v1, {});
+    const doneL = Array.isArray(seen) ? Math.min(28, new Set(seen).size) : 0;
+    const ratio = ((doneL / 28) + (badges.g1 ? 1 : 0) + (badges.g2 ? 1 : 0) + (badges.g3 ? 1 : 0)) / 4;
+    return Math.min(100, Math.round(ratio * 100));
+  }
+  const harekeMap = {
+    m03: { l: 'kuran5_s27_28_lstars_v1', w: 'kuran5_s27_28_wstars_v1', b: 'kuran5_s27_28_badges_v1' },
+    m04: { l: 'kuran5_s30_31_lstars_v1', w: 'kuran5_s30_31_wstars_v1', b: 'kuran5_s30_31_badges_v1' },
+    m05: { l: 'kuran5_s33_34_lstars_v1', w: 'kuran5_s33_34_wstars_v1', b: 'kuran5_s33_34_badges_v1' }
+  };
+  if (harekeMap[modId]) {
+    const cfg = harekeMap[modId];
+    if (!ms[cfg.l] && !ms[cfg.w] && !ms[cfg.b]) return null;
+    const ls = safeParseStorageJson(ms[cfg.l], []);
+    const ws = safeParseStorageJson(ms[cfg.w], []);
+    const badges = safeParseStorageJson(ms[cfg.b], {});
+    const doneL = Array.isArray(ls) ? Math.min(28, new Set(ls).size) : 0;
+    const doneW = Array.isArray(ws) ? Math.min(25, new Set(ws).size) : 0;
+    const ratio = ((doneL / 28) + (doneW / 25) + (badges.g1 ? 1 : 0) + (badges.g2 ? 1 : 0) + (badges.g3 ? 1 : 0)) / 5;
+    return Math.min(100, Math.round(ratio * 100));
+  }
+  const yasinMap = {
+    m20: { s: 'kuran_yasin_sayfa1_stars_v1', b: 'kuran_yasin_sayfa1_badges_v1', total: 13 },
+    m21: { s: 'kuran_yasin_sayfa2_stars_v1', b: 'kuran_yasin_sayfa2_badges_v1', total: 16 }
+  };
+  if (yasinMap[modId]) {
+    const cfg = yasinMap[modId];
+    if (!ms[cfg.s] && !ms[cfg.b]) return null;
+    const stars = safeParseStorageJson(ms[cfg.s], []);
+    const badges = safeParseStorageJson(ms[cfg.b], {});
+    const doneV = Array.isArray(stars) ? Math.min(cfg.total, new Set(stars).size) : 0;
+    const ratio = ((doneV / cfg.total) + (badges.g1 ? 1 : 0) + (badges.g2 ? 1 : 0) + (badges.g3 ? 1 : 0) + (badges.g4 ? 1 : 0)) / 5;
+    return Math.min(100, Math.round(ratio * 100));
+  }
+  if (modId === 'm26') {
+    if (!ms.kuran5_okuma_atolyesi_state_v1) return null;
+    const st = safeParseStorageJson(ms.kuran5_okuma_atolyesi_state_v1, null);
+    if (!st || typeof st !== 'object') return null;
+    const b = st.badges || {};
+    const p = st.bestPct || {};
+    let doneTabs = 0;
+    let acc = 0;
+    ['t1', 't2', 't3', 't4'].forEach(k => {
+      const best = Math.max(0, Math.min(100, Math.round(p[k] || 0)));
+      if (b[k] || best >= 80) { doneTabs += 1; acc += 25; }
+      else { acc += Math.min(19, Math.floor((best / 80) * 19)); }
+    });
+    return doneTabs === 4 ? 100 : Math.min(79, acc);
+  }
+  return null;
+}
+
+function reevaluateProfileCompletion(profile) {
+  if (!profile || typeof profile !== 'object') return false;
+  if (!profile.items || typeof profile.items !== 'object') profile.items = {};
+  if (!profile.lockState || typeof profile.lockState !== 'object') profile.lockState = { modules: {} };
+  if (!profile.lockState.modules || typeof profile.lockState.modules !== 'object') profile.lockState.modules = {};
+
+  let changed = false;
+  ALL_TRACKED_MOD_IDS.forEach(modId => {
+    const cur = profile.lockState.modules[modId];
+    const fromStoragePct = computePercentFromModuleStorage(profile.moduleStorage, modId);
+    if (!cur && fromStoragePct === null) return;
+
+    const storedPct = cur && typeof cur.percent === 'number'
+      ? Math.max(0, Math.min(100, Math.round(cur.percent)))
+      : (cur && cur.completed ? 100 : 0);
+    const bestPct = fromStoragePct !== null ? Math.max(storedPct, fromStoragePct) : storedPct;
+    const prevDone = !!(cur && cur.completed);
+    const isDone = prevDone || bestPct >= COMPLETION_THRESHOLD;
+
+    if (!cur || cur.completed !== isDone || cur.percent !== bestPct || (isDone && Array.isArray(cur.missing) && cur.missing.length > 0)) {
+      const modMeta = ALL_MODULES.find(m => m.id === modId);
+      profile.lockState.modules[modId] = {
+        completed: isDone,
+        percent: bestPct,
+        missing: isDone ? [] : (Array.isArray(cur?.missing) && cur.missing.length ? cur.missing : (DEFAULT_MISSING[modId] || [])),
+        title: cur?.title || (modMeta ? modMeta.title : ''),
+        updatedAt: cur?.updatedAt || new Date().toLocaleString('tr-TR'),
+        ts: typeof cur?.ts === 'number' ? cur.ts : Date.now()
+      };
+      changed = true;
+    }
+
+    if (isDone) {
+      const rec = ensureItemRecord(profile, modId);
+      if (!rec.done) {
+        rec.done = true;
+        rec.lastAccess = rec.lastAccess || new Date().toLocaleString('tr-TR');
+        changed = true;
+      }
+    }
+  });
+  return changed;
+}
+
+function loadSavedProfile(profileId) {
+  const pid = extractProfileIdFromKey(profileId);
+  if (!pid) return null;
+  try {
+    const raw = localStorage.getItem(profileKey(pid));
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        return normalizeProfile(parsed, null, pid);
+      }
+    }
+  } catch (e) {}
+  return null;
+}
+
+function loadOrCreateProjeProfile(studentId) {
+  const rosterStu = getStudentFromRosterById(studentId);
+  if (!rosterStu) return null;
+  const pid = makeProjeProfileId(rosterStu.id);
+  const existing = loadSavedProfile(pid);
+  if (existing) return existing;
+  return createEmptyProfile(Object.assign({}, rosterStu, { ogrenciTuru: 'proje', profileId: pid }));
+}
+
+function loadOrCreateDigerProfile(sinif, rawName, grup) {
+  const cleanDisplayName = String(rawName || '').trim().replace(/\s+/g, ' ');
+  const pid = makeDigerProfileId(sinif, cleanDisplayName);
+  const grupVal = grup === 'kuran' ? 'kuran' : 'cuz';
+  const grupEtiket = grupVal === 'kuran' ? "Kur'an" : 'Cüz';
+  const stuInfo = {
+    profileId: pid,
+    id: pid,
+    ogrenciTuru: 'diger',
+    sinif: String(sinif || 'Diğer').trim(),
+    ad: cleanDisplayName,
+    grup: grupVal,
+    grupEtiket
+  };
+  const existing = loadSavedProfile(pid);
+  if (existing) {
+    existing.ad = cleanDisplayName;
+    existing.sinif = stuInfo.sinif;
+    existing.grup = grupVal;
+    existing.grupEtiket = grupEtiket;
+    existing.ogrenciTuru = 'diger';
+    return existing;
+  }
+  return createEmptyProfile(stuInfo);
+}
+
+function saveStudentProfile(profile) {
+  if (!profile || !profile.profileId) return;
+  profile.storageKey = profileKey(profile.profileId);
+  profile.lastSavedAt = new Date().toLocaleString('tr-TR');
+  try {
+    localStorage.setItem(profile.storageKey, JSON.stringify(profile));
+  } catch (e) {}
+}
+
+function listAllSavedProfiles() {
+  const list = [];
+  const seen = new Set();
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith(PROFILE_PREFIX)) continue;
+      const pid = extractProfileIdFromKey(k);
+      if (!pid || seen.has(pid)) continue;
+      const p = loadSavedProfile(pid);
+      if (p) {
+        seen.add(pid);
+        list.push(p);
+      }
+    }
+  } catch (e) {}
+  return list.sort((a, b) => {
+    const turCmp = (a.ogrenciTuru === 'proje' ? 0 : 1) - (b.ogrenciTuru === 'proje' ? 0 : 1);
+    if (turCmp !== 0) return turCmp;
+    const clsCmp = (a.sinif || '').localeCompare(b.sinif || '', 'tr');
+    if (clsCmp !== 0) return clsCmp;
+    return (a.ad || '').localeCompare(b.ad || '', 'tr');
+  });
+}
+
+function clearLiveWorkspaceKeys() {
+  ALL_SUBMODULE_STORAGE_KEYS.forEach(k => {
+    try { localStorage.removeItem(k); } catch (e) {}
+  });
+  try { localStorage.removeItem(LOCK_STORAGE_KEY); } catch (e) {}
+  ALL_TRACKED_MOD_IDS.forEach(id => {
+    try { localStorage.removeItem('kuran5_mod_reset_epoch_' + id); } catch (e) {}
+  });
+}
+
+function restoreProfileToLiveWorkspace(profile) {
+  clearLiveWorkspaceKeys();
+  if (!profile) return;
+  const ms = profile.moduleStorage || {};
+  Object.keys(ms).forEach(k => {
+    if (!SUBMODULE_KEY_SET.has(k)) return;
+    if (typeof ms[k] === 'string') {
+      try { localStorage.setItem(k, ms[k]); } catch (e) {}
+    }
+  });
+  const lockPayload = {
+    selectedGroup: profile.grup,
+    resetEpoch: 0,
+    modules: JSON.parse(JSON.stringify(profile.lockState?.modules || {}))
+  };
+  try {
+    localStorage.setItem(LOCK_STORAGE_KEY, JSON.stringify(lockPayload));
+    localStorage.setItem(ACTIVE_STUDENT_KEY, String(profile.profileId));
+  } catch (e) {}
+}
+
+function writeLiveLockState(profile) {
+  if (!profile) return;
+  const lockPayload = {
+    selectedGroup: profile.grup,
+    resetEpoch: 0,
+    modules: JSON.parse(JSON.stringify(profile.lockState?.modules || {}))
+  };
+  try {
+    localStorage.setItem(LOCK_STORAGE_KEY, JSON.stringify(lockPayload));
+  } catch (e) {}
+}
+
+function syncLockStateFromLiveStorage(profile) {
+  if (!profile) return;
+  try {
+    const raw = localStorage.getItem(LOCK_STORAGE_KEY);
+    if (!raw) return;
+    const stored = JSON.parse(raw);
+    if (!stored || !stored.modules || typeof stored.modules !== 'object') return;
+    if (!profile.lockState) profile.lockState = { modules: {} };
+    if (!profile.lockState.modules) profile.lockState.modules = {};
+    Object.keys(stored.modules).forEach(modId => {
+      if (!ALL_TRACKED_MOD_IDS.includes(modId)) return;
+      const sm = stored.modules[modId];
+      if (!sm || typeof sm !== 'object') return;
+      const cur = profile.lockState.modules[modId];
+      const smTs = typeof sm.ts === 'number' ? sm.ts : 0;
+      const curTs = cur && typeof cur.ts === 'number' ? cur.ts : 0;
+      // Modül doğrudan yeni sekmeden yazdıysa (ts alanı olmayabilir) veya daha yeniyse güncelle;
+      // postMessage ile yeni güncellenmiş bir kaydı eski snapshot ile ezme.
+      const isDirectModuleWrite = typeof sm.ts !== 'number' && cur && (
+        !!sm.completed !== !!cur.completed ||
+        sm.percent !== cur.percent ||
+        sm.updatedAt !== cur.updatedAt
+      );
+      if (cur && !isDirectModuleWrite && smTs < curTs) return;
+
+      const rawPct = typeof sm.percent === 'number'
+        ? Math.max(0, Math.min(100, Math.round(sm.percent)))
+        : (sm.completed ? 100 : 0);
+      const isDone = !!sm.completed || rawPct >= COMPLETION_THRESHOLD;
+      profile.lockState.modules[modId] = {
+        completed: isDone,
+        percent: rawPct,
+        missing: isDone ? [] : (Array.isArray(sm.missing) ? sm.missing : []),
+        title: sm.title || '',
+        updatedAt: sm.updatedAt || new Date().toLocaleString('tr-TR'),
+        ts: smTs || Date.now()
+      };
+      if (isDone) {
+        const rec = ensureItemRecord(profile, modId);
+        if (!rec.done) {
+          rec.done = true;
+          rec.lastAccess = new Date().toLocaleString('tr-TR');
+        }
+      }
+    });
+    reevaluateProfileCompletion(profile);
+  } catch (e) {}
+}
+
+function captureLiveWorkspaceIntoProfile(profile) {
+  if (!profile || !profile.profileId) return;
+  // Açık oturum süresini (çift saymadan) profil kaydına ekle
+  if (activeProfile && activeProfile.profileId === profile.profileId) {
+    flushSessionSeconds();
+  }
+  const snap = {};
+  ALL_SUBMODULE_STORAGE_KEYS.forEach(k => {
+    try {
+      const val = localStorage.getItem(k);
+      if (val !== null) snap[k] = val;
+    } catch (e) {}
+  });
+  profile.moduleStorage = snap;
+  syncLockStateFromLiveStorage(profile);
+  saveStudentProfile(profile);
+}
+
+function flushSessionSeconds() {
+  if (!activeProfile || !currentOpenItem || !lastTimerFlushMs) return;
+  const now = Date.now();
+  const delta = Math.floor((now - lastTimerFlushMs) / 1000);
+  if (delta > 0) {
+    const rec = ensureItemRecord(activeProfile, currentOpenItem.id);
+    rec.seconds = (rec.seconds || 0) + delta;
+    rec.lastAccess = new Date().toLocaleString('tr-TR');
+    lastTimerFlushMs += delta * 1000;
+  }
+}
+
+/* =========================================================
+   5. YARDIMCI FONKSİYONLAR & %80 KİLİT DEĞERLENDİRME
+   ========================================================= */
+function ensureItemRecord(profile, id) {
+  if (!profile.items) profile.items = {};
+  if (!profile.items[id]) {
+    profile.items[id] = {
+      visits: 0,
+      seconds: 0,
+      audioPlays: 0,
+      interactions: 0,
+      tamirCount: 0,
+      done: false,
+      lastAccess: null,
+      ogrenciTuru: profile.ogrenciTuru || 'proje'
+    };
+  } else if (!profile.items[id].ogrenciTuru) {
+    profile.items[id].ogrenciTuru = profile.ogrenciTuru || 'proje';
+  }
+  return profile.items[id];
+}
+
+function getModLockState(profile, modId) {
+  const m = profile?.lockState?.modules?.[modId];
+  if (m && typeof m === 'object') {
+    const pct = typeof m.percent === 'number'
+      ? Math.max(0, Math.min(100, Math.round(m.percent)))
+      : (m.completed ? 100 : 0);
+    const completed = !!m.completed || pct >= COMPLETION_THRESHOLD;
+    return {
+      completed,
+      percent: pct,
+      missing: completed
+        ? []
+        : (Array.isArray(m.missing) && m.missing.length
+            ? m.missing
+            : (DEFAULT_MISSING[modId] || [`Bu modülü tamamlamak için en az %${COMPLETION_THRESHOLD}'ini bitirmelisin`]))
+    };
+  }
+  return {
+    completed: false,
+    percent: 0,
+    missing: DEFAULT_MISSING[modId] || [`Bu modülü tamamlamak için en az %${COMPLETION_THRESHOLD}'ini bitirmelisin`]
+  };
+}
+
+function isModuleEffectivelyDone(profile, modId) {
+  if (!profile) return false;
+  if (PREREQ_MOD_IDS.includes(modId)) {
+    return getModLockState(profile, modId).completed;
+  }
+  return !!profile.items?.[modId]?.done;
+}
+
+function countDone(profile, list) {
+  if (!profile) return 0;
+  return list.filter(x => isModuleEffectivelyDone(profile, x.id)).length;
+}
+
+function formatDuration(sec) {
+  sec = Math.max(0, Math.floor(sec || 0));
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return m === 0 ? `${s} sn` : `${m} dk ${s} sn`;
+}
+
+function formatMMSS(sec) {
+  return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+}
+
+function escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[ch]));
+}
+
+function isTeacherPanelAuthed() {
+  try { return sessionStorage.getItem(TEACHER_PANEL_KEY) === '1'; } catch (e) { return false; }
+}
+
+function isTeacherBypassActive() {
+  try { return sessionStorage.getItem(TEACHER_BYPASS_KEY) === '1'; } catch (e) { return false; }
+}
+
+function evaluateStage(profile, stage) {
+  const ms = getModLockState(profile, stage.modId);
+  const targetRatio = ms.completed ? 100 : Math.min(99, Math.round((ms.percent / COMPLETION_THRESHOLD) * 100));
+  return {
+    stage,
+    completed: ms.completed,
+    percent: ms.percent,
+    targetPercent: targetRatio,
+    targetModId: stage.modId,
+    missing: ms.missing
+  };
+}
+
+function evaluateGroupLock(profile, includeTeacherBypass = true) {
+  const targetProfile = profile || activeProfile;
+  const gId = targetProfile ? targetProfile.grup : null;
+  const teacherBypass = includeTeacherBypass && isTeacherBypassActive();
+  if (!gId || !PREREQ_GROUPS[gId]) {
+    return { hasGroup: false, group: null, stages: [], doneCount: 0, totalCount: 0, overallPercent: 0, allDone: false, unlocked: teacherBypass, teacherBypass };
+  }
+  const group = PREREQ_GROUPS[gId];
+  const stages = group.stages.map(s => evaluateStage(targetProfile, s));
+  const doneCount = stages.filter(s => s.completed).length;
+  const totalCount = stages.length;
+  const allDone = doneCount === totalCount;
+  const overallPercent = totalCount > 0
+    ? (allDone ? 100 : Math.min(99, Math.round(stages.reduce((acc, s) => acc + s.targetPercent, 0) / totalCount)))
+    : 0;
+  return {
+    hasGroup: true,
+    group,
+    stages,
+    doneCount,
+    totalCount,
+    overallPercent,
+    allDone,
+    unlocked: allDone || teacherBypass,
+    teacherBypass
+  };
+}
+
+function isModulePrereqForStudent(profile, modId) {
+  if (!profile) return false;
+  if (profile.grup === 'cuz') {
+    return ['m02', 'm03', 'm04', 'm05'].includes(modId);
+  }
+  if (profile.grup === 'kuran') {
+    return ['m20', 'm21'].includes(modId);
+  }
+  return false;
+}
+
+/* =========================================================
+   6. ŞİFRESİZ İKİLİ ÖĞRENCİ GİRİŞ EKRANI & ÇIKIŞ AKIŞI
+   ========================================================= */
+function initLoginUI() {
+  const roster = getRoster();
+  const grid = document.getElementById('loginBranchGrid');
+  const errBox = document.getElementById('loginErrorBox');
+  if (!roster.length) {
+    errBox.textContent = '⚠️ Proje öğrenci listesi (ogrenciler.js) yüklenemedi. Diğer Sınıflar sekmesinden giriş yapabilirsiniz.';
+    errBox.classList.add('show');
+    grid.innerHTML = '';
+  } else {
+    const branches = Array.from(new Set(roster.map(s => s.sinif))).sort((a, b) => a.localeCompare(b, 'tr'));
+    grid.innerHTML = branches.map(br =>
+      `<button type="button" class="branch-btn proje-branch-btn" data-branch="${escapeHtml(br)}" onclick="selectLoginBranch('${escapeHtml(br)}')">🏫 ${escapeHtml(br)}</button>`
+    ).join('');
+  }
+  resetLoginForm();
+}
+
+function switchLoginMode(mode) {
+  loginMode = mode === 'diger' ? 'diger' : 'proje';
+  hideLoginError();
+  const isProje = loginMode === 'proje';
+  document.getElementById('loginPaneProje').classList.toggle('hidden', !isProje);
+  document.getElementById('loginPaneDiger').classList.toggle('hidden', isProje);
+  const btnProje = document.getElementById('tabLoginProje');
+  const btnDiger = document.getElementById('tabLoginDiger');
+  btnProje.classList.toggle('active', isProje);
+  btnDiger.classList.toggle('active', !isProje);
+  btnProje.setAttribute('aria-selected', isProje ? 'true' : 'false');
+  btnDiger.setAttribute('aria-selected', !isProje ? 'true' : 'false');
+}
+
+function resetLoginForm() {
+  selectedLoginBranch = '';
+  selectedDigerBranch = '';
+  selectedDigerGroup = '';
+  pendingConfirmStudent = null;
+
+  document.querySelectorAll('.proje-branch-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.diger-branch-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('btnDigerGroupCuz')?.classList.remove('active');
+  document.getElementById('btnDigerGroupKuran')?.classList.remove('active');
+
+  const sel = document.getElementById('loginStudentSelect');
+  sel.innerHTML = '<option value="">Önce yukarıdan şubeni seç...</option>';
+  sel.disabled = true;
+
+  const preview = document.getElementById('projeGroupPreview');
+  if (preview) preview.classList.remove('show');
+
+  const digerInp = document.getElementById('digerNameInput');
+  if (digerInp) digerInp.value = '';
+
+  closeLoginConfirmModal();
+  hideLoginError();
+}
+
+function selectLoginBranch(branch) {
+  selectedLoginBranch = branch;
+  hideLoginError();
+  document.querySelectorAll('.proje-branch-btn').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-branch') === branch);
+  });
+  const students = getRoster()
+    .filter(s => s.sinif === branch)
+    .sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
+  const sel = document.getElementById('loginStudentSelect');
+  sel.innerHTML = '<option value="">Listeden kendi adını seç...</option>' +
+    students.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.ad)}</option>`).join('');
+  sel.disabled = false;
+  document.getElementById('projeGroupPreview').classList.remove('show');
+  sel.focus();
+}
+
+function onLoginStudentChange() {
+  hideLoginError();
+  const chosenId = document.getElementById('loginStudentSelect').value;
+  const preview = document.getElementById('projeGroupPreview');
+  if (!chosenId) {
+    preview.classList.remove('show');
+    return;
+  }
+  const stu = getStudentFromRosterById(chosenId);
+  if (!stu) {
+    preview.classList.remove('show');
+    return;
+  }
+  const grpText = stu.grup === 'kuran' ? "🕌 Kur'an Grubu" : '📘 Cüz Grubu';
+  document.getElementById('projePreviewName').textContent = `${stu.sinif} • ${stu.ad}`;
+  const grpBadge = document.getElementById('projePreviewGroup');
+  grpBadge.textContent = grpText;
+  grpBadge.className = 'mini-pill ' + (stu.grup === 'kuran' ? 'kuran' : 'cuz');
+  preview.classList.add('show');
+}
+
+function selectDigerBranch(branch) {
+  selectedDigerBranch = branch;
+  hideLoginError();
+  document.querySelectorAll('.diger-branch-btn').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-branch') === branch);
+  });
+  const inp = document.getElementById('digerNameInput');
+  if (inp && !inp.value.trim()) {
+    setTimeout(() => inp.focus(), 40);
+  }
+}
+
+function selectDigerGroup(grp) {
+  selectedDigerGroup = grp === 'kuran' ? 'kuran' : 'cuz';
+  hideLoginError();
+  document.getElementById('btnDigerGroupCuz').classList.toggle('active', selectedDigerGroup === 'cuz');
+  document.getElementById('btnDigerGroupKuran').classList.toggle('active', selectedDigerGroup === 'kuran');
+}
+
+function showLoginError(msg) {
+  const box = document.getElementById('loginErrorBox');
+  box.textContent = msg;
+  box.classList.add('show');
+}
+
+function hideLoginError() {
+  const box = document.getElementById('loginErrorBox');
+  box.textContent = '';
+  box.classList.remove('show');
+}
+
+function submitProjeLogin() {
+  hideLoginError();
+  if (!selectedLoginBranch) {
+    showLoginError('Lütfen 1. adımdan şubeni (5-E veya 5-F) seç.');
+    return;
+  }
+  const chosenId = document.getElementById('loginStudentSelect').value;
+  if (!chosenId) {
+    showLoginError('Lütfen 2. adımdan listeden kendi adını seç.');
+    return;
+  }
+  const stu = getStudentFromRosterById(chosenId);
+  if (!stu || stu.sinif !== selectedLoginBranch) {
+    showLoginError('Seçilen öğrenci bilgisi bulunamadı. Lütfen tekrar seç.');
+    return;
+  }
+
+  pendingConfirmStudent = stu;
+  const grupAdi = stu.grup === 'kuran' ? "Kur'an Grubu" : 'Cüz Grubu';
+  const grupIcon = stu.grup === 'kuran' ? '🕌' : '📘';
+  const grupCls = stu.grup === 'kuran' ? 'kuran' : 'cuz';
+  document.getElementById('loginConfirmText').innerHTML =
+    `Merhaba <strong>${escapeHtml(stu.ad)}</strong>, <strong>${escapeHtml(stu.sinif)}</strong> — <strong>${escapeHtml(grupAdi)}</strong>, bu sen misin?`;
+  document.getElementById('loginConfirmMeta').innerHTML =
+    `<span class="mini-pill proje">🎯 Proje</span>` +
+    `<span class="mini-pill ${grupCls}">${grupIcon} ${escapeHtml(grupAdi)}</span>`;
+  document.getElementById('loginConfirmModal').classList.add('open');
+  setTimeout(() => document.getElementById('btnConfirmProjeLogin')?.focus(), 40);
+}
+
+function closeLoginConfirmModal() {
+  pendingConfirmStudent = null;
+  document.getElementById('loginConfirmModal')?.classList.remove('open');
+}
+
+function confirmProjeLogin() {
+  if (!pendingConfirmStudent) return;
+  const stu = pendingConfirmStudent;
+  closeLoginConfirmModal();
+  const profile = loadOrCreateProjeProfile(stu.id);
+  if (!profile) {
+    showLoginError('Öğrenci profili oluşturulamadı. Lütfen tekrar dene.');
+    return;
+  }
+  loginWithProfile(profile);
+}
+
+function submitDigerLogin() {
+  hideLoginError();
+  if (!selectedDigerBranch) {
+    showLoginError('Lütfen 1. adımdan şubeni seç (5-B, 5-C, 5-D, 5-G, 5-H veya Diğer).');
+    return;
+  }
+  const rawName = (document.getElementById('digerNameInput').value || '').trim().replace(/\s+/g, ' ');
+  if (rawName.length < 2) {
+    showLoginError('Lütfen 2. adıma adını ve soyadının baş harfini yaz (Örn: Yasin U.).');
+    document.getElementById('digerNameInput').focus();
+    return;
+  }
+  if (!selectedDigerGroup) {
+    showLoginError('Lütfen 3. adımdan çalışma grubunu (Cüz Grubu veya Kur\'an Grubu) seç.');
+    return;
+  }
+
+  const profile = loadOrCreateDigerProfile(selectedDigerBranch, rawName, selectedDigerGroup);
+  loginWithProfile(profile);
+}
+
+function loginWithProfile(profile) {
+  if (!profile || !profile.profileId) return;
+  // Güvenlik: başka bir öğrencinin açık kalmış çalışma alanı varsa önce kendi profiline yedekle
+  try {
+    const prevId = localStorage.getItem(ACTIVE_STUDENT_KEY);
+    if (prevId && prevId !== String(profile.profileId)) {
+      const prevProf = loadSavedProfile(prevId);
+      if (prevProf) captureLiveWorkspaceIntoProfile(prevProf);
+    }
+  } catch (e) {}
+
+  reevaluateProfileCompletion(profile);
+  profile.lastLoginAt = new Date().toLocaleString('tr-TR');
+  saveStudentProfile(profile);
+  restoreProfileToLiveWorkspace(profile);
+
+  activeProfile = profile;
+  try { sessionStorage.setItem(SESSION_STUDENT_KEY, String(profile.profileId)); } catch (e) {}
+
+  showPortalView();
+  switchTab('modules');
+  renderAll();
+  const turBadge = profile.ogrenciTuru === 'proje' ? '🎯 Proje' : '🌍 Diğer Sınıf';
+  showPortalToast(`👋 Hoş geldin ${profile.ad}! (${profile.sinif} • ${profile.grupEtiket} Grubu • ${turBadge})`);
+}
+
+function logoutStudent() {
+  if (currentOpenItem) {
+    forceCloseViewer(true);
+  }
+  if (activeProfile) {
+    captureLiveWorkspaceIntoProfile(activeProfile);
+  }
+  clearLiveWorkspaceKeys();
+  try {
+    localStorage.removeItem(ACTIVE_STUDENT_KEY);
+    sessionStorage.removeItem(SESSION_STUDENT_KEY);
+    sessionStorage.removeItem(TEACHER_BYPASS_KEY);
+    sessionStorage.removeItem(TEACHER_PANEL_KEY);
+  } catch (e) {}
+
+  activeProfile = null;
+  closeReportModal();
+  closeLockInfoModal();
+  closeExitWarnModal();
+  closeTeacherModal();
+  closeLoginConfirmModal();
+  showLoginView();
+  resetLoginForm();
+  updateTeacherButtonUI();
+  showPortalToast('✅ Çalışmaların kaydedildi ve güvenli çıkış yapıldı.');
+}
+
+function showLoginView() {
+  document.getElementById('loginScreen').classList.remove('hidden');
+  document.getElementById('portalHeader').classList.add('hidden');
+  document.getElementById('portalMain').classList.add('hidden');
+}
+
+function showPortalView() {
+  document.getElementById('loginScreen').classList.add('hidden');
+  document.getElementById('portalHeader').classList.remove('hidden');
+  document.getElementById('portalMain').classList.remove('hidden');
+}
+
+/* =========================================================
+   7. TELEMETRİ & %80 TAMAMLAMA VERİ KÖPRÜSÜ (kuran5_telemetry)
+   ========================================================= */
+window.addEventListener('message', function(ev) {
+  if (!ev.data || ev.data.type !== 'kuran5_telemetry') return;
+  if (!activeProfile) return;
+
+  // 1) %80 Tamamlama ve Oyun Kilidi senkronizasyonu (yalnızca aktif öğrencinin izole profiline)
+  if (ev.data.event === 'module_progress' || ev.data.event === 'module_completed') {
+    const modId = ev.data.moduleId || (currentOpenItem ? currentOpenItem.id : null);
+    if (modId && ALL_TRACKED_MOD_IDS.includes(modId)) {
+      const prevLock = evaluateGroupLock(activeProfile, false);
+      const wasDone = getModLockState(activeProfile, modId).completed;
+      const rawPct = typeof ev.data.percent === 'number'
+        ? Math.max(0, Math.min(100, Math.round(ev.data.percent)))
+        : (ev.data.event === 'module_completed' || ev.data.completed ? 100 : 0);
+      const isNowDone = ev.data.event === 'module_completed' || !!ev.data.completed || rawPct >= COMPLETION_THRESHOLD;
+
+      if (!activeProfile.lockState) activeProfile.lockState = { modules: {} };
+      if (!activeProfile.lockState.modules) activeProfile.lockState.modules = {};
+      activeProfile.lockState.modules[modId] = {
+        completed: isNowDone,
+        percent: rawPct,
+        missing: isNowDone ? [] : (Array.isArray(ev.data.missing) ? ev.data.missing : []),
+        title: ev.data.title || '',
+        updatedAt: new Date().toLocaleString('tr-TR'),
+        ts: Date.now()
+      };
+
+      if (isNowDone) {
+        const rSync = ensureItemRecord(activeProfile, modId);
+        if (!rSync.done) {
+          rSync.done = true;
+          rSync.lastAccess = new Date().toLocaleString('tr-TR');
+        }
+      }
+      if (currentOpenItem && currentOpenItem.id === modId) updateViewerDoneButton();
+
+      writeLiveLockState(activeProfile);
+      captureLiveWorkspaceIntoProfile(activeProfile);
+
+      const nextLock = evaluateGroupLock(activeProfile, false);
+      if (!wasDone && isNowDone && !prevLock.allDone && nextLock.allDone && nextLock.hasGroup) {
+        showPortalToast(`🎉 Tebrikler ${activeProfile.ad}! ${nextLock.group.name} ön koşullarını en az %${COMPLETION_THRESHOLD} oranında tamamladın! Oyun Arenası açıldı!`);
+      }
+      renderAll();
+    }
+    return;
+  }
+
+  // 2) TÜBİTAK 2204-B araştırma telemetrisi (korundu + ogrenciTuru ile izole profile kaydedilir)
+  if (!currentOpenItem) return;
+  const rec = ensureItemRecord(activeProfile, currentOpenItem.id);
+  const ogrenciTuru = activeProfile.ogrenciTuru === 'diger' ? 'diger' : 'proje';
+  rec.ogrenciTuru = ogrenciTuru;
+  if (ev.data.event === 'audio_play') {
+    rec.audioPlays = (rec.audioPlays || 0) + 1;
+    sessionAudioCount += 1;
+    document.getElementById('viewerAudioChip').textContent = `🔊 ${sessionAudioCount} dinleme`;
+  } else if (ev.data.event === 'interaction') {
+    rec.interactions = (rec.interactions || 0) + 1;
+  } else if (ev.data.event === 'tamir') {
+    rec.tamirCount = (rec.tamirCount || 0) + 1;
+  }
+  rec.lastAccess = new Date().toLocaleString('tr-TR');
+  if (!Array.isArray(activeProfile.telemetryEvents)) activeProfile.telemetryEvents = [];
+  activeProfile.telemetryEvents.push({
+    ts: Date.now(),
+    itemId: currentOpenItem.id,
+    event: String(ev.data.event || 'interaction'),
+    ogrenciTuru
+  });
+  if (activeProfile.telemetryEvents.length > 200) {
+    activeProfile.telemetryEvents = activeProfile.telemetryEvents.slice(-200);
+  }
+  captureLiveWorkspaceIntoProfile(activeProfile);
+});
+
+function showPortalToast(msg) {
+  const t = document.createElement('div');
+  t.style.cssText = 'position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#059669;color:#fff;padding:13px 22px;border-radius:14px;font-weight:800;font-size:0.9rem;box-shadow:0 12px 30px rgba(5,150,105,0.4);z-index:9999;max-width:92vw;text-align:center;';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 4800);
+}
+
+function updateTeacherButtonUI() {
+  const bypass = isTeacherBypassActive();
+  const authed = isTeacherPanelAuthed();
+  ['btnTeacherLock', 'btnTeacherLockLogin'].forEach(id => {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    btn.classList.toggle('unlocked', bypass || authed);
+    if (bypass) {
+      btn.textContent = '🔓 Öğretmen Bypass Aktif';
+    } else if (authed) {
+      btn.textContent = '🔓 Öğretmen Paneli';
+    } else {
+      btn.textContent = '🔐 Öğretmen Kilidi';
+    }
+  });
+}
+
+/* =========================================================
+   8. PORTAL RENDER FONKSİYONLARI
+   ========================================================= */
+function renderAll() {
+  updateTeacherButtonUI();
+  const st = activeProfile;
+  if (!st) return;
+
+  document.getElementById('hdrStudentName').textContent = st.ad;
+  document.getElementById('hdrStudentClass').textContent = st.sinif;
+  const grpEl = document.getElementById('hdrStudentGroup');
+  grpEl.textContent = st.grup === 'kuran' ? "🕌 Kur'an Grubu" : '📘 Cüz Grubu';
+  grpEl.className = 'student-chip ' + (st.grup === 'kuran' ? 'grup-kuran' : 'grup-cuz');
+  const turEl = document.getElementById('hdrStudentType');
+  const isProje = st.ogrenciTuru !== 'diger';
+  turEl.textContent = isProje ? '🎯 Proje' : '🌍 Diğer Sınıf';
+  turEl.className = 'student-chip ' + (isProje ? 'tur-proje' : 'tur-diger');
+
+  const modDone = countDone(st, ALL_MODULES);
+  const gameDone = GAMES.filter(g => st.items[g.id]?.done || (st.items[g.id]?.visits || 0) > 0).length;
+  const totalSec = Object.values(st.items || {}).reduce((a, b) => a + (b.seconds || 0), 0);
+  const totalAudio = Object.values(st.items || {}).reduce((a, b) => a + (b.audioPlays || 0), 0);
+  const badgeCount = BADGES.filter(b => b.check(st)).length;
+
+  document.getElementById('statModDone').textContent = modDone;
+  document.getElementById('statModTotal').textContent = ALL_MODULES.length;
+  document.getElementById('barMod').style.width = `${(modDone / ALL_MODULES.length) * 100}%`;
+  document.getElementById('statGameDone').textContent = gameDone;
+  document.getElementById('statGameTotal').textContent = GAMES.length;
+  document.getElementById('barGame').style.width = `${(gameDone / GAMES.length) * 100}%`;
+  document.getElementById('statAudio').textContent = totalAudio;
+  document.getElementById('statTime').textContent = formatDuration(totalSec);
+  document.getElementById('statBadges').textContent = badgeCount;
+  document.getElementById('statBadgeTotal').textContent = BADGES.length;
+  document.getElementById('tabModCount').textContent = ALL_MODULES.length;
+  document.getElementById('tabGameCount').textContent = GAMES.length;
+  document.getElementById('tabBadgeCount').textContent = BADGES.length;
+
+  renderModules(st);
+  renderGames(st);
+  renderBadges(st);
+}
+
+function renderModules(st) {
+  const wrap = document.getElementById('viewModules');
+  wrap.innerHTML = UNITS.map(u => {
+    const doneInUnit = u.items.filter(i => isModuleEffectivelyDone(st, i.id)).length;
+    const cards = u.items.map(item => {
+      const rec = st?.items?.[item.id] || { visits: 0, seconds: 0, audioPlays: 0, done: false };
+      const isPrereqGlobal = PREREQ_MOD_IDS.includes(item.id);
+      const isMyPrereq = isModulePrereqForStudent(st, item.id);
+      const lockSt = isPrereqGlobal ? getModLockState(st, item.id) : null;
+      const doneEff = isModuleEffectivelyDone(st, item.id);
+
+      let lockChipHtml = '';
+      if (isPrereqGlobal) {
+        const prefix = isMyPrereq
+          ? (lockSt.completed ? `🔓 Tamam (%${lockSt.percent})` : `🎯 Görevin • %${lockSt.percent} / %${COMPLETION_THRESHOLD}`)
+          : (lockSt.completed ? `✓ %${lockSt.percent}` : `%${lockSt.percent} / %${COMPLETION_THRESHOLD}`);
+        lockChipHtml = `<span class="lock-chip-mini ${lockSt.completed ? 'done' : ''}" title="Modül içi en az %${COMPLETION_THRESHOLD} tamamlanma durumu">${prefix}</span>`;
+      } else if (item.id === 'm26') {
+        const workshopSt = getModLockState(st, 'm26');
+        const label = st.grup === 'kuran'
+          ? (workshopSt.completed ? '🕌 Ana Atölye • %100' : `🕌 Ana Atölye • %${workshopSt.percent}`)
+          : (workshopSt.completed ? '✓ %100' : `%${workshopSt.percent}`);
+        lockChipHtml = `<span class="lock-chip-mini ${workshopSt.completed ? 'done' : ''}" title="4 sekmenin tamamında ≥%80 başarı ile tamamlanır">${label}</span>`;
+      }
+
+      const manualBtnHtml = isPrereqGlobal
+        ? `<button type="button" class="btn btn-outline" style="flex:0 0 auto;" onclick="toggleItemDone('${item.id}')" title="Ön koşul modülleri en az %${COMPLETION_THRESHOLD} oranında bitince otomatik tamamlanır">${doneEff ? '✅' : '🔒'}</button>`
+        : `<button type="button" class="btn btn-outline" style="flex:0 0 auto;" onclick="toggleItemDone('${item.id}')" title="Tamamlandı olarak işaretle">${rec.done ? '↩' : '✓'}</button>`;
+
+      return `
+        <article class="item-card ${doneEff ? 'completed' : ''}">
+          <div>
+            <div class="card-top">
+              <span class="badge-page">${item.page}</span>
+              <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end;">
+                ${lockChipHtml}
+                <span class="status-pill ${doneEff ? 'done' : ''}">${doneEff ? '✓ Tamamlandı' : (rec.visits > 0 ? 'Çalışılıyor' : 'Başlanmadı')}</span>
+              </div>
+            </div>
+            <h3 class="card-title">${item.title}</h3>
+            <p class="card-desc">${item.desc}</p>
+          </div>
+          <div>
+            <div class="card-meta">
+              <span>👁️ ${rec.visits}</span>
+              <span>🔊 ${rec.audioPlays || 0}</span>
+              <span>⏱️ ${formatDuration(rec.seconds)}</span>
+            </div>
+            <div class="card-actions" style="margin-top:10px;">
+              <button type="button" class="btn btn-primary" onclick="openItem('${item.id}', false)">▶ Modülü Aç</button>
+              ${manualBtnHtml}
+            </div>
+          </div>
+        </article>`;
+    }).join('');
+    return `
+      <div class="unit-block">
+        <div class="unit-header">
+          <h2 class="unit-title"><span>${u.icon}</span> ${u.title}</h2>
+          <span class="unit-count">${doneInUnit} / ${u.items.length} Tamamlandı</span>
+        </div>
+        <div class="cards-grid">${cards}</div>
+      </div>`;
+  }).join('');
+}
+
+function renderGames(st) {
+  const wrap = document.getElementById('viewGames');
+  const gate = evaluateGroupLock(st, true);
+  const pct = gate.overallPercent;
+  const firstMissing = gate.stages.find(s => !s.completed);
+  const boxCls = gate.allDone ? 'unlocked' : (gate.teacherBypass ? 'teacher' : '');
+
+  let headline = '';
+  if (gate.allDone) {
+    headline = `🎉 Tebrikler! <strong>${gate.group.name}</strong> ön koşullarının tamamı (her biri en az %${COMPLETION_THRESHOLD}) tamamlandı. ${GAMES.length} bağımsız oyunun tamamı açık!`;
+  } else if (gate.teacherBypass) {
+    headline = `🔓 <strong>Öğretmen Bypass Aktif:</strong> ${gate.group.name} ilerlemesi ${gate.doneCount}/${gate.totalCount} aşama (hedef ilerleme %${pct}) — ancak tüm oyunlar bu oturum için açık.`;
+  } else {
+    headline = `🔒 <strong>${gate.group.name} Görev Listesi:</strong> ${gate.doneCount} / ${gate.totalCount} aşama tamamlandı (her modül için en az %${COMPLETION_THRESHOLD}) — Eksik aşamalara tıklayıp hemen tamamlayabilirsin!`;
+  }
+
+  const pillsHtml = gate.stages.map(s => {
+    const doneTag = s.completed ? '✅' : '🔒';
+    const pctLabel = s.completed ? `%${s.percent} ✓` : `%${s.percent} / %${COMPLETION_THRESHOLD}`;
+    return `<button type="button" class="prereq-pill ${s.completed ? 'done' : ''}" onclick="goToPrerequisite('${s.targetModId}')" title="Derse git">
+      <span>${doneTag} ${s.stage.label}</span>
+      <span class="pct-tag">${pctLabel}</span>
+    </button>`;
+  }).join('');
+
+  const groupPanelHtml = `
+    <div class="group-gate-panel">
+      <div class="group-gate-top">
+        <div>
+          <div style="font-size:0.96rem;font-weight:800;color:#0f172a;">🎯 ${escapeHtml(st.ad)} — Otomatik Oyun Kilidi Takibi</div>
+          <div style="font-size:0.79rem;color:var(--muted);">Grubuna tanımlı tüm ön koşul modüllerinin her birinde en az <strong>%${COMPLETION_THRESHOLD}</strong> ilerlemeye ulaştığında ${GAMES.length} bağımsız oyun otomatik açılır.</div>
+        </div>
+        <div class="auto-group-badge ${st.grup === 'cuz' ? 'cuz' : ''}">
+          ${gate.group ? `${gate.group.icon} ${gate.group.name}` : '📘 Grup'} • ${st.sinif}
+        </div>
+      </div>
+      <div class="gate-status-box ${boxCls}">
+        <div class="gate-head-row">
+          <span>${headline}</span>
+          ${(!gate.allDone && firstMissing) ? `<button type="button" class="btn btn-primary" style="padding:6px 12px;font-size:0.78rem;min-height:36px;" onclick="goToPrerequisite('${firstMissing.targetModId}')">▶ Sıradaki Göreve Git</button>` : ''}
+        </div>
+        <div class="gate-prog-track"><div class="gate-prog-fill" style="width:${pct}%;"></div></div>
+        <div class="prereq-pills">${pillsHtml}</div>
+      </div>
+    </div>`;
+
+  const cards = GAMES.map(item => {
+    const rec = st?.items?.[item.id] || { visits: 0, seconds: 0, interactions: 0, done: false };
+    const tagsHtml = Array.isArray(item.tags) && item.tags.length
+      ? `<div class="card-tags">${item.tags.map(t => `<span class="card-tag-pill">${escapeHtml(t)}</span>`).join('')}</div>`
+      : '';
+    if (!gate.unlocked) {
+      const missingStages = gate.stages.filter(s => !s.completed);
+      const missingLinksHtml = missingStages.map(ms => `
+        <button type="button" class="lock-missing-link" onclick="goToPrerequisite('${ms.targetModId}')" title="Eksik aşamaya doğrudan git">
+          <span>🔒 ${ms.stage.label}</span>
+          <span style="white-space:nowrap;color:var(--primary-dark);">%${ms.percent} / %${COMPLETION_THRESHOLD} →</span>
+        </button>`).join('');
+
+      return `
+        <article class="item-card game-card game-locked">
+          <div>
+            <div class="card-top">
+              <span class="badge-page">🔒 ${item.tag}</span>
+              <span class="status-pill locked">🔒 Kilitli</span>
+            </div>
+            <h3 class="card-title">🔒 ${item.title}</h3>
+            <p class="card-desc">${item.desc}</p>
+            ${tagsHtml}
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="lock-card-box">
+              <div class="lock-card-prog">
+                <span>${gate.group.icon} ${gate.group.name}</span>
+                <span>${gate.doneCount}/${gate.totalCount} aşama (%${pct})</span>
+              </div>
+              <div class="gate-prog-track" style="height:7px;"><div class="gate-prog-fill" style="width:${pct}%;"></div></div>
+              <div class="lock-missing-list">${missingLinksHtml}</div>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-locked" onclick="handleLockedGameClick('${item.id}')">🔒 Kilitli — Eksikleri Gör</button>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    const statusBadge = gate.teacherBypass && !gate.allDone
+      ? '<span class="status-pill teacher-open">🔓 Öğretmen Açtı</span>'
+      : `<span class="status-pill ${rec.done ? 'done' : ''}">${rec.done ? '✓ Oynandı' : (rec.visits > 0 ? `${rec.visits} kez oynandı` : 'Açık')}</span>`;
+
+    return `
+      <article class="item-card game-card ${rec.done ? 'completed' : ''}">
+        <div>
+          <div class="card-top">
+            <span class="badge-page">🎮 ${item.tag}</span>
+            ${statusBadge}
+          </div>
+          <h3 class="card-title">${item.title}</h3>
+          <p class="card-desc">${item.desc}</p>
+          ${tagsHtml}
+        </div>
+        <div>
+          <div class="card-meta">
+            <span>🕹️ ${rec.visits} oyun</span>
+            <span>👆 ${rec.interactions || 0} hamle</span>
+            <span>⏱️ ${formatDuration(rec.seconds)}</span>
+          </div>
+          <div class="card-actions" style="margin-top:10px;">
+            <button type="button" class="btn btn-game" onclick="openItem('${item.id}', true)">🚀 Oyunu Başlat</button>
+          </div>
+        </div>
+      </article>`;
+  }).join('');
+
+  wrap.innerHTML = `
+    <div class="unit-block">
+      <div class="unit-header">
+        <h2 class="unit-title" style="color:var(--game);"><span>🏆</span> 5. Sınıf Kur'an-ı Kerim Oyun Arenası</h2>
+        <span class="unit-count" style="background:var(--game-light); color:var(--game);">${gate.unlocked ? '🔓 ' + GAMES.length + ' Oyun Açık' : '🔒 ' + GAMES.length + ' Oyun Kilitli'}</span>
+      </div>
+      ${groupPanelHtml}
+      <div class="cards-grid">${cards}</div>
+    </div>`;
+}
+
+function renderBadges(st) {
+  const wrap = document.getElementById('viewBadges');
+  wrap.innerHTML = `<div class="badges-grid">${BADGES.map(b => {
+    const unlocked = st ? b.check(st) : false;
+    return `
+      <div class="badge-card ${unlocked ? 'unlocked' : ''}">
+        <div class="badge-emoji">${b.emoji}</div>
+        <div class="badge-name">${b.name}</div>
+        <div class="badge-req">${unlocked ? '✓ Kazanıldı!' : b.req}</div>
+      </div>`;
+  }).join('')}</div>`;
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  document.getElementById('viewModules').classList.toggle('hidden', tab !== 'modules');
+  document.getElementById('viewGames').classList.toggle('hidden', tab !== 'games');
+  document.getElementById('viewBadges').classList.toggle('hidden', tab !== 'badges');
+  document.getElementById('tabModules').classList.toggle('active', tab === 'modules');
+  document.getElementById('tabGames').classList.toggle('active', tab === 'games');
+  document.getElementById('tabBadges').classList.toggle('active', tab === 'badges');
+}
+
+/* =========================================================
+   9. KİLİT UYARILARI & MODÜL GÖRÜNTÜLEYİCİ
+   ========================================================= */
+function goToPrerequisite(modId) {
+  closeLockInfoModal();
+  openItem(modId, false);
+}
+
+function handleLockedGameClick(gameId) {
+  if (!activeProfile) return;
+  const gate = evaluateGroupLock(activeProfile, true);
+  if (gate.unlocked) {
+    openItem(gameId, true);
+    return;
+  }
+  const game = GAMES.find(g => g.id === gameId);
+  const missingStages = gate.stages.filter(s => !s.completed);
+  document.getElementById('lockInfoTitle').textContent = `🔒 ${game ? game.title : 'Oyun'} Henüz Kilitli`;
+  document.getElementById('lockInfoSub').textContent =
+    `${gate.group.name} için bu oyunu açmadan önce aşağıdaki ${missingStages.length} modülün her birini en az %${COMPLETION_THRESHOLD} tamamlamalısın (${gate.doneCount}/${gate.totalCount} aşama tamamlandı, hedef ilerleme %${gate.overallPercent}):`;
+
+  const listHtml = missingStages.map(ms => {
+    const subs = (ms.missing || []).map(txt => `<li>${escapeHtml(txt)}</li>`).join('');
+    return `
+      <li class="missing-detail-item">
+        <div class="missing-detail-head">
+          <span>🔒 ${escapeHtml(ms.stage.label)} — Şu an: %${ms.percent} (Hedef: %${COMPLETION_THRESHOLD})</span>
+          <button type="button" class="btn btn-primary" style="padding:5px 10px;font-size:0.76rem;min-height:34px;" onclick="goToPrerequisite('${ms.targetModId}')">▶ Derse Git</button>
+        </div>
+        <ul class="missing-sub-list">${subs}</ul>
+      </li>`;
+  }).join('');
+
+  document.getElementById('lockInfoBody').innerHTML = `
+    <div style="margin-bottom:10px;">
+      <div class="gate-prog-track"><div class="gate-prog-fill" style="width:${gate.overallPercent}%;"></div></div>
+    </div>
+    <ul class="missing-detail-list">${listHtml}</ul>`;
+  document.getElementById('lockInfoModal').classList.add('open');
+}
+
+function closeLockInfoModal() {
+  document.getElementById('lockInfoModal').classList.remove('open');
+}
+
+function closeExitWarnModal() {
+  document.getElementById('exitWarnModal').classList.remove('open');
+}
+
+function openItem(id, isGame) {
+  if (!activeProfile) return;
+  const item = ALL_ITEMS.find(x => x.id === id);
+  if (!item) return;
+
+  if (isGame) {
+    const gate = evaluateGroupLock(activeProfile, true);
+    if (!gate.unlocked) {
+      handleLockedGameClick(id);
+      return;
+    }
+  }
+
+  // Aktif öğrencinin canlı alanını tazele ve ziyareti kaydet
+  const rec = ensureItemRecord(activeProfile, id);
+  rec.visits += 1;
+  rec.lastAccess = new Date().toLocaleString('tr-TR');
+  saveStudentProfile(activeProfile);
+
+  currentOpenItem = item;
+  sessionStartMs = Date.now();
+  lastTimerFlushMs = sessionStartMs;
+  sessionAudioCount = 0;
+
+  const bar = document.getElementById('viewerBar');
+  bar.classList.toggle('game-mode', isGame);
+  document.getElementById('viewerName').textContent = (isGame ? '🎮 ' : '📘 ') + item.title;
+  document.getElementById('viewerAudioChip').textContent = '🔊 0 dinleme';
+  document.getElementById('btnOpenNewTab').href = encodeURI(item.file);
+  updateViewerDoneButton();
+
+  const frame = document.getElementById('viewerFrame');
+  frame.onload = function() {
+    try {
+      if (frame.contentWindow) {
+        frame.contentWindow.postMessage({ type: 'kuran5_lock_query' }, '*');
+      }
+    } catch (e) {}
+  };
+  frame.src = encodeURI(item.file);
+  document.getElementById('viewerOverlay').classList.add('open');
+  updateViewerFullscreenButton();
+
+  clearInterval(timerInterval);
+  document.getElementById('viewerTimer').textContent = '⏱️ 00:00';
+  timerInterval = setInterval(() => {
+    const elapsed = Math.floor((Date.now() - sessionStartMs) / 1000);
+    document.getElementById('viewerTimer').textContent = '⏱️ ' + formatMMSS(elapsed);
+  }, 1000);
+}
+
+function closeViewer() {
+  if (activeProfile && currentOpenItem) {
+    captureLiveWorkspaceIntoProfile(activeProfile);
+    if (isModulePrereqForStudent(activeProfile, currentOpenItem.id) && !isTeacherBypassActive()) {
+      const stMod = getModLockState(activeProfile, currentOpenItem.id);
+      if (!stMod.completed) {
+        document.getElementById('exitWarnTitle').textContent = `⚠️ ${currentOpenItem.title} Henüz %${COMPLETION_THRESHOLD}'e Ulaşmadı`;
+        document.getElementById('exitWarnSub').textContent = `Bu modülü tamamlamak için en az %${COMPLETION_THRESHOLD}'ini bitirmelisin — Şu an: %${stMod.percent}. Kalan etkinlikler:`;
+        document.getElementById('exitWarnList').innerHTML = (stMod.missing || []).map(m =>
+          `<li class="missing-detail-item"><strong>•</strong> ${escapeHtml(m)}</li>`
+        ).join('');
+        document.getElementById('exitWarnModal').classList.add('open');
+        return;
+      }
+    }
+  }
+  forceCloseViewer(false);
+}
+
+function updateViewerFullscreenButton() {
+  const btn = document.getElementById('btnViewerFullscreen');
+  if (!btn) return;
+  const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  btn.textContent = isFs ? '🗗 Tam Ekrandan Çık' : '⛶ Tam Ekran';
+}
+
+function toggleViewerFullscreen() {
+  const overlay = document.getElementById('viewerOverlay') || document.documentElement;
+  const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  if (!isFs) {
+    const req = overlay.requestFullscreen || overlay.webkitRequestFullscreen;
+    if (req) {
+      Promise.resolve(req.call(overlay)).catch(() => {});
+    }
+  } else {
+    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (exit) {
+      Promise.resolve(exit.call(document)).catch(() => {});
+    }
+  }
+}
+
+document.addEventListener('fullscreenchange', updateViewerFullscreenButton);
+document.addEventListener('webkitfullscreenchange', updateViewerFullscreenButton);
+
+function forceCloseViewer(skipRender) {
+  closeExitWarnModal();
+  const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  if (isFs) {
+    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (exit) Promise.resolve(exit.call(document)).catch(() => {});
+  }
+  if (activeProfile && currentOpenItem) {
+    captureLiveWorkspaceIntoProfile(activeProfile);
+  }
+  clearInterval(timerInterval);
+  currentOpenItem = null;
+  sessionStartMs = null;
+  lastTimerFlushMs = null;
+  const frame = document.getElementById('viewerFrame');
+  frame.onload = null;
+  frame.src = 'about:blank';
+  document.getElementById('viewerOverlay').classList.remove('open');
+  updateViewerFullscreenButton();
+  if (!skipRender && activeProfile) {
+    renderAll();
+  }
+}
+
+function updateViewerDoneButton() {
+  const btn = document.getElementById('btnToggleDone');
+  if (!activeProfile || !currentOpenItem) return;
+  const id = currentOpenItem.id;
+  if (PREREQ_MOD_IDS.includes(id)) {
+    const lockSt = getModLockState(activeProfile, id);
+    if (lockSt.completed) {
+      btn.textContent = `✅ Tamamlandı (%${lockSt.percent})`;
+      btn.className = 'btn btn-success';
+    } else {
+      btn.textContent = `🎯 %${lockSt.percent} / %${COMPLETION_THRESHOLD} (Otomatik)`;
+      btn.className = 'btn btn-amber';
+    }
+    return;
+  }
+  const done = !!activeProfile.items?.[id]?.done;
+  btn.textContent = done ? '✓ Tamamlandı (Geri Al)' : '✓ Tamamladım';
+  btn.className = done ? 'btn btn-amber' : 'btn btn-success';
+}
+
+function toggleCurrentDone() {
+  if (!currentOpenItem) return;
+  toggleItemDone(currentOpenItem.id);
+  updateViewerDoneButton();
+}
+
+function toggleItemDone(id) {
+  if (!activeProfile) return;
+  if (PREREQ_MOD_IDS.includes(id)) {
+    const lockSt = getModLockState(activeProfile, id);
+    if (lockSt.completed) {
+      showPortalToast(`✅ Bu ön koşul modülü en az %${COMPLETION_THRESHOLD} hedefini aşarak (%${lockSt.percent}) tamamlandı!`);
+    } else {
+      showPortalToast(`🔒 Bu modülü tamamlamak için en az %${COMPLETION_THRESHOLD}'ini bitirmelisin — Şu an: %${lockSt.percent}.`);
+    }
+    return;
+  }
+  const rec = ensureItemRecord(activeProfile, id);
+  rec.done = !rec.done;
+  rec.lastAccess = new Date().toLocaleString('tr-TR');
+  saveStudentProfile(activeProfile);
+  renderAll();
+}
+
+/* =========================================================
+   10. ÖĞRETMEN PANELİ (PIN: 1461)
+   ========================================================= */
+function openTeacherModal() {
+  const authed = isTeacherPanelAuthed();
+  const dialog = document.getElementById('teacherModalDialog');
+  document.getElementById('teacherLockedView').classList.toggle('hidden', authed);
+  document.getElementById('teacherUnlockedView').classList.toggle('hidden', !authed);
+  dialog.classList.toggle('modal-wide', authed);
+  dialog.style.maxWidth = authed ? '980px' : '440px';
+  document.getElementById('teacherPinErr').textContent = '';
+  document.getElementById('inpTeacherPin').value = '';
+
+  if (authed) {
+    if (activeProfile) captureLiveWorkspaceIntoProfile(activeProfile);
+    renderTeacherPanelContent();
+  }
+  document.getElementById('teacherModal').classList.add('open');
+  if (!authed) setTimeout(() => document.getElementById('inpTeacherPin').focus(), 50);
+}
+
+function closeTeacherModal() {
+  document.getElementById('teacherModal').classList.remove('open');
+}
+
+function submitTeacherPin() {
+  const pin = (document.getElementById('inpTeacherPin').value || '').trim();
+  if (pin !== TEACHER_PIN) {
+    document.getElementById('teacherPinErr').textContent = '❌ Şifre hatalı. Lütfen tekrar deneyin.';
+    return;
+  }
+  try { sessionStorage.setItem(TEACHER_PANEL_KEY, '1'); } catch (e) {}
+  updateTeacherButtonUI();
+  openTeacherModal();
+}
+
+function toggleTeacherBypass() {
+  const next = !isTeacherBypassActive();
+  try {
+    if (next) sessionStorage.setItem(TEACHER_BYPASS_KEY, '1');
+    else sessionStorage.removeItem(TEACHER_BYPASS_KEY);
+  } catch (e) {}
+  updateTeacherButtonUI();
+  renderTeacherPanelContent();
+  if (activeProfile) renderAll();
+  showPortalToast(next
+    ? '🔓 Öğretmen Bypass aktif! Bu oturum için tüm oyun kilitleri açıldı.'
+    : `🔒 Bypass kapatıldı. Normal %${COMPLETION_THRESHOLD} oyun kilidi kuralları devrede.`);
+}
+
+function lockTeacherPanel() {
+  try {
+    sessionStorage.removeItem(TEACHER_PANEL_KEY);
+    sessionStorage.removeItem(TEACHER_BYPASS_KEY);
+  } catch (e) {}
+  closeTeacherModal();
+  updateTeacherButtonUI();
+  if (activeProfile) renderAll();
+  showPortalToast('🔒 Öğretmen oturumu kapatıldı.');
+}
+
+function setTeacherBranchFilter(branch) {
+  teacherBranchFilter = branch;
+  const map = {
+    ALL: 'fltAll',
+    PROJE: 'fltProje',
+    DIGER: 'fltDiger',
+    '5-E': 'flt5E',
+    '5-F': 'flt5F'
+  };
+  Object.keys(map).forEach(k => {
+    const el = document.getElementById(map[k]);
+    if (el) el.classList.toggle('active', branch === k);
+  });
+  renderTeacherSummaryTable();
+}
+
+function renderTeacherPanelContent() {
+  const bypass = isTeacherBypassActive();
+  const bypassInfo = document.getElementById('teacherBypassInfo');
+  const bypassBtn = document.getElementById('btnToggleBypass');
+  if (bypass) {
+    bypassInfo.innerHTML = '<strong style="color:#065f46;">🔓 Bypass AKTİF:</strong> Bu oturum için tüm oyun kilitleri geçici olarak açık.';
+    bypassBtn.textContent = '🔒 Bypass\'ı Kapat (Normal Kilit Moduna Dön)';
+    bypassBtn.className = 'btn btn-amber';
+  } else {
+    bypassInfo.innerHTML = `<strong>🔒 Normal Kilit Modu:</strong> Öğrenciler kendi grubunun ön koşul modüllerinde en az %${COMPLETION_THRESHOLD} ilerlemeye ulaşmadan oyunlara giremez.`;
+    bypassBtn.textContent = '🔓 Bu Oturum İçin Tüm Oyunları Aç (Bypass)';
+    bypassBtn.className = 'btn btn-success';
+  }
+
+  populateTeacherStudentSelect();
+  renderTeacherSummaryTable();
+}
+
+function populateTeacherStudentSelect() {
+  const sel = document.getElementById('teacherStudentSelect');
+  const savedProfiles = listAllSavedProfiles();
+  const savedMap = new Map(savedProfiles.map(p => [String(p.profileId), p]));
+  const roster = getRoster().slice().sort((a, b) => {
+    const c = a.sinif.localeCompare(b.sinif, 'tr');
+    return c !== 0 ? c : a.ad.localeCompare(b.ad, 'tr');
+  });
+  const digerProfiles = savedProfiles.filter(p => p.ogrenciTuru === 'diger');
+
+  const allValidIds = new Set([
+    ...roster.map(s => makeProjeProfileId(s.id)),
+    ...digerProfiles.map(p => String(p.profileId))
+  ]);
+
+  if (!teacherSelectedProfileId || !allValidIds.has(teacherSelectedProfileId)) {
+    if (activeProfile && allValidIds.has(String(activeProfile.profileId))) {
+      teacherSelectedProfileId = String(activeProfile.profileId);
+    } else if (savedProfiles.length && allValidIds.has(String(savedProfiles[0].profileId))) {
+      teacherSelectedProfileId = String(savedProfiles[0].profileId);
+    } else if (roster.length) {
+      teacherSelectedProfileId = makeProjeProfileId(roster[0].id);
+    } else {
+      teacherSelectedProfileId = '';
+    }
+  }
+
+  const projeOptions = roster.map(stu => {
+    const pid = makeProjeProfileId(stu.id);
+    const hasData = savedMap.has(pid);
+    const activeMark = (activeProfile && String(activeProfile.profileId) === pid) ? ' [AKTİF]' : (hasData ? ' [Kayıtlı]' : '');
+    const grpLabel = stu.grup === 'kuran' ? "Kur'an Grubu" : 'Cüz Grubu';
+    return `<option value="${escapeHtml(pid)}">🎯 ${escapeHtml(stu.sinif)} • ${escapeHtml(stu.ad)} (${escapeHtml(grpLabel)})${activeMark}</option>`;
+  }).join('');
+
+  const digerOptions = digerProfiles.map(p => {
+    const pid = String(p.profileId);
+    const activeMark = (activeProfile && String(activeProfile.profileId) === pid) ? ' [AKTİF]' : ' [Kayıtlı]';
+    const grpLabel = p.grup === 'kuran' ? "Kur'an Grubu" : 'Cüz Grubu';
+    return `<option value="${escapeHtml(pid)}">🌍 ${escapeHtml(p.sinif)} • ${escapeHtml(p.ad)} (${escapeHtml(grpLabel)})${activeMark}</option>`;
+  }).join('');
+
+  let html = '';
+  if (projeOptions) html += `<optgroup label="🎯 Proje Sınıfları (5-E / 5-F)">${projeOptions}</optgroup>`;
+  if (digerOptions) html += `<optgroup label="🌍 Diğer Sınıflar (Bu Cihazda Kayıtlı)">${digerOptions}</optgroup>`;
+  if (!html) html = '<option value="">Kayıtlı öğrenci bulunamadı</option>';
+  sel.innerHTML = html;
+  if (teacherSelectedProfileId) sel.value = teacherSelectedProfileId;
+}
+
+function onTeacherSelectChange() {
+  teacherSelectedProfileId = document.getElementById('teacherStudentSelect').value;
+  renderTeacherSummaryTable();
+}
+
+function selectTeacherRow(profileId) {
+  teacherSelectedProfileId = String(profileId || '');
+  const sel = document.getElementById('teacherStudentSelect');
+  if (sel) sel.value = teacherSelectedProfileId;
+  renderTeacherSummaryTable();
+}
+
+function renderTeacherSummaryTable() {
+  const wrap = document.getElementById('teacherSummaryWrap');
+  const showAll = document.getElementById('chkShowAllRoster').checked;
+  const savedProfiles = listAllSavedProfiles();
+  const savedMap = new Map(savedProfiles.map(p => [String(p.profileId), p]));
+
+  let rowsData = [];
+  if (showAll) {
+    const rosterRows = getRoster().map(stu => {
+      const pid = makeProjeProfileId(stu.id);
+      return {
+        profileId: pid,
+        ogrenciTuru: 'proje',
+        stu: Object.assign({}, stu, { ogrenciTuru: 'proje', profileId: pid }),
+        prof: savedMap.get(pid) || null
+      };
+    });
+    const digerRows = savedProfiles
+      .filter(p => p.ogrenciTuru === 'diger')
+      .map(prof => ({
+        profileId: String(prof.profileId),
+        ogrenciTuru: 'diger',
+        stu: prof,
+        prof
+      }));
+    rowsData = [...rosterRows, ...digerRows];
+  } else {
+    rowsData = savedProfiles.map(prof => {
+      const tur = prof.ogrenciTuru === 'diger' ? 'diger' : 'proje';
+      const rosterStu = tur === 'proje' ? getStudentFromRosterById(prof.id) : null;
+      return {
+        profileId: String(prof.profileId),
+        ogrenciTuru: tur,
+        stu: rosterStu ? Object.assign({}, rosterStu, { ogrenciTuru: 'proje', profileId: prof.profileId }) : prof,
+        prof
+      };
+    });
+  }
+
+  if (teacherBranchFilter === 'PROJE') {
+    rowsData = rowsData.filter(x => x.ogrenciTuru === 'proje');
+  } else if (teacherBranchFilter === 'DIGER') {
+    rowsData = rowsData.filter(x => x.ogrenciTuru === 'diger');
+  } else if (teacherBranchFilter !== 'ALL') {
+    rowsData = rowsData.filter(x => x.ogrenciTuru === 'proje' && (x.stu.sinif || '') === teacherBranchFilter);
+  }
+
+  rowsData.sort((a, b) => {
+    const turCmp = (a.ogrenciTuru === 'proje' ? 0 : 1) - (b.ogrenciTuru === 'proje' ? 0 : 1);
+    if (turCmp !== 0) return turCmp;
+    const c = (a.stu.sinif || '').localeCompare(b.stu.sinif || '', 'tr');
+    if (c !== 0) return c;
+    return (a.stu.ad || '').localeCompare(b.stu.ad || '', 'tr');
+  });
+
+  if (!rowsData.length) {
+    wrap.innerHTML = `<div style="padding:14px; font-size:0.84rem; color:var(--muted); text-align:center;">
+      Bu bilgisayarda seçili filtreye uygun oturum açmış öğrenci kaydı henüz yok.
+    </div>`;
+    return;
+  }
+
+  const tbody = rowsData.map(({ profileId, ogrenciTuru, stu, prof }) => {
+    const isSel = teacherSelectedProfileId === profileId;
+    const isAct = activeProfile && String(activeProfile.profileId) === profileId;
+    const isProje = ogrenciTuru === 'proje';
+    const turPill = isProje
+      ? '<span class="mini-pill proje">🎯 Proje</span>'
+      : '<span class="mini-pill diger">🌍 Diğer Sınıf</span>';
+    const grpVal = (prof ? prof.grup : stu.grup) === 'kuran' ? 'kuran' : 'cuz';
+    const grpClass = grpVal === 'kuran' ? 'kuran' : 'cuz';
+    const grpText = grpVal === 'kuran' ? "🕌 Kur'an Grubu" : '📘 Cüz Grubu';
+
+    if (!prof) {
+      return `<tr class="clickable-row ${isSel ? 'selected-row' : ''}" onclick="selectTeacherRow('${escapeHtml(profileId)}')">
+        <td>${turPill}</td>
+        <td><strong>${escapeHtml(stu.sinif)}</strong></td>
+        <td>${escapeHtml(stu.ad)} <span style="font-size:0.71rem;color:var(--muted);">(${escapeHtml(stu.id || '')})</span></td>
+        <td><span class="mini-pill ${grpClass}">${grpText}</span></td>
+        <td><span class="mini-pill empty">Giriş yok</span></td>
+        <td>0 / ${ALL_MODULES.length}</td>
+        <td>0 / ${BADGES.length}</td>
+        <td>0 / 0 sn</td>
+        <td>—</td>
+      </tr>`;
+    }
+
+    const gate = evaluateGroupLock(prof, false);
+    const modDone = countDone(prof, ALL_MODULES);
+    const badgeCount = BADGES.filter(b => b.check(prof)).length;
+    const totalAudio = Object.values(prof.items || {}).reduce((a, b) => a + (b.audioPlays || 0), 0);
+    const totalSec = Object.values(prof.items || {}).reduce((a, b) => a + (b.seconds || 0), 0);
+    const lockHtml = gate.allDone
+      ? `<span class="mini-pill ok">🔓 Açık (${gate.doneCount}/${gate.totalCount} • ≥%${COMPLETION_THRESHOLD})</span>`
+      : `<span class="mini-pill wait">🔒 %${gate.overallPercent} (${gate.doneCount}/${gate.totalCount})</span>`;
+    const idSub = isProje && prof.id ? ` <span style="font-size:0.71rem;color:var(--muted);">(${escapeHtml(prof.id)})</span>` : '';
+
+    return `<tr class="clickable-row ${isSel ? 'selected-row' : ''}" onclick="selectTeacherRow('${escapeHtml(profileId)}')">
+      <td>${turPill}</td>
+      <td><strong>${escapeHtml(prof.sinif)}</strong></td>
+      <td>${escapeHtml(prof.ad)}${idSub}${isAct ? ' <span class="mini-pill ok">Aktif</span>' : ''}</td>
+      <td><span class="mini-pill ${grpClass}">${grpText}</span></td>
+      <td>${lockHtml}</td>
+      <td><strong>${modDone}</strong> / ${ALL_MODULES.length}</td>
+      <td>🏅 <strong>${badgeCount}</strong> / ${BADGES.length}</td>
+      <td>🔊 ${totalAudio} • ⏱️ ${formatDuration(totalSec)}</td>
+      <td style="white-space:nowrap;">${escapeHtml(prof.lastSavedAt || prof.lastLoginAt || '—')}</td>
+    </tr>`;
+  }).join('');
+
+  wrap.innerHTML = `
+    <table class="report-table">
+      <thead>
+        <tr>
+          <th>Tür</th>
+          <th>Şube</th>
+          <th>Öğrenci</th>
+          <th>Grup</th>
+          <th>Oyun Kilidi</th>
+          <th>Modül</th>
+          <th>Rozet</th>
+          <th>Dinleme / Süre</th>
+          <th>Son Kayıt</th>
+        </tr>
+      </thead>
+      <tbody>${tbody}</tbody>
+    </table>`;
+}
+
+function resolveStudentMetaByProfileId(profileId) {
+  const pid = extractProfileIdFromKey(profileId);
+  if (!pid) return null;
+  const saved = loadSavedProfile(pid);
+  if (saved) return saved;
+  if (pid.startsWith('proje_')) {
+    const stu = getStudentFromRosterById(pid.slice('proje_'.length));
+    if (stu) return Object.assign({}, stu, { ogrenciTuru: 'proje', profileId: pid });
+  }
+  return null;
+}
+
+function resetSelectedStudentProfile() {
+  const pid = (document.getElementById('teacherStudentSelect').value || '').trim();
+  if (!pid) return;
+  const stu = resolveStudentMetaByProfileId(pid);
+  if (!stu) return;
+  const turLabel = stu.ogrenciTuru === 'diger' ? 'Diğer Sınıf' : 'Proje';
+  const ok = confirm(
+    `${stu.sinif} • ${stu.ad} (${turLabel} — ${stu.grupEtiket} Grubu)\n\nBu öğrencinin TÜM ilerlemesi (yıldızlar, rozetler, tamir kumbarası, modül tamamlanmaları ve oyun kilidi durumu) kalıcı olarak sıfırlansın mı?`
+  );
+  if (!ok) return;
+
+  const isAct = activeProfile && String(activeProfile.profileId) === String(pid);
+  if (isAct) {
+    const fresh = createEmptyProfile(stu);
+    activeProfile = fresh;
+    saveStudentProfile(fresh);
+    restoreProfileToLiveWorkspace(fresh);
+    try {
+      const fr = document.getElementById('viewerFrame');
+      if (fr && fr.contentWindow) {
+        fr.contentWindow.postMessage({ type: 'kuran5_lock_reset', resetEpoch: Date.now() }, '*');
+      }
+    } catch (e) {}
+    renderAll();
+  } else {
+    try { localStorage.removeItem(profileKey(pid)); } catch (e) {}
+  }
+
+  renderTeacherPanelContent();
+  showPortalToast(`🔄 ${stu.ad} (${stu.sinif}) öğrencisinin ilerlemesi sıfırlandı.`);
+}
+
+function downloadSelectedStudentBackup() {
+  const pid = (document.getElementById('teacherStudentSelect').value || '').trim();
+  if (!pid) return;
+  if (activeProfile && String(activeProfile.profileId) === pid) {
+    captureLiveWorkspaceIntoProfile(activeProfile);
+  }
+  const prof = loadSavedProfile(pid);
+  if (!prof) {
+    alert('Bu öğrencinin bu bilgisayarda henüz kayıtlı bir ilerleme profili bulunmuyor.');
+    return;
+  }
+  const payload = {
+    format: 'kuran5_student_backup_v2',
+    ogrenciTuru: prof.ogrenciTuru || 'proje',
+    exportedAt: new Date().toISOString(),
+    profile: prof
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  const safeName = slugifyStudentName(prof.ad || 'ogrenci');
+  a.download = `kuran5_yedek_${prof.ogrenciTuru}_${prof.sinif}_${safeName}_${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  showPortalToast(`⬇️ ${prof.ad} (${prof.sinif}) için JSON yedek indirildi.`);
+}
+
+function triggerBackupUpload() {
+  const inp = document.getElementById('teacherBackupFileInput');
+  inp.value = '';
+  inp.click();
+}
+
+function handleBackupFileSelected(ev) {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function() {
+    try {
+      const parsed = JSON.parse(String(reader.result || ''));
+      const isSupportedWrapper = parsed && (parsed.format === 'kuran5_student_backup_v2' || parsed.format === 'kuran5_student_backup_v1') && parsed.profile;
+      const rawProf = isSupportedWrapper
+        ? parsed.profile
+        : (parsed && (parsed.profileId || parsed.id || parsed.no) && parsed.items ? parsed : null);
+
+      if (!rawProf || !(rawProf.profileId || rawProf.id || rawProf.no || rawProf.ad)) {
+        alert('❌ Geçersiz yedek dosyası! Lütfen bu portaldan indirilen bir .json öğrenci yedeği seçin.');
+        return;
+      }
+
+      const restored = normalizeProfile(rawProf, null, rawProf.profileId || null);
+      const turLabel = restored.ogrenciTuru === 'diger' ? '🌍 Diğer Sınıf' : '🎯 Proje';
+      const ok = confirm(
+        `Aşağıdaki öğrencinin yedeği bu bilgisayara yüklensin mi?\n\n` +
+        `• Tür: ${turLabel}\n` +
+        `• Şube: ${restored.sinif}\n` +
+        `• Öğrenci: ${restored.ad}\n` +
+        `• Grup: ${restored.grupEtiket} Grubu\n\n` +
+        `Not: Bu öğrencinin bu bilgisayardaki mevcut kaydı varsa yedekle değiştirilecektir.`
+      );
+      if (!ok) return;
+
+      saveStudentProfile(restored);
+      if (activeProfile && String(activeProfile.profileId) === String(restored.profileId)) {
+        activeProfile = restored;
+        restoreProfileToLiveWorkspace(restored);
+        renderAll();
+      }
+      teacherSelectedProfileId = String(restored.profileId);
+      renderTeacherPanelContent();
+      showPortalToast(`✅ ${restored.ad} (${restored.sinif}) yedeği başarıyla yüklendi!`);
+    } catch (err) {
+      alert('❌ JSON dosyası okunamadı. Dosyanın bozuk olmadığından emin olun.');
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+}
+
+/* =========================================================
+   11. ARAŞTIRMA RAPORU & CSV DIŞA AKTARMA (UTF-8 BOM + ;)
+   ========================================================= */
+function openReportModal() {
+  if (!activeProfile) return;
+  captureLiveWorkspaceIntoProfile(activeProfile);
+  const st = activeProfile;
+  const totalSec = Object.values(st.items || {}).reduce((a, b) => a + (b.seconds || 0), 0);
+  const totalAudio = Object.values(st.items || {}).reduce((a, b) => a + (b.audioPlays || 0), 0);
+  const modDone = countDone(st, ALL_MODULES);
+  const badgeCount = BADGES.filter(b => b.check(st)).length;
+  const savedCount = listAllSavedProfiles().length;
+  const turLabel = st.ogrenciTuru === 'diger' ? '🌍 Diğer Sınıf' : '🎯 Proje';
+
+  document.getElementById('reportSummaryText').innerHTML =
+    `<strong>Öğrenci:</strong> ${escapeHtml(st.ad)} (${escapeHtml(st.sinif)} • ${escapeHtml(st.grupEtiket)} Grubu • ${turLabel}) &nbsp;|&nbsp; ` +
+    `<strong>Modül:</strong> ${modDone}/${ALL_MODULES.length} &nbsp;|&nbsp; ` +
+    `<strong>Dinleme:</strong> ${totalAudio} &nbsp;|&nbsp; ` +
+    `<strong>Rozet:</strong> ${badgeCount}/${BADGES.length} &nbsp;|&nbsp; ` +
+    `<strong>Süre:</strong> ${formatDuration(totalSec)} &nbsp;|&nbsp; ` +
+    `<em>Bu PC'de kayıtlı öğrenci: ${savedCount}</em>`;
+
+  const rows = ALL_ITEMS.map(item => {
+    const r = st.items[item.id] || { visits: 0, seconds: 0, audioPlays: 0, interactions: 0, tamirCount: 0, done: false };
+    const isGame = item.id.startsWith('g');
+    const type = isGame ? 'Oyun' : 'Modül';
+    const doneNow = isGame ? !!r.done : isModuleEffectivelyDone(st, item.id);
+    return `<tr>
+      <td>${type}</td>
+      <td>${escapeHtml(item.title)}</td>
+      <td>${r.visits}</td>
+      <td>${r.audioPlays || 0}</td>
+      <td>${r.interactions || 0}</td>
+      <td>${r.tamirCount || 0}</td>
+      <td>${formatDuration(r.seconds)}</td>
+      <td>${doneNow ? '✓ Evet' : 'Hayır'}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('reportTableWrap').innerHTML = `
+    <table class="report-table">
+      <thead><tr><th>Tür</th><th>Modül / Oyun</th><th>Giriş</th><th>Dinleme</th><th>Etkileşim</th><th>Tamir</th><th>Süre</th><th>Durum</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+  document.getElementById('reportModal').classList.add('open');
+}
+
+function closeReportModal() {
+  document.getElementById('reportModal').classList.remove('open');
+}
+
+function exportCSV(allStudents) {
+  if (activeProfile) captureLiveWorkspaceIntoProfile(activeProfile);
+  const list = allStudents ? listAllSavedProfiles() : (activeProfile ? [activeProfile] : []);
+  if (!list.length) {
+    alert('Dışa aktarılacak öğrenci kaydı bulunamadı.');
+    return;
+  }
+  const header = ['Ogrenci_ID', 'Ogrenci_Turu', 'Ad', 'Sube', 'Grup', 'Tur', 'ID', 'Baslik', 'Giris_Sayisi', 'Dinleme_Sayisi', 'Etkilesim_Sayisi', 'Tamir_Sayisi', 'Sure_Saniye', 'Tamamlandi', 'Son_Erisim'];
+  const lines = [header.join(';')];
+  list.forEach(st => {
+    const ogrenciTuru = st.ogrenciTuru === 'diger' ? 'diger' : 'proje';
+    const ogrenciIdSafe = String(st.id || st.profileId || '').replace(/;/g, ',');
+    ALL_ITEMS.forEach(item => {
+      const r = st.items?.[item.id] || { visits: 0, seconds: 0, audioPlays: 0, interactions: 0, tamirCount: 0, done: false, lastAccess: '' };
+      const isGame = item.id.startsWith('g');
+      const tur = isGame ? 'Oyun' : 'Modul';
+      const doneVal = (isGame ? !!r.done : isModuleEffectivelyDone(st, item.id)) ? 1 : 0;
+      const titleSafe = item.title.replace(/;/g, ',');
+      const nameSafe = (st.ad || '').replace(/;/g, ',');
+      lines.push([ogrenciIdSafe, ogrenciTuru, nameSafe, st.sinif, st.grupEtiket, tur, item.id, titleSafe, r.visits, r.audioPlays || 0, r.interactions || 0, r.tamirCount || 0, r.seconds || 0, doneVal, r.lastAccess || ''].join(';'));
+    });
+  });
+  const bom = '\uFEFF';
+  const blob = new Blob([bom + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  const tag = allStudents ? 'TUM_OGRENCILER' : `${list[0].ogrenciTuru}_${list[0].sinif}_${slugifyStudentName(list[0].ad)}`;
+  a.download = `arastirma_raporu_${tag}_${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+
+/* =========================================================
+   12. OTOMATİK KAYIT, SEKME SENKRONU VE BAŞLATMA
+   ========================================================= */
+window.addEventListener('storage', function(ev) {
+  if (!activeProfile) return;
+  if (ev.key === LOCK_STORAGE_KEY || (ev.key && SUBMODULE_KEY_SET.has(ev.key))) {
+    captureLiveWorkspaceIntoProfile(activeProfile);
+    renderAll();
+  }
+});
+
+window.addEventListener('focus', function() {
+  if (!activeProfile) return;
+  captureLiveWorkspaceIntoProfile(activeProfile);
+  renderAll();
+});
+
+document.addEventListener('visibilitychange', function() {
+  if (document.hidden && activeProfile) {
+    captureLiveWorkspaceIntoProfile(activeProfile);
+  }
+});
+
+window.addEventListener('pagehide', function() {
+  if (activeProfile) captureLiveWorkspaceIntoProfile(activeProfile);
+});
+
+window.addEventListener('beforeunload', function() {
+  if (activeProfile) captureLiveWorkspaceIntoProfile(activeProfile);
+});
+
+function initPortal() {
+  initLoginUI();
+
+  // Önceki oturumdan (çıkış yapılmadan kapanan sekme) kalan canlı çalışma alanı varsa güvenle kendi profiline kaydet
+  let prevActiveId = null;
+  let sessionId = null;
+  try {
+    prevActiveId = localStorage.getItem(ACTIVE_STUDENT_KEY);
+    sessionId = sessionStorage.getItem(SESSION_STUDENT_KEY);
+  } catch (e) {}
+
+  if (prevActiveId) {
+    const prevProf = loadSavedProfile(prevActiveId);
+    if (prevProf) {
+      captureLiveWorkspaceIntoProfile(prevProf);
+    }
+  }
+
+  // Aynı tarayıcı sekmesinde kazara yenileme (F5) yapıldıysa kesintisiz devam et
+  if (sessionId && prevActiveId === sessionId) {
+    const resumed = loadSavedProfile(sessionId);
+    if (resumed) {
+      activeProfile = resumed;
+      restoreProfileToLiveWorkspace(resumed);
+      showPortalView();
+      renderAll();
+    } else {
+      clearLiveWorkspaceKeys();
+      try { localStorage.removeItem(ACTIVE_STUDENT_KEY); } catch (e) {}
+      showLoginView();
+    }
+  } else {
+    // Yeni ders / yeni tarayıcı oturumu: canlı alanı temizle ve Öğrenci Giriş Ekranı ile başla
+    clearLiveWorkspaceKeys();
+    try {
+      localStorage.removeItem(ACTIVE_STUDENT_KEY);
+      sessionStorage.removeItem(SESSION_STUDENT_KEY);
+    } catch (e) {}
+    activeProfile = null;
+    showLoginView();
+    updateTeacherButtonUI();
+  }
+
+  // Her 15 saniyede bir oturum süresi ve canlı çalışma alanını aktif öğrencinin profiline kaydet
+  clearInterval(autoSaveInterval);
+  autoSaveInterval = setInterval(() => {
+    if (activeProfile) {
+      captureLiveWorkspaceIntoProfile(activeProfile);
+    }
+  }, 15000);
+}
+
+initPortal();
+</script>
+</body>
+</html>
