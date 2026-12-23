@@ -1,0 +1,641 @@
+/* ==========================================================================
+   5. SINIF KUR'AN-I KERİM PORTALI — 4 POZLU REHBER ÖĞRETMEN & BİLGİ BALONCUĞU
+   Tamamen çevrimdışı (offline-first), dış kütüphanesiz saf CSS.
+   ========================================================================== */
+
+.rehber-root {
+  position: fixed;
+  right: 14px;
+  bottom: 10px;
+  z-index: 450;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: calc(100vw - 20px);
+  pointer-events: none;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.rehber-root.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(16px);
+}
+
+/* --------------------------------------------------------------------------
+   1. ÇALIŞMA NOTU BİLGİ BALONCUĞU (Öğretmenin hemen solunda)
+   -------------------------------------------------------------------------- */
+.rehber-bubble {
+  position: relative;
+  pointer-events: auto;
+  width: 392px;
+  max-width: calc(100vw - 178px);
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #0f5c5c;
+  border-radius: 18px;
+  padding: 13px 15px 13px;
+  box-shadow: 0 18px 42px rgba(10, 42, 47, 0.24), 0 4px 12px rgba(15, 92, 92, 0.14);
+  transform-origin: bottom right;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  animation: rehberBalonGiris 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rehber-root.is-closing .rehber-bubble {
+  opacity: 0;
+  transform: translateY(10px) scale(0.94);
+  pointer-events: none;
+}
+
+/* Sağ taraftaki konuşma oku */
+.rehber-bubble::before {
+  content: '';
+  position: absolute;
+  right: -12px;
+  bottom: 34px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 9px 0 9px 12px;
+  border-color: transparent transparent transparent #0f5c5c;
+}
+
+.rehber-bubble::after {
+  content: '';
+  position: absolute;
+  right: -9px;
+  bottom: 36px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 7px 0 7px 10px;
+  border-color: transparent transparent transparent #ffffff;
+}
+
+/* Pozlara göre renk temaları */
+.rehber-root.pose-selam .rehber-bubble,
+.rehber-root.pose-anlatim .rehber-bubble {
+  border-color: #0f5c5c;
+}
+.rehber-root.pose-selam .rehber-bubble::before,
+.rehber-root.pose-anlatim .rehber-bubble::before {
+  border-left-color: #0f5c5c;
+}
+
+.rehber-root.pose-destek .rehber-bubble {
+  border-color: #d97706;
+  background: linear-gradient(180deg, #fffdf6 0%, #ffffff 36%);
+}
+.rehber-root.pose-destek .rehber-bubble::before {
+  border-left-color: #d97706;
+}
+.rehber-root.pose-destek .rehber-title {
+  color: #92400e;
+}
+
+.rehber-root.pose-tebrik .rehber-bubble {
+  border-color: #059669;
+  background: linear-gradient(180deg, #f0fdf8 0%, #ffffff 38%);
+}
+.rehber-root.pose-tebrik .rehber-bubble::before {
+  border-left-color: #059669;
+}
+.rehber-root.pose-tebrik .rehber-title {
+  color: #065f46;
+}
+
+/* Balon Üst Başlık ve Kapat/Küçült Butonu */
+.rehber-bubble-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid #e2e8f0;
+}
+
+.rehber-title-wrap {
+  min-width: 0;
+  flex: 1;
+}
+
+.rehber-kicker {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0f5c5c;
+  margin-bottom: 2px;
+}
+
+.rehber-root.pose-destek .rehber-kicker { color: #b45309; }
+.rehber-root.pose-tebrik .rehber-kicker { color: #059669; }
+
+.rehber-title {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #0a4242;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.rehber-head-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.rehber-icon-btn {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.rehber-icon-btn:hover {
+  background: #e6f4f1;
+  border-color: #0f5c5c;
+  color: #0a4242;
+}
+
+.rehber-icon-btn:active {
+  transform: scale(0.94);
+}
+
+.rehber-icon-btn.is-muted {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #991b1b;
+}
+
+.rehber-icon-btn.is-hidden-btn {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. 3 NET BÖLÜMLÜ ÇALIŞMA NOTU GÖVDESİ (Anında Okunabilir)
+   -------------------------------------------------------------------------- */
+.rehber-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: min(52vh, 330px);
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.rehber-sec {
+  border-radius: 12px;
+  padding: 9px 11px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #0f172a;
+}
+
+.rehber-sec-head {
+  font-size: 0.77rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* 🎯 Altın Kural — Vurgulu kısa kutu */
+.rehber-sec-altin {
+  background: linear-gradient(135deg, #e6f4f1 0%, #f0fdfa 100%);
+  border: 1.5px solid #5eead4;
+  border-left: 4px solid #0f5c5c;
+}
+
+.rehber-sec-altin .rehber-sec-head {
+  color: #0a4242;
+}
+
+.rehber-sec-altin .rehber-sec-body {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.rehber-root.pose-destek .rehber-sec-altin {
+  background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+  border-color: #fcd34d;
+  border-left-color: #d97706;
+}
+.rehber-root.pose-destek .rehber-sec-altin .rehber-sec-head {
+  color: #92400e;
+}
+
+.rehber-root.pose-tebrik .rehber-sec-altin {
+  background: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 100%);
+  border-color: #6ee7b7;
+  border-left-color: #059669;
+}
+.rehber-root.pose-tebrik .rehber-sec-altin .rehber-sec-head {
+  color: #065f46;
+}
+
+/* ⚠️ Dikkat Et — Madde işaretli liste */
+.rehber-sec-dikkat {
+  background: #fffbeb;
+  border: 1.5px solid #fde68a;
+}
+
+.rehber-sec-dikkat .rehber-sec-head {
+  color: #b45309;
+}
+
+.rehber-dikkat-list {
+  margin: 0;
+  padding-left: 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.rehber-dikkat-list li {
+  color: #1e293b;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.rehber-dikkat-list li::marker {
+  color: #d97706;
+  font-weight: 800;
+}
+
+/* 💡 İpucu — Yumuşak renkli alt not */
+.rehber-sec-ipucu {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+}
+
+.rehber-sec-ipucu .rehber-sec-head {
+  color: #334155;
+}
+
+.rehber-sec-ipucu .rehber-sec-body {
+  color: #334155;
+  font-weight: 600;
+  font-size: 0.84rem;
+}
+
+/* Arapça harfler ve harekeler — Yerel Scheherazade New, net ve büyük */
+.rehber-ar {
+  font-family: var(--ar-font, 'Scheherazade New', 'Amiri', 'Traditional Arabic', serif);
+  font-size: 1.44em;
+  font-weight: 700;
+  line-height: 1.95;
+  color: #0a4242;
+  background: rgba(15, 92, 92, 0.09);
+  border: 1px solid rgba(15, 92, 92, 0.18);
+  padding: 0 7px;
+  margin: 0 2px;
+  border-radius: 7px;
+  display: inline-block;
+  unicode-bidi: isolate;
+  vertical-align: baseline;
+}
+
+.rehber-title .rehber-ar {
+  font-size: 1.32em;
+  line-height: 1.75;
+  padding: 0 6px;
+}
+
+/* Balon Alt Aksiyon Alanı */
+.rehber-bubble-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.rehber-audio-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #0f5c5c;
+  background: #e6f4f1;
+  border-radius: 999px;
+  padding: 4px 10px;
+  display: none;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.rehber-audio-pill.is-playing {
+  display: inline-flex;
+}
+
+.rehber-ok-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 16px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0f5c5c 0%, #059669 100%);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 6px 16px rgba(15, 92, 92, 0.28);
+  transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.rehber-audio-pill.is-playing + .rehber-ok-btn {
+  width: auto;
+  flex: 1;
+}
+
+.rehber-ok-btn:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 8px 20px rgba(15, 92, 92, 0.36);
+}
+
+.rehber-ok-btn:active {
+  transform: scale(0.97);
+}
+
+.rehber-root.pose-destek .rehber-ok-btn {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  box-shadow: 0 6px 16px rgba(217, 119, 6, 0.32);
+}
+
+/* --------------------------------------------------------------------------
+   3. ARKA PLANSIZ ŞEFFAF PNG ÖĞRETMEN GÖRSELİ (Açık Hal)
+   -------------------------------------------------------------------------- */
+.rehber-character-wrap {
+  pointer-events: auto;
+  position: relative;
+  width: 146px;
+  height: 192px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  outline: none;
+  user-select: none;
+}
+
+.rehber-character-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+  filter: drop-shadow(0 10px 18px rgba(15, 23, 42, 0.28));
+  transform-origin: bottom center;
+  animation: rehberNefes 3.6s ease-in-out infinite;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.rehber-character-wrap:hover .rehber-character-img {
+  filter: drop-shadow(0 12px 22px rgba(15, 92, 92, 0.34));
+}
+
+.rehber-character-wrap:focus-visible .rehber-character-img {
+  outline: 3px solid #f59e0b;
+  border-radius: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   4. KÜÇÜLTÜLMÜŞ AVATAR HALİ (Arka plansız küçük öğretmen + 💡 İpucu etiketi)
+   -------------------------------------------------------------------------- */
+.rehber-root.is-minimized .rehber-bubble,
+.rehber-root.is-minimized .rehber-character-wrap {
+  display: none;
+}
+
+.rehber-mini-btn {
+  display: none;
+  pointer-events: auto;
+  position: relative;
+  width: 84px;
+  height: 112px;
+  border: none;
+  background: transparent;
+  padding: 0 0 10px;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  transition: transform 0.18s ease;
+}
+
+.rehber-root.is-minimized .rehber-mini-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  animation: rehberMiniGiris 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rehber-mini-btn:hover {
+  transform: translateY(-4px) scale(1.04);
+}
+
+.rehber-mini-btn:active {
+  transform: scale(0.96);
+}
+
+.rehber-mini-btn:focus-visible {
+  outline: 3px solid #f59e0b;
+  border-radius: 14px;
+}
+
+.rehber-mini-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+  filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.3));
+  transform-origin: bottom center;
+  animation: rehberNefes 3.8s ease-in-out infinite;
+}
+
+.rehber-mini-tag {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #0f5c5c 0%, #059669 100%);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 5px 14px rgba(10, 42, 47, 0.32);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  pointer-events: none;
+}
+
+.rehber-mini-btn:hover .rehber-mini-tag {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+}
+
+/* --------------------------------------------------------------------------
+   5. ANİMASYONLAR
+   -------------------------------------------------------------------------- */
+@keyframes rehberNefes {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.018);
+  }
+}
+
+@keyframes rehberBalonGiris {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rehberMiniGiris {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.84);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. MOBİL VE DAR EKRAN UYUMLULUĞU (375px taşma önleme)
+   -------------------------------------------------------------------------- */
+@media (max-width: 680px) {
+  .rehber-root {
+    right: 8px;
+    bottom: 8px;
+    gap: 5px;
+    max-width: calc(100vw - 16px);
+  }
+
+  .rehber-bubble {
+    width: 282px;
+    max-width: calc(100vw - 110px);
+    padding: 11px 12px 11px;
+    border-radius: 15px;
+  }
+
+  .rehber-bubble::before {
+    right: -10px;
+    bottom: 22px;
+    border-width: 7px 0 7px 10px;
+  }
+
+  .rehber-bubble::after {
+    right: -7px;
+    bottom: 24px;
+    border-width: 5px 0 5px 8px;
+  }
+
+  .rehber-title {
+    font-size: 0.88rem;
+  }
+
+  .rehber-sections {
+    max-height: 44vh;
+    gap: 6px;
+  }
+
+  .rehber-sec {
+    padding: 7px 9px;
+    font-size: 0.8rem;
+  }
+
+  .rehber-sec-head {
+    font-size: 0.73rem;
+  }
+
+  .rehber-ar {
+    font-size: 1.35em;
+    padding: 0 5px;
+  }
+
+  .rehber-character-wrap {
+    width: 88px;
+    height: 118px;
+  }
+
+  .rehber-ok-btn {
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+
+  .rehber-mini-btn {
+    width: 68px;
+    height: 92px;
+  }
+
+  .rehber-mini-tag {
+    font-size: 0.67rem;
+    padding: 4px 7px;
+  }
+}
+
+@media (max-width: 395px) {
+  .rehber-bubble {
+    width: 256px;
+    max-width: calc(100vw - 98px);
+  }
+
+  .rehber-character-wrap {
+    width: 76px;
+    height: 102px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rehber-character-img,
+  .rehber-mini-img,
+  .rehber-bubble,
+  .rehber-mini-btn {
+    animation: none !important;
+    transition: none !important;
+  }
+}

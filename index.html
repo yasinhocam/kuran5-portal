@@ -7,6 +7,7 @@
 <title>5. Sınıf Kur'an-ı Kerim Etkileşimli Öğrenme Portalı | TÜBİTAK 2204-B</title>
 <link rel="stylesheet" href="fonts/kuran-font.css">
 <link rel="stylesheet" href="ilim-haritasi.css">
+<link rel="stylesheet" href="ogretmen-rehber.css">
 <style>
   :root {
     --ar-font: 'Scheherazade New', 'Amiri', 'Traditional Arabic', serif;
@@ -1236,6 +1237,8 @@
 <script src="ogrenciler.js"></script>
 <script src="kilit-motoru.js"></script>
 <script src="ilim-haritasi.js"></script>
+<script src="rehber-icerik.js"></script>
+<script src="ogretmen-rehber.js"></script>
 <script>
 /* =========================================================
    1. MÜFREDAT MODÜLLERİ, OYUNLAR VE ROZETLER (KORUNDU)
@@ -1461,6 +1464,8 @@ const PREREQ_GROUPS = {
 let activeProfile = null;
 let activeTab = 'modules';
 let currentOpenItem = null;
+let currentOpenModWasDone = false;
+let currentOpenModCelebrated = false;
 let sessionStartMs = null;
 let lastTimerFlushMs = null;
 let sessionAudioCount = 0;
@@ -2322,9 +2327,13 @@ function loginWithProfile(profile) {
   renderAll();
   const turBadge = profile.ogrenciTuru === 'proje' ? '🎯 Proje' : '🌍 Diğer Sınıf';
   showPortalToast(`👋 Hoş geldin ${profile.ad}! (${profile.sinif} • ${profile.grupEtiket} Grubu • ${turBadge})`);
+  if (window.OgretmenRehber && typeof window.OgretmenRehber.karsila === 'function') {
+    window.OgretmenRehber.karsila(profile);
+  }
 }
 
 function logoutStudent() {
+  const exitingProfile = activeProfile;
   if (currentOpenItem) {
     forceCloseViewer(true);
   }
@@ -2345,6 +2354,9 @@ function logoutStudent() {
   closeExitWarnModal();
   closeTeacherModal();
   closeLoginConfirmModal();
+  if (window.OgretmenRehber && typeof window.OgretmenRehber.cikisYapildi === 'function') {
+    window.OgretmenRehber.cikisYapildi(exitingProfile);
+  }
   if (window.IlimHaritasi && typeof window.IlimHaritasi.resetToWorldMap === 'function') {
     window.IlimHaritasi.resetToWorldMap();
   }
@@ -2402,6 +2414,7 @@ window.addEventListener('message', function(ev) {
     const modId = ev.data.moduleId || (currentOpenItem ? currentOpenItem.id : null);
     if (modId && ALL_TRACKED_MOD_IDS.includes(modId)) {
       const prevUnlockedGames = getAllUnlockedGameIds(activeProfile);
+      const wasAlreadyDone = getModLockState(activeProfile, modId).completed;
       const rawPct = typeof ev.data.percent === 'number'
         ? Math.max(0, Math.min(100, Math.round(ev.data.percent)))
         : (ev.data.event === 'module_completed' || ev.data.completed ? 100 : 0);
@@ -2429,6 +2442,16 @@ window.addEventListener('message', function(ev) {
 
       writeLiveLockState(activeProfile);
       captureLiveWorkspaceIntoProfile(activeProfile);
+
+      if (!wasAlreadyDone && isNowDone) {
+        if (currentOpenItem && currentOpenItem.id === modId) {
+          currentOpenModCelebrated = true;
+        }
+        const modObj = ALL_MODULES.find(m => m.id === modId) || { id: modId, title: ev.data.title || modId };
+        if (window.OgretmenRehber && typeof window.OgretmenRehber.tebrikEt === 'function') {
+          window.OgretmenRehber.tebrikEt(modObj, activeProfile, rawPct);
+        }
+      }
 
       notifyNewlyUnlockedGames(prevUnlockedGames, activeProfile);
       renderAll();
@@ -2886,14 +2909,23 @@ function handleLockedGameClick(gameId) {
     </div>
     <ul class="smart-lock-list">${listHtml}</ul>`;
   document.getElementById('lockInfoModal').classList.add('open');
+  if (window.OgretmenRehber && typeof window.OgretmenRehber.destekKilitOyun === 'function') {
+    window.OgretmenRehber.destekKilitOyun(game, durum, activeProfile);
+  }
 }
 
 function closeLockInfoModal() {
   document.getElementById('lockInfoModal').classList.remove('open');
+  if (window.OgretmenRehber && typeof window.OgretmenRehber.destekKapat === 'function') {
+    window.OgretmenRehber.destekKapat();
+  }
 }
 
 function closeExitWarnModal() {
   document.getElementById('exitWarnModal').classList.remove('open');
+  if (window.OgretmenRehber && typeof window.OgretmenRehber.destekKapat === 'function') {
+    window.OgretmenRehber.destekKapat();
+  }
 }
 
 function openItem(id, isGame) {
@@ -2918,6 +2950,13 @@ function openItem(id, isGame) {
   saveStudentProfile(activeProfile);
 
   currentOpenItem = item;
+  currentOpenModWasDone = !isGame && (
+    isModuleEffectivelyDone(activeProfile, id) ||
+    (window.KilitMotoru && typeof window.KilitMotoru.hesaplaModulDurumu === 'function'
+      ? window.KilitMotoru.hesaplaModulDurumu(activeProfile, id).yuzde >= COMPLETION_THRESHOLD
+      : false)
+  );
+  currentOpenModCelebrated = false;
   sessionStartMs = Date.now();
   lastTimerFlushMs = sessionStartMs;
   sessionAudioCount = 0;
@@ -2941,6 +2980,14 @@ function openItem(id, isGame) {
   document.getElementById('viewerOverlay').classList.add('open');
   updateViewerFullscreenButton();
 
+  if (window.OgretmenRehber) {
+    if (!isGame && typeof window.OgretmenRehber.modulAcildi === 'function') {
+      window.OgretmenRehber.modulAcildi(item, activeProfile);
+    } else if (isGame && typeof window.OgretmenRehber.oyunAcildi === 'function') {
+      window.OgretmenRehber.oyunAcildi();
+    }
+  }
+
   clearInterval(timerInterval);
   document.getElementById('viewerTimer').textContent = '⏱️ 00:00';
   timerInterval = setInterval(() => {
@@ -2950,8 +2997,10 @@ function openItem(id, isGame) {
 }
 
 function closeViewer() {
+  let postCloseAction = null;
   if (activeProfile && currentOpenItem) {
     captureLiveWorkspaceIntoProfile(activeProfile);
+    const isLessonMod = !String(currentOpenItem.id || '').startsWith('g');
     if (isModulePrereqForStudent(activeProfile, currentOpenItem.id) && !isTeacherBypassActive()) {
       const stMod = getModLockState(activeProfile, currentOpenItem.id);
       if (!stMod.completed) {
@@ -2961,11 +3010,29 @@ function closeViewer() {
           `<li class="missing-detail-item"><strong>•</strong> ${escapeHtml(m)}</li>`
         ).join('');
         document.getElementById('exitWarnModal').classList.add('open');
+        if (window.OgretmenRehber && typeof window.OgretmenRehber.destekCikis === 'function') {
+          window.OgretmenRehber.destekCikis(currentOpenItem, stMod.percent, activeProfile);
+        }
         return;
+      }
+    }
+    if (isLessonMod) {
+      const md = window.KilitMotoru && typeof window.KilitMotoru.hesaplaModulDurumu === 'function'
+        ? window.KilitMotoru.hesaplaModulDurumu(activeProfile, currentOpenItem.id)
+        : null;
+      const pct = md ? md.yuzde : (getModLockState(activeProfile, currentOpenItem.id).percent || 0);
+      const isDoneNow = isModuleEffectivelyDone(activeProfile, currentOpenItem.id) || pct >= COMPLETION_THRESHOLD;
+      if (!currentOpenModWasDone && !currentOpenModCelebrated && isDoneNow) {
+        postCloseAction = { type: 'tebrik', item: currentOpenItem, pct };
       }
     }
   }
   forceCloseViewer(false);
+  if (postCloseAction && activeProfile && window.OgretmenRehber) {
+    if (postCloseAction.type === 'tebrik' && typeof window.OgretmenRehber.tebrikEt === 'function') {
+      window.OgretmenRehber.tebrikEt(postCloseAction.item, activeProfile, postCloseAction.pct);
+    }
+  }
 }
 
 function updateViewerFullscreenButton() {
@@ -3008,6 +3075,8 @@ function forceCloseViewer(skipRender) {
   }
   clearInterval(timerInterval);
   currentOpenItem = null;
+  currentOpenModWasDone = false;
+  currentOpenModCelebrated = false;
   sessionStartMs = null;
   lastTimerFlushMs = null;
   const frame = document.getElementById('viewerFrame');
@@ -3015,6 +3084,9 @@ function forceCloseViewer(skipRender) {
   frame.src = 'about:blank';
   document.getElementById('viewerOverlay').classList.remove('open');
   updateViewerFullscreenButton();
+  if (!skipRender && window.OgretmenRehber && typeof window.OgretmenRehber.modulKapandi === 'function') {
+    window.OgretmenRehber.modulKapandi();
+  }
   if (!skipRender && activeProfile) {
     renderAll();
   }
@@ -3054,14 +3126,28 @@ function toggleItemDone(id) {
       showPortalToast(`✅ Bu ön koşul modülü en az %${COMPLETION_THRESHOLD} hedefini aşarak (%${lockSt.percent}) tamamlandı!`);
     } else {
       showPortalToast(`🔒 Bu modülü tamamlamak için en az %${COMPLETION_THRESHOLD}'ini bitirmelisin — Şu an: %${lockSt.percent}.`);
+      const modObj = ALL_MODULES.find(m => m.id === id);
+      if (modObj && window.OgretmenRehber && typeof window.OgretmenRehber.destekCikis === 'function') {
+        window.OgretmenRehber.destekCikis(modObj, lockSt.percent, activeProfile);
+      }
     }
     return;
   }
   const rec = ensureItemRecord(activeProfile, id);
+  const wasDone = !!rec.done;
   rec.done = !rec.done;
   rec.lastAccess = new Date().toLocaleString('tr-TR');
   saveStudentProfile(activeProfile);
   renderAll();
+  if (!wasDone && rec.done && !String(id).startsWith('g')) {
+    if (currentOpenItem && currentOpenItem.id === id) {
+      currentOpenModCelebrated = true;
+    }
+    const modObj = ALL_MODULES.find(m => m.id === id);
+    if (modObj && window.OgretmenRehber && typeof window.OgretmenRehber.tebrikEt === 'function') {
+      window.OgretmenRehber.tebrikEt(modObj, activeProfile, 100);
+    }
+  }
 }
 
 /* =========================================================
@@ -3082,11 +3168,17 @@ function openTeacherModal() {
     renderTeacherPanelContent();
   }
   document.getElementById('teacherModal').classList.add('open');
+  if (window.OgretmenRehber && typeof window.OgretmenRehber.setOgretmenPaneliAcik === 'function') {
+    window.OgretmenRehber.setOgretmenPaneliAcik(true);
+  }
   if (!authed) setTimeout(() => document.getElementById('inpTeacherPin').focus(), 50);
 }
 
 function closeTeacherModal() {
   document.getElementById('teacherModal').classList.remove('open');
+  if (window.OgretmenRehber && typeof window.OgretmenRehber.setOgretmenPaneliAcik === 'function') {
+    window.OgretmenRehber.setOgretmenPaneliAcik(false);
+  }
 }
 
 function submitTeacherPin() {
@@ -3620,6 +3712,9 @@ function initPortal() {
       restoreProfileToLiveWorkspace(resumed);
       showPortalView();
       renderAll();
+      if (window.OgretmenRehber && typeof window.OgretmenRehber.karsila === 'function') {
+        window.OgretmenRehber.karsila(resumed, { sadeceHazirla: true });
+      }
     } else {
       clearLiveWorkspaceKeys();
       try { localStorage.removeItem(ACTIVE_STUDENT_KEY); } catch (e) {}

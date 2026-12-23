@@ -825,6 +825,9 @@
     });
 
     document.getElementById('ilimGateModal').classList.add('open');
+    if (global.OgretmenRehber && typeof global.OgretmenRehber.destekKilitKapi === 'function') {
+      global.OgretmenRehber.destekKilitKapi(island, stats, profile);
+    }
   }
 
   /* ==========================================================================
