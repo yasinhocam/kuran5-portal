@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>5. Sınıf Kur'an-ı Kerim Etkileşimli Öğrenme Portalı | TÜBİTAK 2204-B</title>
 <link rel="stylesheet" href="fonts/kuran-font.css">
+<link rel="stylesheet" href="ilim-haritasi.css">
 <style>
   :root {
     --ar-font: 'Scheherazade New', 'Amiri', 'Traditional Arabic', serif;
@@ -714,6 +715,85 @@
   }
   .lock-chip-mini.done { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
 
+  /* İKİ KATMANLI OYUN KİLİDİ MOTORU & AKILLI KİLİT MODALI */
+  .game-layer-block { margin-bottom: 24px; }
+  .game-layer-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px dashed #cbd5e1;
+  }
+  .game-layer-title { font-size: 1.0rem; font-weight: 800; color: #3b0764; display: flex; align-items: center; gap: 7px; }
+  .game-layer-pill {
+    font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+    background: var(--game-light); color: var(--game);
+  }
+  .region-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-top: 2px;
+  }
+  .region-pill {
+    border: 1.5px solid #cbd5e1; background: #fff; color: var(--text);
+    border-radius: 11px; padding: 8px 11px; min-height: 44px; font-size: 0.78rem; font-weight: 700;
+    cursor: pointer; display: flex; flex-direction: column; gap: 5px; text-align: left;
+    transition: all 0.14s;
+  }
+  .region-pill:hover { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); }
+  .region-pill.done { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+  .region-pill-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; }
+  .region-mini-track { width: 100%; height: 5px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .region-mini-fill { height: 100%; background: linear-gradient(90deg, var(--primary), #10b981); border-radius: 999px; transition: width 0.3s ease; }
+
+  .item-card.game-locked { cursor: pointer; }
+  .card-lock-progress-wrap {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 10px;
+    padding: 8px 10px; display: flex; flex-direction: column; gap: 5px;
+  }
+  .card-lock-progress-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 0.74rem; font-weight: 700; color: #475569;
+  }
+  .card-lock-progress-bar {
+    width: 100%; height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden;
+  }
+  .card-lock-progress-fill {
+    height: 100%; background: linear-gradient(90deg, #7c3aed, #10b981);
+    border-radius: 999px; transition: width 0.35s ease;
+  }
+  .lock-layer-badge {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 800;
+    padding: 3px 9px; border-radius: 999px; background: #f5f3ff; color: #5b21b6; border: 1px solid #ddd6fe;
+  }
+  .smart-lock-summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    font-size: 0.82rem; font-weight: 700; color: #334155; margin-bottom: 6px;
+  }
+  .smart-lock-list {
+    list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 12px 0 4px;
+    max-height: 48vh; overflow-y: auto; padding-right: 2px;
+  }
+  .smart-lock-item {
+    border-radius: 12px; padding: 10px 12px; font-size: 0.83rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .smart-lock-item.done {
+    background: #ecfdf5; border: 1.5px solid #6ee7b7; color: #065f46;
+  }
+  .smart-lock-item.pending {
+    background: #fffbeb; border: 1.5px solid #fde68a; color: #78350f;
+  }
+  .smart-lock-left {
+    display: flex; align-items: flex-start; gap: 8px; flex: 1 1 220px; min-width: 0;
+  }
+  .smart-lock-icon { font-size: 1rem; line-height: 1.3; flex-shrink: 0; }
+  .smart-lock-text { font-weight: 700; line-height: 1.35; word-break: break-word; }
+  .smart-lock-subpct { font-size: 0.74rem; font-weight: 700; opacity: 0.85; margin-top: 2px; }
+  .btn-goto-lesson {
+    flex-shrink: 0; padding: 8px 13px; min-height: 44px; font-size: 0.8rem; font-weight: 800;
+    border-radius: 10px; border: none; background: var(--primary); color: #fff; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px; transition: background 0.15s, transform 0.12s;
+    white-space: nowrap;
+  }
+  .btn-goto-lesson:hover { background: var(--primary-dark); }
+  .btn-goto-lesson:active { transform: scale(0.97); }
+
   /* ÖĞRETMEN PANELİ ÖZEL BİLEŞENLER */
   .teacher-section {
     background: #f8fafc;
@@ -1011,7 +1091,11 @@
     <button type="button" class="tab-btn" id="tabBadges" onclick="switchTab('badges')">🏅 Başarı Rozetleri (<span id="tabBadgeCount">0</span>)</button>
   </nav>
 
-  <section id="viewModules"></section>
+  <section id="viewModules">
+    <div class="ilim-toolbar" id="modulesViewToolbar"></div>
+    <div id="viewModulesMap"></div>
+    <div id="viewModulesList"></div>
+  </section>
   <section id="viewGames" class="hidden"></section>
   <section id="viewBadges" class="hidden"></section>
 </main>
@@ -1148,8 +1232,10 @@
   </div>
 </div>
 
-<!-- Kök dizindeki yerel öğrenci listesi (çevrimdışı) -->
+<!-- Kök dizindeki yerel öğrenci listesi ve iki katmanlı oyun kilidi motoru (çevrimdışı) -->
 <script src="ogrenciler.js"></script>
+<script src="kilit-motoru.js"></script>
+<script src="ilim-haritasi.js"></script>
 <script>
 /* =========================================================
    1. MÜFREDAT MODÜLLERİ, OYUNLAR VE ROZETLER (KORUNDU)
@@ -2228,6 +2314,9 @@ function loginWithProfile(profile) {
   activeProfile = profile;
   try { sessionStorage.setItem(SESSION_STUDENT_KEY, String(profile.profileId)); } catch (e) {}
 
+  if (window.IlimHaritasi && typeof window.IlimHaritasi.resetToWorldMap === 'function') {
+    window.IlimHaritasi.resetToWorldMap();
+  }
   showPortalView();
   switchTab('modules');
   renderAll();
@@ -2256,6 +2345,9 @@ function logoutStudent() {
   closeExitWarnModal();
   closeTeacherModal();
   closeLoginConfirmModal();
+  if (window.IlimHaritasi && typeof window.IlimHaritasi.resetToWorldMap === 'function') {
+    window.IlimHaritasi.resetToWorldMap();
+  }
   showLoginView();
   resetLoginForm();
   updateTeacherButtonUI();
@@ -2274,6 +2366,30 @@ function showPortalView() {
   document.getElementById('portalMain').classList.remove('hidden');
 }
 
+function getAllUnlockedGameIds(profile) {
+  if (!profile || typeof oyunKilitDurumu !== 'function') return new Set();
+  const ids = new Set();
+  GAMES.forEach(g => {
+    if (oyunKilitDurumu(g.id, profile, false).gercekAcik) ids.add(g.id);
+  });
+  return ids;
+}
+
+function notifyNewlyUnlockedGames(prevIds, profile) {
+  if (!profile || typeof oyunKilitDurumu !== 'function') return;
+  const newlyUnlocked = [];
+  GAMES.forEach(g => {
+    if (!prevIds.has(g.id) && oyunKilitDurumu(g.id, profile, false).gercekAcik) {
+      newlyUnlocked.push(g.title);
+    }
+  });
+  if (newlyUnlocked.length === 1) {
+    showPortalToast(`🎉 Tebrikler ${profile.ad}! Yeni oyun açıldı: ${newlyUnlocked[0]}!`);
+  } else if (newlyUnlocked.length > 1) {
+    showPortalToast(`🎉 Tebrikler ${profile.ad}! ${newlyUnlocked.length} yeni oyun açıldı: ${newlyUnlocked.join(', ')}`);
+  }
+}
+
 /* =========================================================
    7. TELEMETRİ & %80 TAMAMLAMA VERİ KÖPRÜSÜ (kuran5_telemetry)
    ========================================================= */
@@ -2285,8 +2401,7 @@ window.addEventListener('message', function(ev) {
   if (ev.data.event === 'module_progress' || ev.data.event === 'module_completed') {
     const modId = ev.data.moduleId || (currentOpenItem ? currentOpenItem.id : null);
     if (modId && ALL_TRACKED_MOD_IDS.includes(modId)) {
-      const prevLock = evaluateGroupLock(activeProfile, false);
-      const wasDone = getModLockState(activeProfile, modId).completed;
+      const prevUnlockedGames = getAllUnlockedGameIds(activeProfile);
       const rawPct = typeof ev.data.percent === 'number'
         ? Math.max(0, Math.min(100, Math.round(ev.data.percent)))
         : (ev.data.event === 'module_completed' || ev.data.completed ? 100 : 0);
@@ -2315,10 +2430,7 @@ window.addEventListener('message', function(ev) {
       writeLiveLockState(activeProfile);
       captureLiveWorkspaceIntoProfile(activeProfile);
 
-      const nextLock = evaluateGroupLock(activeProfile, false);
-      if (!wasDone && isNowDone && !prevLock.allDone && nextLock.allDone && nextLock.hasGroup) {
-        showPortalToast(`🎉 Tebrikler ${activeProfile.ad}! ${nextLock.group.name} ön koşullarını en az %${COMPLETION_THRESHOLD} oranında tamamladın! Oyun Arenası açıldı!`);
-      }
+      notifyNewlyUnlockedGames(prevUnlockedGames, activeProfile);
       renderAll();
     }
     return;
@@ -2326,6 +2438,7 @@ window.addEventListener('message', function(ev) {
 
   // 2) TÜBİTAK 2204-B araştırma telemetrisi (korundu + ogrenciTuru ile izole profile kaydedilir)
   if (!currentOpenItem) return;
+  const prevUnlockedGames = getAllUnlockedGameIds(activeProfile);
   const rec = ensureItemRecord(activeProfile, currentOpenItem.id);
   const ogrenciTuru = activeProfile.ogrenciTuru === 'diger' ? 'diger' : 'proje';
   rec.ogrenciTuru = ogrenciTuru;
@@ -2350,6 +2463,7 @@ window.addEventListener('message', function(ev) {
     activeProfile.telemetryEvents = activeProfile.telemetryEvents.slice(-200);
   }
   captureLiveWorkspaceIntoProfile(activeProfile);
+  notifyNewlyUnlockedGames(prevUnlockedGames, activeProfile);
 });
 
 function showPortalToast(msg) {
@@ -2421,7 +2535,7 @@ function renderAll() {
 }
 
 function renderModules(st) {
-  const wrap = document.getElementById('viewModules');
+  const wrap = document.getElementById('viewModulesList') || document.getElementById('viewModules');
   wrap.innerHTML = UNITS.map(u => {
     const doneInUnit = u.items.filter(i => isModuleEffectivelyDone(st, i.id)).length;
     const cards = u.items.map(item => {
@@ -2443,6 +2557,11 @@ function renderModules(st) {
           ? (workshopSt.completed ? '🕌 Ana Atölye • %100' : `🕌 Ana Atölye • %${workshopSt.percent}`)
           : (workshopSt.completed ? '✓ %100' : `%${workshopSt.percent}`);
         lockChipHtml = `<span class="lock-chip-mini ${workshopSt.completed ? 'done' : ''}" title="4 sekmenin tamamında ≥%80 başarı ile tamamlanır">${label}</span>`;
+      } else if (window.KilitMotoru && typeof window.KilitMotoru.hesaplaModulDurumu === 'function') {
+        const md = window.KilitMotoru.hesaplaModulDurumu(st, item.id);
+        if (md.yuzde > 0) {
+          lockChipHtml = `<span class="lock-chip-mini ${md.yuzde >= COMPLETION_THRESHOLD ? 'done' : ''}" title="Modül içi ilerleme oranı">%${md.yuzde}</span>`;
+        }
       }
 
       const manualBtnHtml = isPrereqGlobal
@@ -2484,130 +2603,192 @@ function renderModules(st) {
         <div class="cards-grid">${cards}</div>
       </div>`;
   }).join('');
+  if (window.IlimHaritasi && typeof window.IlimHaritasi.render === 'function') {
+    window.IlimHaritasi.render(st);
+  }
+}
+
+function renderGameCardHtml(item, st, durum) {
+  const rec = st?.items?.[item.id] || { visits: 0, seconds: 0, interactions: 0, done: false };
+  const tagsHtml = Array.isArray(item.tags) && item.tags.length
+    ? `<div class="card-tags">${item.tags.map(t => `<span class="card-tag-pill">${escapeHtml(t)}</span>`).join('')}</div>`
+    : '';
+  const layerBadgeHtml = `<span class="lock-layer-badge">${escapeHtml(durum.etiket || item.tag)}</span>`;
+
+  if (!durum.acik) {
+    const toplamSart = durum.sartlar.length;
+    const bitenSart = durum.sartlar.filter(s => s.tamamlandi).length;
+    const ilkEksik = durum.sartlar.find(s => !s.tamamlandi);
+    const ilkEksikHtml = ilkEksik && ilkEksik.hedefModulId
+      ? `<button type="button" class="lock-missing-link" onclick="event.stopPropagation(); goToPrerequisite('${escapeHtml(ilkEksik.hedefModulId)}')" title="İlk eksik derse doğrudan git">
+          <span>⏳ ${escapeHtml(ilkEksik.metin)}</span>
+          <span style="white-space:nowrap;color:var(--primary-dark);">Derse Git →</span>
+        </button>`
+      : '';
+
+    return `
+      <article class="item-card game-card game-locked" onclick="handleLockedGameClick('${item.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleLockedGameClick('${item.id}');}">
+        <div>
+          <div class="card-top">
+            ${layerBadgeHtml}
+            <span class="status-pill locked">🔒 Kilitli</span>
+          </div>
+          <h3 class="card-title">🔒 ${escapeHtml(item.title)}</h3>
+          <p class="card-desc">${escapeHtml(item.desc)}</p>
+          ${tagsHtml}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="card-lock-progress-wrap">
+            <div class="card-lock-progress-row">
+              <span>🔓 Açılma İlerlemesi (${bitenSart}/${toplamSart} şart)</span>
+              <span style="color:var(--game);">%${durum.yuzde}</span>
+            </div>
+            <div class="card-lock-progress-bar" aria-label="Oyun kilidi ilerlemesi %${durum.yuzde}">
+              <div class="card-lock-progress-fill" style="width:${durum.yuzde}%;"></div>
+            </div>
+            ${ilkEksikHtml}
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn-locked" onclick="event.stopPropagation(); handleLockedGameClick('${item.id}')">🔒 Şartları Gör (%${durum.yuzde})</button>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  const isTeacherForced = durum.bypassAktif && !durum.gercekAcik;
+  const statusBadge = isTeacherForced
+    ? `<span class="status-pill teacher-open" title="Öğretmen bypass aktif (gerçek ilerleme: %${durum.yuzde})">🔓 Öğretmen Açtı</span>`
+    : `<span class="status-pill ${rec.done ? 'done' : ''}">${rec.done ? '✓ Oynandı' : (rec.visits > 0 ? `${rec.visits} kez oynandı` : '🔓 Açık')}</span>`;
+  const bypassProgHtml = isTeacherForced
+    ? `<div class="card-lock-progress-wrap" style="padding:6px 9px;">
+         <div class="card-lock-progress-row">
+           <span>📊 Kayıtlı İlerlemen (korunur)</span>
+           <span>%${durum.yuzde}</span>
+         </div>
+         <div class="card-lock-progress-bar"><div class="card-lock-progress-fill" style="width:${durum.yuzde}%;"></div></div>
+       </div>`
+    : '';
+
+  return `
+    <article class="item-card game-card ${rec.done ? 'completed' : ''}">
+      <div>
+        <div class="card-top">
+          ${layerBadgeHtml}
+          ${statusBadge}
+        </div>
+        <h3 class="card-title">${escapeHtml(item.title)}</h3>
+        <p class="card-desc">${escapeHtml(item.desc)}</p>
+        ${tagsHtml}
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        ${bypassProgHtml}
+        <div class="card-meta">
+          <span>🕹️ ${rec.visits} oyun</span>
+          <span>👆 ${rec.interactions || 0} hamle</span>
+          <span>⏱️ ${formatDuration(rec.seconds)}</span>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-game" onclick="openItem('${item.id}', true)">🚀 Oyunu Başlat</button>
+        </div>
+      </div>
+    </article>`;
 }
 
 function renderGames(st) {
   const wrap = document.getElementById('viewGames');
-  const gate = evaluateGroupLock(st, true);
-  const pct = gate.overallPercent;
-  const firstMissing = gate.stages.find(s => !s.completed);
-  const boxCls = gate.allDone ? 'unlocked' : (gate.teacherBypass ? 'teacher' : '');
-
-  let headline = '';
-  if (gate.allDone) {
-    headline = `🎉 Tebrikler! <strong>${gate.group.name}</strong> ön koşullarının tamamı (her biri en az %${COMPLETION_THRESHOLD}) tamamlandı. ${GAMES.length} bağımsız oyunun tamamı açık!`;
-  } else if (gate.teacherBypass) {
-    headline = `🔓 <strong>Öğretmen Bypass Aktif:</strong> ${gate.group.name} ilerlemesi ${gate.doneCount}/${gate.totalCount} aşama (hedef ilerleme %${pct}) — ancak tüm oyunlar bu oturum için açık.`;
-  } else {
-    headline = `🔒 <strong>${gate.group.name} Görev Listesi:</strong> ${gate.doneCount} / ${gate.totalCount} aşama tamamlandı (her modül için en az %${COMPLETION_THRESHOLD}) — Eksik aşamalara tıklayıp hemen tamamlayabilirsin!`;
+  const bypass = isTeacherBypassActive();
+  const hasEngine = !!(window.KilitMotoru && typeof oyunKilitDurumu === 'function');
+  if (!hasEngine) {
+    wrap.innerHTML = '<div style="padding:18px;color:var(--danger);font-weight:700;">⚠️ kilit-motoru.js yüklenemedi.</div>';
+    return;
   }
 
-  const pillsHtml = gate.stages.map(s => {
-    const doneTag = s.completed ? '✅' : '🔒';
-    const pctLabel = s.completed ? `%${s.percent} ✓` : `%${s.percent} / %${COMPLETION_THRESHOLD}`;
-    return `<button type="button" class="prereq-pill ${s.completed ? 'done' : ''}" onclick="goToPrerequisite('${s.targetModId}')" title="Derse git">
-      <span>${doneTag} ${s.stage.label}</span>
-      <span class="pct-tag">${pctLabel}</span>
-    </button>`;
+  const ozet = window.KilitMotoru.profilOyunOzeti(st, GAMES, bypass);
+  const grupAdi = st.grup === 'kuran' ? "Kur'an Grubu" : 'Cüz Grubu';
+  const grupIcon = st.grup === 'kuran' ? '🕌' : '📘';
+  const boxCls = ozet.gercekAcikSayisi === ozet.toplamOyun ? 'unlocked' : (bypass ? 'teacher' : '');
+
+  let headline = '';
+  if (ozet.gercekAcikSayisi === ozet.toplamOyun) {
+    headline = `🎉 Tebrikler! <strong>${grupAdi}</strong> tüm Ana Yol ve Ustalık şartlarını tamamladın. ${ozet.toplamOyun} oyunun tamamı açık!`;
+  } else if (bypass) {
+    headline = `🔓 <strong>Öğretmen Bypass Aktif:</strong> Tüm oyunlar bu oturum için geçici açık. Kayıtlı gerçek ilerlemen korunuyor (${ozet.gercekAcikSayisi}/${ozet.toplamOyun} oyun doğal açık, ortalama %${ozet.ortalamaYuzde}).`;
+  } else {
+    headline = `🗺️ <strong>${grupAdi} İki Katmanlı Oyun Yolu:</strong> Şu an <strong>${ozet.acikSayisi} / ${ozet.toplamOyun}</strong> oyun açık. Bölgeleri ≥%80 tamamlayarak Ana Yol oyunlarını, ustalık hedefleriyle Bonus oyunları aç!`;
+  }
+
+  const ilkEksikBolge = ozet.bolgeler.find(b => !b.tamamlandi);
+  const regionStripHtml = ozet.bolgeler.map(b => {
+    const doneTag = b.tamamlandi ? '✅' : '⏳';
+    const targetMod = b.ilkEksikModulId || '';
+    return `
+      <button type="button" class="region-pill ${b.tamamlandi ? 'done' : ''}" onclick="${targetMod ? `goToPrerequisite('${escapeHtml(targetMod)}')` : ''}" title="Bu bölgedeki sıradaki derse git">
+        <div class="region-pill-top">
+          <span>${doneTag} ${escapeHtml(b.ad)}</span>
+          <span class="pct-tag">${b.tamamlanan}/${b.toplam} • %${b.yuzde}</span>
+        </div>
+        <div class="region-mini-track"><div class="region-mini-fill" style="width:${b.yuzde}%;"></div></div>
+      </button>`;
   }).join('');
 
   const groupPanelHtml = `
     <div class="group-gate-panel">
       <div class="group-gate-top">
         <div>
-          <div style="font-size:0.96rem;font-weight:800;color:#0f172a;">🎯 ${escapeHtml(st.ad)} — Otomatik Oyun Kilidi Takibi</div>
-          <div style="font-size:0.79rem;color:var(--muted);">Grubuna tanımlı tüm ön koşul modüllerinin her birinde en az <strong>%${COMPLETION_THRESHOLD}</strong> ilerlemeye ulaştığında ${GAMES.length} bağımsız oyun otomatik açılır.</div>
+          <div style="font-size:0.96rem;font-weight:800;color:#0f172a;">🎯 ${escapeHtml(st.ad)} — İki Katmanlı Oyun Kilidi Takibi</div>
+          <div style="font-size:0.79rem;color:var(--muted);">1. Katman: Bölge derslerini okuyup ≥%80 tamamla → Ana Yol oyunları kademeli açılsın. 2. Katman: %100 ustalık ve dinleme hedefleriyle Bonus oyunları fethet!</div>
         </div>
         <div class="auto-group-badge ${st.grup === 'cuz' ? 'cuz' : ''}">
-          ${gate.group ? `${gate.group.icon} ${gate.group.name}` : '📘 Grup'} • ${st.sinif}
+          ${grupIcon} ${grupAdi} • ${escapeHtml(st.sinif)}
         </div>
       </div>
       <div class="gate-status-box ${boxCls}">
         <div class="gate-head-row">
           <span>${headline}</span>
-          ${(!gate.allDone && firstMissing) ? `<button type="button" class="btn btn-primary" style="padding:6px 12px;font-size:0.78rem;min-height:36px;" onclick="goToPrerequisite('${firstMissing.targetModId}')">▶ Sıradaki Göreve Git</button>` : ''}
+          ${(!bypass && ilkEksikBolge && ilkEksikBolge.ilkEksikModulId) ? `<button type="button" class="btn btn-primary" style="padding:6px 12px;font-size:0.78rem;min-height:36px;" onclick="goToPrerequisite('${escapeHtml(ilkEksikBolge.ilkEksikModulId)}')">▶ Sıradaki Derse Git</button>` : ''}
         </div>
-        <div class="gate-prog-track"><div class="gate-prog-fill" style="width:${pct}%;"></div></div>
-        <div class="prereq-pills">${pillsHtml}</div>
+        <div class="gate-prog-track"><div class="gate-prog-fill" style="width:${ozet.ortalamaYuzde}%;"></div></div>
+        <div class="region-strip">${regionStripHtml}</div>
       </div>
     </div>`;
 
-  const cards = GAMES.map(item => {
-    const rec = st?.items?.[item.id] || { visits: 0, seconds: 0, interactions: 0, done: false };
-    const tagsHtml = Array.isArray(item.tags) && item.tags.length
-      ? `<div class="card-tags">${item.tags.map(t => `<span class="card-tag-pill">${escapeHtml(t)}</span>`).join('')}</div>`
-      : '';
-    if (!gate.unlocked) {
-      const missingStages = gate.stages.filter(s => !s.completed);
-      const missingLinksHtml = missingStages.map(ms => `
-        <button type="button" class="lock-missing-link" onclick="goToPrerequisite('${ms.targetModId}')" title="Eksik aşamaya doğrudan git">
-          <span>🔒 ${ms.stage.label}</span>
-          <span style="white-space:nowrap;color:var(--primary-dark);">%${ms.percent} / %${COMPLETION_THRESHOLD} →</span>
-        </button>`).join('');
+  const sortByRuleOrder = (a, b) => {
+    const sa = window.OYUN_KILIT_KURALLARI?.[a.id]?.sira ?? 99;
+    const sb = window.OYUN_KILIT_KURALLARI?.[b.id]?.sira ?? 99;
+    return sa - sb;
+  };
+  const anaYolGames = GAMES.filter(g => (ozet.durumMap[g.id]?.katman) === 'ana_yol').sort(sortByRuleOrder);
+  const bonusGames = GAMES.filter(g => (ozet.durumMap[g.id]?.katman) !== 'ana_yol').sort(sortByRuleOrder);
 
-      return `
-        <article class="item-card game-card game-locked">
-          <div>
-            <div class="card-top">
-              <span class="badge-page">🔒 ${item.tag}</span>
-              <span class="status-pill locked">🔒 Kilitli</span>
-            </div>
-            <h3 class="card-title">🔒 ${item.title}</h3>
-            <p class="card-desc">${item.desc}</p>
-            ${tagsHtml}
-          </div>
-          <div style="display:flex;flex-direction:column;gap:10px;">
-            <div class="lock-card-box">
-              <div class="lock-card-prog">
-                <span>${gate.group.icon} ${gate.group.name}</span>
-                <span>${gate.doneCount}/${gate.totalCount} aşama (%${pct})</span>
-              </div>
-              <div class="gate-prog-track" style="height:7px;"><div class="gate-prog-fill" style="width:${pct}%;"></div></div>
-              <div class="lock-missing-list">${missingLinksHtml}</div>
-            </div>
-            <div class="card-actions">
-              <button type="button" class="btn btn-locked" onclick="handleLockedGameClick('${item.id}')">🔒 Kilitli — Eksikleri Gör</button>
-            </div>
-          </div>
-        </article>`;
-    }
+  const anaAcik = anaYolGames.filter(g => ozet.durumMap[g.id]?.acik).length;
+  const bonusAcik = bonusGames.filter(g => ozet.durumMap[g.id]?.acik).length;
 
-    const statusBadge = gate.teacherBypass && !gate.allDone
-      ? '<span class="status-pill teacher-open">🔓 Öğretmen Açtı</span>'
-      : `<span class="status-pill ${rec.done ? 'done' : ''}">${rec.done ? '✓ Oynandı' : (rec.visits > 0 ? `${rec.visits} kez oynandı` : 'Açık')}</span>`;
-
-    return `
-      <article class="item-card game-card ${rec.done ? 'completed' : ''}">
-        <div>
-          <div class="card-top">
-            <span class="badge-page">🎮 ${item.tag}</span>
-            ${statusBadge}
-          </div>
-          <h3 class="card-title">${item.title}</h3>
-          <p class="card-desc">${item.desc}</p>
-          ${tagsHtml}
-        </div>
-        <div>
-          <div class="card-meta">
-            <span>🕹️ ${rec.visits} oyun</span>
-            <span>👆 ${rec.interactions || 0} hamle</span>
-            <span>⏱️ ${formatDuration(rec.seconds)}</span>
-          </div>
-          <div class="card-actions" style="margin-top:10px;">
-            <button type="button" class="btn btn-game" onclick="openItem('${item.id}', true)">🚀 Oyunu Başlat</button>
-          </div>
-        </div>
-      </article>`;
-  }).join('');
+  const anaCards = anaYolGames.map(item => renderGameCardHtml(item, st, ozet.durumMap[item.id])).join('');
+  const bonusCards = bonusGames.map(item => renderGameCardHtml(item, st, ozet.durumMap[item.id])).join('');
 
   wrap.innerHTML = `
     <div class="unit-block">
       <div class="unit-header">
         <h2 class="unit-title" style="color:var(--game);"><span>🏆</span> 5. Sınıf Kur'an-ı Kerim Oyun Arenası</h2>
-        <span class="unit-count" style="background:var(--game-light); color:var(--game);">${gate.unlocked ? '🔓 ' + GAMES.length + ' Oyun Açık' : '🔒 ' + GAMES.length + ' Oyun Kilitli'}</span>
+        <span class="unit-count" style="background:var(--game-light); color:var(--game);">${ozet.acikSayisi > 0 ? '🔓 ' + ozet.acikSayisi + ' / ' + ozet.toplamOyun + ' Oyun Açık' : '🔒 0 / ' + ozet.toplamOyun + ' Oyun Açık'}</span>
       </div>
       ${groupPanelHtml}
-      <div class="cards-grid">${cards}</div>
+
+      <div class="game-layer-block">
+        <div class="game-layer-head">
+          <h3 class="game-layer-title"><span>🗺️</span> 1. Katman: Ana Yol Oyunları (1–4. Bölgeler)</h3>
+          <span class="game-layer-pill">${anaAcik} / ${anaYolGames.length} Açık</span>
+        </div>
+        <div class="cards-grid">${anaCards}</div>
+      </div>
+
+      <div class="game-layer-block">
+        <div class="game-layer-head">
+          <h3 class="game-layer-title"><span>⭐</span> 2. Katman: Ustalık &amp; Çaba Bonus Oyunları</h3>
+          <span class="game-layer-pill">${bonusAcik} / ${bonusGames.length} Açık</span>
+        </div>
+        <div class="cards-grid">${bonusCards}</div>
+      </div>
     </div>`;
 }
 
@@ -2644,34 +2825,66 @@ function goToPrerequisite(modId) {
 
 function handleLockedGameClick(gameId) {
   if (!activeProfile) return;
-  const gate = evaluateGroupLock(activeProfile, true);
-  if (gate.unlocked) {
+  const bypass = isTeacherBypassActive();
+  const durum = typeof oyunKilitDurumu === 'function'
+    ? oyunKilitDurumu(gameId, activeProfile, bypass)
+    : { acik: evaluateGroupLock(activeProfile, true).unlocked, yuzde: 0, sartlar: [], etiket: '', aciklama: '' };
+
+  if (durum.acik) {
     openItem(gameId, true);
     return;
   }
+
   const game = GAMES.find(g => g.id === gameId);
-  const missingStages = gate.stages.filter(s => !s.completed);
+  const grupAdi = activeProfile.grup === 'kuran' ? "Kur'an Grubu" : 'Cüz Grubu';
+  const toplam = durum.sartlar.length;
+  const tamamlanan = durum.sartlar.filter(s => s.tamamlandi).length;
+
   document.getElementById('lockInfoTitle').textContent = `🔒 ${game ? game.title : 'Oyun'} Henüz Kilitli`;
   document.getElementById('lockInfoSub').textContent =
-    `${gate.group.name} için bu oyunu açmadan önce aşağıdaki ${missingStages.length} modülün her birini en az %${COMPLETION_THRESHOLD} tamamlamalısın (${gate.doneCount}/${gate.totalCount} aşama tamamlandı, hedef ilerleme %${gate.overallPercent}):`;
+    `${grupAdi} • ${durum.aciklama || 'Aşağıdaki şartları tamamladığında bu oyun otomatik olarak açılır.'}`;
 
-  const listHtml = missingStages.map(ms => {
-    const subs = (ms.missing || []).map(txt => `<li>${escapeHtml(txt)}</li>`).join('');
+  const listHtml = durum.sartlar.map(s => {
+    if (s.tamamlandi) {
+      return `
+        <li class="smart-lock-item done">
+          <div class="smart-lock-left">
+            <span class="smart-lock-icon" aria-hidden="true">✅</span>
+            <div>
+              <div class="smart-lock-text">${escapeHtml(s.metin)}</div>
+              <div class="smart-lock-subpct">Tamamlandı ✓</div>
+            </div>
+          </div>
+        </li>`;
+    }
+    const gotoBtn = s.hedefModulId
+      ? `<button type="button" class="btn-goto-lesson" onclick="goToPrerequisite('${escapeHtml(s.hedefModulId)}')">Derse Git →</button>`
+      : '';
+    const pctNote = typeof s.mevcutYuzde === 'number'
+      ? `Mevcut ilerleme: %${s.mevcutYuzde}${typeof s.hedefYuzde === 'number' && s.hedefYuzde < 100 ? ` (Hedef: %${s.hedefYuzde})` : ''}`
+      : 'Devam ediyor';
     return `
-      <li class="missing-detail-item">
-        <div class="missing-detail-head">
-          <span>🔒 ${escapeHtml(ms.stage.label)} — Şu an: %${ms.percent} (Hedef: %${COMPLETION_THRESHOLD})</span>
-          <button type="button" class="btn btn-primary" style="padding:5px 10px;font-size:0.76rem;min-height:34px;" onclick="goToPrerequisite('${ms.targetModId}')">▶ Derse Git</button>
+      <li class="smart-lock-item pending">
+        <div class="smart-lock-left">
+          <span class="smart-lock-icon" aria-hidden="true">⏳</span>
+          <div>
+            <div class="smart-lock-text">${escapeHtml(s.metin)}</div>
+            <div class="smart-lock-subpct">${escapeHtml(pctNote)}</div>
+          </div>
         </div>
-        <ul class="missing-sub-list">${subs}</ul>
+        ${gotoBtn}
       </li>`;
   }).join('');
 
   document.getElementById('lockInfoBody').innerHTML = `
     <div style="margin-bottom:10px;">
-      <div class="gate-prog-track"><div class="gate-prog-fill" style="width:${gate.overallPercent}%;"></div></div>
+      <div class="smart-lock-summary">
+        <span class="lock-layer-badge">${escapeHtml(durum.etiket || '🔒 Kilitli Oyun')}</span>
+        <span>${tamamlanan} / ${toplam} şart tamamlandı • <strong>%${durum.yuzde}</strong></span>
+      </div>
+      <div class="gate-prog-track"><div class="gate-prog-fill" style="width:${durum.yuzde}%;"></div></div>
     </div>
-    <ul class="missing-detail-list">${listHtml}</ul>`;
+    <ul class="smart-lock-list">${listHtml}</ul>`;
   document.getElementById('lockInfoModal').classList.add('open');
 }
 
@@ -2689,8 +2902,10 @@ function openItem(id, isGame) {
   if (!item) return;
 
   if (isGame) {
-    const gate = evaluateGroupLock(activeProfile, true);
-    if (!gate.unlocked) {
+    const durum = typeof oyunKilitDurumu === 'function'
+      ? oyunKilitDurumu(id, activeProfile, isTeacherBypassActive())
+      : { acik: evaluateGroupLock(activeProfile, true).unlocked };
+    if (!durum.acik) {
       handleLockedGameClick(id);
       return;
     }
@@ -2787,7 +3002,9 @@ function forceCloseViewer(skipRender) {
     if (exit) Promise.resolve(exit.call(document)).catch(() => {});
   }
   if (activeProfile && currentOpenItem) {
+    const prevUnlocked = getAllUnlockedGameIds(activeProfile);
     captureLiveWorkspaceIntoProfile(activeProfile);
+    if (!skipRender) notifyNewlyUnlockedGames(prevUnlocked, activeProfile);
   }
   clearInterval(timerInterval);
   currentOpenItem = null;
@@ -2929,11 +3146,11 @@ function renderTeacherPanelContent() {
   const bypassInfo = document.getElementById('teacherBypassInfo');
   const bypassBtn = document.getElementById('btnToggleBypass');
   if (bypass) {
-    bypassInfo.innerHTML = '<strong style="color:#065f46;">🔓 Bypass AKTİF:</strong> Bu oturum için tüm oyun kilitleri geçici olarak açık.';
+    bypassInfo.innerHTML = '<strong style="color:#065f46;">🔓 Bypass AKTİF:</strong> Bu oturum için tüm oyun kilitleri geçici olarak açık (öğrencinin kayıtlı ilerlemesi değiştirilmez).';
     bypassBtn.textContent = '🔒 Bypass\'ı Kapat (Normal Kilit Moduna Dön)';
     bypassBtn.className = 'btn btn-amber';
   } else {
-    bypassInfo.innerHTML = `<strong>🔒 Normal Kilit Modu:</strong> Öğrenciler kendi grubunun ön koşul modüllerinde en az %${COMPLETION_THRESHOLD} ilerlemeye ulaşmadan oyunlara giremez.`;
+    bypassInfo.innerHTML = `<strong>🔒 İki Katmanlı Kilit Modu:</strong> Ana Yol (bölge ≥%${COMPLETION_THRESHOLD} + ders okuma) ve Ustalık/Çaba oyun kilidi kuralları devrede.`;
     bypassBtn.textContent = '🔓 Bu Oturum İçin Tüm Oyunları Aç (Bypass)';
     bypassBtn.className = 'btn btn-success';
   }
@@ -3091,14 +3308,22 @@ function renderTeacherSummaryTable() {
       </tr>`;
     }
 
-    const gate = evaluateGroupLock(prof, false);
     const modDone = countDone(prof, ALL_MODULES);
     const badgeCount = BADGES.filter(b => b.check(prof)).length;
     const totalAudio = Object.values(prof.items || {}).reduce((a, b) => a + (b.audioPlays || 0), 0);
     const totalSec = Object.values(prof.items || {}).reduce((a, b) => a + (b.seconds || 0), 0);
-    const lockHtml = gate.allDone
-      ? `<span class="mini-pill ok">🔓 Açık (${gate.doneCount}/${gate.totalCount} • ≥%${COMPLETION_THRESHOLD})</span>`
-      : `<span class="mini-pill wait">🔒 %${gate.overallPercent} (${gate.doneCount}/${gate.totalCount})</span>`;
+    let lockHtml = '';
+    if (window.KilitMotoru && typeof window.KilitMotoru.profilOyunOzeti === 'function') {
+      const ozet = window.KilitMotoru.profilOyunOzeti(prof, GAMES, false);
+      lockHtml = ozet.gercekAcikSayisi > 0
+        ? `<span class="mini-pill ok">🔓 ${ozet.gercekAcikSayisi}/${ozet.toplamOyun} Oyun (%${ozet.ortalamaYuzde})</span>`
+        : `<span class="mini-pill wait">🔒 0/${ozet.toplamOyun} Oyun (%${ozet.ortalamaYuzde})</span>`;
+    } else {
+      const gate = evaluateGroupLock(prof, false);
+      lockHtml = gate.allDone
+        ? `<span class="mini-pill ok">🔓 Açık (${gate.doneCount}/${gate.totalCount} • ≥%${COMPLETION_THRESHOLD})</span>`
+        : `<span class="mini-pill wait">🔒 %${gate.overallPercent} (${gate.doneCount}/${gate.totalCount})</span>`;
+    }
     const idSub = isProje && prof.id ? ` <span style="font-size:0.71rem;color:var(--muted);">(${escapeHtml(prof.id)})</span>` : '';
 
     return `<tr class="clickable-row ${isSel ? 'selected-row' : ''}" onclick="selectTeacherRow('${escapeHtml(profileId)}')">
