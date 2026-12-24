@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="fonts/kuran-font.css">
 <link rel="stylesheet" href="ilim-haritasi.css">
 <link rel="stylesheet" href="ogretmen-rehber.css">
+<link rel="stylesheet" href="bulut-takip.css">
 <style>
   :root {
     --ar-font: 'Scheherazade New', 'Amiri', 'Traditional Arabic', serif;
@@ -924,14 +925,15 @@
     </div>
 
     <div class="login-mode-tabs" role="tablist" aria-label="Öğrenci giriş türü">
-      <button type="button" class="login-mode-btn active" id="tabLoginProje" role="tab" aria-selected="true" onclick="switchLoginMode('proje')">🎯 Proje Sınıfları<br><small style="font-weight:700;opacity:0.85;">(5-E / 5-F)</small></button>
-      <button type="button" class="login-mode-btn diger-mode" id="tabLoginDiger" role="tab" aria-selected="false" onclick="switchLoginMode('diger')">🌍 Diğer Sınıflar<br><small style="font-weight:700;opacity:0.85;">(5-B, 5-C, 5-D...)</small></button>
+      <button type="button" class="login-mode-btn active" id="tabLoginProje" role="tab" aria-selected="true" onclick="switchLoginMode('proje')">🎯 Proje Sınıfları<br><small style="font-weight:700;opacity:0.85;">(5-E / 5-F • Bulut)</small></button>
+      <button type="button" class="login-mode-btn diger-mode" id="tabLoginDiger" role="tab" aria-selected="false" onclick="switchLoginMode('diger')">🌍 Diğer Sınıflar / Misafir<br><small style="font-weight:700;opacity:0.85;">(5-B, 5-C, 5-D...)</small></button>
     </div>
 
     <div class="login-error" id="loginErrorBox"></div>
 
     <!-- SEKME 1: PROJE SINIFLARI (5-E / 5-F) -->
     <div id="loginPaneProje">
+      <div class="bulut-login-status hidden" id="bulutLoginStatus"></div>
       <div class="login-step">
         <div class="login-step-label"><span class="step-num">1</span> Şubeni Seç</div>
         <div class="branch-grid" id="loginBranchGrid"></div>
@@ -952,8 +954,9 @@
       <button type="button" class="btn-login-submit" onclick="submitProjeLogin()">🚀 Giriş Yap</button>
     </div>
 
-    <!-- SEKME 2: DİĞER SINIFLAR -->
+    <!-- SEKME 2: DİĞER SINIFLAR / MİSAFİR -->
     <div id="loginPaneDiger" class="hidden">
+      <div class="bulut-guest-notice">💾 Misafir / Diğer Sınıflar girişinde çalışmalar yalnızca bu cihazda saklanır; bulut sistemine kayıt gönderilmez.</div>
       <div class="login-step">
         <div class="login-step-label"><span class="step-num">1</span> Şubeni Seç</div>
         <div class="diger-branch-grid" id="digerBranchGrid">
@@ -1046,6 +1049,7 @@
 </header>
 
 <main class="container hidden" id="portalMain">
+  <div id="bulutContinueMount"></div>
   <section class="stats-grid">
     <div class="stat-card">
       <div class="stat-ico" style="background: var(--primary-light); color: var(--primary);">📚</div>
@@ -1181,8 +1185,14 @@
 
     <!-- AÇILMIŞ ÖĞRETMEN PANELİ -->
     <div id="teacherUnlockedView" class="hidden">
-      <p class="sub" id="teacherStatusSub">Öğretmen yetkisi doğrulandı. Aşağıdan oyun kilitlerini, öğrenci ilerlemelerini ve yedekleri yönetebilirsiniz.</p>
+      <p class="sub" id="teacherStatusSub">Öğretmen yetkisi doğrulandı. Aşağıdan oyun kilitlerini, canlı bulut sınıf takibini ve yerel yedekleri yönetebilirsiniz.</p>
 
+      <div class="teacher-panel-tabs" role="tablist" aria-label="Öğretmen paneli sekmeleri">
+        <button type="button" class="teacher-panel-tab active" id="btnTeacherTabLocal" role="tab" onclick="window.BulutTakip && window.BulutTakip.switchTeacherTab('local')">💻 Yerel Yönetim &amp; Bypass</button>
+        <button type="button" class="teacher-panel-tab" id="btnTeacherTabCloud" role="tab" onclick="window.BulutTakip && window.BulutTakip.switchTeacherTab('cloud')">📊 Bulut Sınıf Takibi (5-E &amp; 5-F)</button>
+      </div>
+
+      <div id="teacherPaneLocal">
       <!-- 1) Oturumluk Oyun Kilidi Bypass -->
       <div class="teacher-section">
         <h3>🎮 Oturumluk Oyun Kilidi (Bypass)</h3>
@@ -1223,6 +1233,9 @@
         </div>
         <div class="table-scroll" id="teacherSummaryWrap"></div>
       </div>
+      </div>
+
+      <div id="teacherPaneCloud" class="hidden"></div>
 
       <div class="modal-actions">
         <button type="button" class="btn btn-outline" onclick="exportCSV(true)">📦 Tüm PC CSV İndir</button>
@@ -1233,12 +1246,25 @@
   </div>
 </div>
 
+<!-- BULUT ÖĞRENCİ 26 DERS DETAY MODALI -->
+<div class="modal-backdrop bulut-detail-backdrop" id="bulutDetailModal" onclick="if(event.target===this && window.BulutTakip) window.BulutTakip.closeStudentDetail()">
+  <div class="modal modal-wide" style="max-width: 900px;">
+    <h2 id="bulutDetailTitle">📋 Öğrenci Ders Detayı</h2>
+    <p class="sub" id="bulutDetailSub"></p>
+    <div id="bulutDetailBody"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary" onclick="window.BulutTakip && window.BulutTakip.closeStudentDetail()">Kapat</button>
+    </div>
+  </div>
+</div>
+
 <!-- Kök dizindeki yerel öğrenci listesi ve iki katmanlı oyun kilidi motoru (çevrimdışı) -->
 <script src="ogrenciler.js"></script>
 <script src="kilit-motoru.js"></script>
 <script src="ilim-haritasi.js"></script>
 <script src="rehber-icerik.js"></script>
 <script src="ogretmen-rehber.js"></script>
+<script src="bulut-takip.js"></script>
 <script>
 /* =========================================================
    1. MÜFREDAT MODÜLLERİ, OYUNLAR VE ROZETLER (KORUNDU)
@@ -1485,7 +1511,30 @@ let teacherSelectedProfileId = '';
       - Diğer Sınıflar:  kuran5_profil_diger_${sinif}_${temizAd}
    ========================================================= */
 function getRoster() {
+  if (window.BulutTakip && typeof window.BulutTakip.getProjeRoster === 'function') {
+    const cloudList = window.BulutTakip.getProjeRoster();
+    if (Array.isArray(cloudList) && cloudList.length) return cloudList;
+  }
   return Array.isArray(window.OGRENCILER) ? window.OGRENCILER : [];
+}
+
+function getStudentFromRoster(sinif, ogrenciIdOrId) {
+  const targetId = String(ogrenciIdOrId || '').trim();
+  const targetClass = String(sinif || '').trim();
+  if (!targetId) return null;
+  if (window.BulutTakip && typeof window.BulutTakip.findProjeStudent === 'function') {
+    const found = window.BulutTakip.findProjeStudent(targetClass, targetId);
+    if (found) return found;
+  }
+  const roster = getRoster();
+  if (targetClass) {
+    const byClass = roster.find(s =>
+      String(s.sinif || '').trim() === targetClass &&
+      (String(s.ogrenciId || '').trim() === targetId || String(s.id || '').trim() === targetId)
+    );
+    if (byClass) return byClass;
+  }
+  return roster.find(s => String(s.id || '').trim() === targetId) || null;
 }
 
 function getStudentFromRosterById(studentId) {
@@ -1545,11 +1594,16 @@ function createEmptyProfile(stu) {
     ? extractProfileIdFromKey(stu.profileId)
     : (tur === 'proje' ? makeProjeProfileId(stu.id) : makeDigerProfileId(stu.sinif, stu.ad));
   const grupVal = stu.grup === 'kuran' ? 'kuran' : 'cuz';
+  const cloudOgrId = tur === 'proje' ? String(stu.ogrenciId || stu.bulutOgrenciId || '').trim() : '';
   return {
     version: 2,
     profileId: pid,
     storageKey: profileKey(pid),
     id: tur === 'proje' ? String(stu.id || pid.replace(/^proje_/, '')).trim() : pid,
+    ogrenciId: cloudOgrId,
+    bulutOgrenciId: cloudOgrId,
+    bulutSinif: tur === 'proje' ? String(stu.bulutSinif || stu.sinif || '').trim() : '',
+    bulutAd: tur === 'proje' ? String(stu.bulutAd || stu.ad || '').trim() : '',
     ogrenciTuru: tur,
     sinif: stu.sinif || '',
     ad: stu.ad || '',
@@ -1581,11 +1635,24 @@ function normalizeProfile(rawObj, fallbackStu, forcedProfileId) {
 
   let rosterStu = null;
   if (tur === 'proje') {
+    const stuSinif = (fallbackStu && (fallbackStu.bulutSinif || fallbackStu.sinif))
+      || rawObj?.bulutSinif
+      || rawObj?.sinif
+      || '';
+    const stuCloudId = (fallbackStu && (fallbackStu.ogrenciId || fallbackStu.bulutOgrenciId))
+      || rawObj?.ogrenciId
+      || rawObj?.bulutOgrenciId
+      || '';
     const stuId = (fallbackStu && fallbackStu.id)
       || (pid.startsWith('proje_') ? pid.slice('proje_'.length) : '')
       || rawObj?.id
       || '';
-    rosterStu = getStudentFromRosterById(stuId);
+    if (stuSinif && stuCloudId) {
+      rosterStu = getStudentFromRoster(stuSinif, stuCloudId);
+    }
+    if (!rosterStu && stuId) {
+      rosterStu = getStudentFromRosterById(stuId);
+    }
   }
 
   const baseStu = rosterStu
@@ -1593,6 +1660,7 @@ function normalizeProfile(rawObj, fallbackStu, forcedProfileId) {
     : (fallbackStu || {
         profileId: pid,
         id: rawObj?.id || pid,
+        ogrenciId: rawObj?.ogrenciId || rawObj?.bulutOgrenciId || '',
         ogrenciTuru: tur,
         sinif: rawObj?.sinif || '',
         ad: rawObj?.ad || '',
@@ -1607,9 +1675,13 @@ function normalizeProfile(rawObj, fallbackStu, forcedProfileId) {
     p.profileId = makeProjeProfileId(rosterStu.id);
     p.storageKey = profileKey(p.profileId);
     p.id = String(rosterStu.id).trim();
+    p.ogrenciId = String(rosterStu.ogrenciId || rawObj?.ogrenciId || rawObj?.bulutOgrenciId || '').trim();
+    p.bulutOgrenciId = p.ogrenciId;
+    p.bulutSinif = rosterStu.sinif;
     p.ogrenciTuru = 'proje';
     p.sinif = rosterStu.sinif;
-    p.ad = rosterStu.ad;
+    p.ad = (rawObj && (rawObj.bulutAd || rawObj.bulutAdSoyad)) ? (rawObj.bulutAd || rawObj.bulutAdSoyad) : rosterStu.ad;
+    p.bulutAd = p.ad;
     p.grup = rosterStu.grup === 'kuran' ? 'kuran' : 'cuz';
     p.grupEtiket = rosterStu.grupEtiket || (p.grup === 'kuran' ? "Kur'an" : 'Cüz');
   } else {
@@ -1617,6 +1689,12 @@ function normalizeProfile(rawObj, fallbackStu, forcedProfileId) {
     p.storageKey = profileKey(p.profileId);
     p.ogrenciTuru = tur;
     p.id = p.id || p.profileId;
+    if (tur === 'proje') {
+      p.ogrenciId = String(rawObj?.ogrenciId || rawObj?.bulutOgrenciId || p.ogrenciId || '').trim();
+      p.bulutOgrenciId = p.ogrenciId;
+      p.bulutSinif = String(rawObj?.bulutSinif || p.sinif || '').trim();
+      p.bulutAd = String(rawObj?.bulutAd || rawObj?.bulutAdSoyad || p.ad || '').trim();
+    }
     if (fallbackStu && fallbackStu.sinif) p.sinif = fallbackStu.sinif;
     if (fallbackStu && fallbackStu.ad) p.ad = fallbackStu.ad;
     if (fallbackStu && fallbackStu.grup) {
@@ -2174,7 +2252,7 @@ function selectLoginBranch(branch) {
     .sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
   const sel = document.getElementById('loginStudentSelect');
   sel.innerHTML = '<option value="">Listeden kendi adını seç...</option>' +
-    students.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.ad)}</option>`).join('');
+    students.map(s => `<option value="${escapeHtml(s.ogrenciId || s.id)}">${escapeHtml(s.ad)}</option>`).join('');
   sel.disabled = false;
   document.getElementById('projeGroupPreview').classList.remove('show');
   sel.focus();
@@ -2188,7 +2266,7 @@ function onLoginStudentChange() {
     preview.classList.remove('show');
     return;
   }
-  const stu = getStudentFromRosterById(chosenId);
+  const stu = getStudentFromRoster(selectedLoginBranch, chosenId);
   if (!stu) {
     preview.classList.remove('show');
     return;
@@ -2243,7 +2321,7 @@ function submitProjeLogin() {
     showLoginError('Lütfen 2. adımdan listeden kendi adını seç.');
     return;
   }
-  const stu = getStudentFromRosterById(chosenId);
+  const stu = getStudentFromRoster(selectedLoginBranch, chosenId);
   if (!stu || stu.sinif !== selectedLoginBranch) {
     showLoginError('Seçilen öğrenci bilgisi bulunamadı. Lütfen tekrar seç.');
     return;
@@ -2270,6 +2348,10 @@ function closeLoginConfirmModal() {
 function confirmProjeLogin() {
   if (!pendingConfirmStudent) return;
   const stu = pendingConfirmStudent;
+  if (window.BulutTakip && typeof window.BulutTakip.loginProjeStudent === 'function') {
+    window.BulutTakip.loginProjeStudent(stu);
+    return;
+  }
   closeLoginConfirmModal();
   const profile = loadOrCreateProjeProfile(stu.id);
   if (!profile) {
@@ -2334,6 +2416,12 @@ function loginWithProfile(profile) {
 
 function logoutStudent() {
   const exitingProfile = activeProfile;
+  if (activeProfile) {
+    captureLiveWorkspaceIntoProfile(activeProfile);
+    if (window.BulutTakip && typeof window.BulutTakip.onBeforeLogout === 'function') {
+      window.BulutTakip.onBeforeLogout(activeProfile);
+    }
+  }
   if (currentOpenItem) {
     forceCloseViewer(true);
   }
@@ -2349,6 +2437,12 @@ function logoutStudent() {
   } catch (e) {}
 
   activeProfile = null;
+  if (window.BulutTakip && typeof window.BulutTakip.renderContinueBar === 'function') {
+    window.BulutTakip.renderContinueBar(null);
+  }
+  if (window.BulutTakip && typeof window.BulutTakip.closeStudentDetail === 'function') {
+    window.BulutTakip.closeStudentDetail();
+  }
   closeReportModal();
   closeLockInfoModal();
   closeExitWarnModal();
@@ -2555,6 +2649,9 @@ function renderAll() {
   renderModules(st);
   renderGames(st);
   renderBadges(st);
+  if (window.BulutTakip && typeof window.BulutTakip.renderContinueBar === 'function') {
+    window.BulutTakip.renderContinueBar(st);
+  }
 }
 
 function renderModules(st) {
@@ -2948,6 +3045,9 @@ function openItem(id, isGame) {
   rec.visits += 1;
   rec.lastAccess = new Date().toLocaleString('tr-TR');
   saveStudentProfile(activeProfile);
+  if (window.BulutTakip && typeof window.BulutTakip.onItemOpened === 'function') {
+    window.BulutTakip.onItemOpened(activeProfile, item, isGame);
+  }
 
   currentOpenItem = item;
   currentOpenModWasDone = !isGame && (
@@ -3068,10 +3168,16 @@ function forceCloseViewer(skipRender) {
     const exit = document.exitFullscreen || document.webkitExitFullscreen;
     if (exit) Promise.resolve(exit.call(document)).catch(() => {});
   }
+  const closingItem = currentOpenItem;
   if (activeProfile && currentOpenItem) {
     const prevUnlocked = getAllUnlockedGameIds(activeProfile);
     captureLiveWorkspaceIntoProfile(activeProfile);
-    if (!skipRender) notifyNewlyUnlockedGames(prevUnlocked, activeProfile);
+    if (!skipRender) {
+      notifyNewlyUnlockedGames(prevUnlocked, activeProfile);
+      if (window.BulutTakip && typeof window.BulutTakip.onReturnToPortal === 'function') {
+        window.BulutTakip.onReturnToPortal(activeProfile, closingItem);
+      }
+    }
   }
   clearInterval(timerInterval);
   currentOpenItem = null;
@@ -3138,6 +3244,9 @@ function toggleItemDone(id) {
   rec.done = !rec.done;
   rec.lastAccess = new Date().toLocaleString('tr-TR');
   saveStudentProfile(activeProfile);
+  if (window.BulutTakip && typeof window.BulutTakip.onManualDoneToggled === 'function') {
+    window.BulutTakip.onManualDoneToggled(activeProfile, id, rec.done);
+  }
   renderAll();
   if (!wasDone && rec.done && !String(id).startsWith('g')) {
     if (currentOpenItem && currentOpenItem.id === id) {
@@ -3159,7 +3268,7 @@ function openTeacherModal() {
   document.getElementById('teacherLockedView').classList.toggle('hidden', authed);
   document.getElementById('teacherUnlockedView').classList.toggle('hidden', !authed);
   dialog.classList.toggle('modal-wide', authed);
-  dialog.style.maxWidth = authed ? '980px' : '440px';
+  dialog.style.maxWidth = authed ? '1080px' : '440px';
   document.getElementById('teacherPinErr').textContent = '';
   document.getElementById('inpTeacherPin').value = '';
 
@@ -3176,6 +3285,9 @@ function openTeacherModal() {
 
 function closeTeacherModal() {
   document.getElementById('teacherModal').classList.remove('open');
+  if (window.BulutTakip && typeof window.BulutTakip.closeStudentDetail === 'function') {
+    window.BulutTakip.closeStudentDetail();
+  }
   if (window.OgretmenRehber && typeof window.OgretmenRehber.setOgretmenPaneliAcik === 'function') {
     window.OgretmenRehber.setOgretmenPaneliAcik(false);
   }
@@ -3188,6 +3300,9 @@ function submitTeacherPin() {
     return;
   }
   try { sessionStorage.setItem(TEACHER_PANEL_KEY, '1'); } catch (e) {}
+  if (window.BulutTakip && typeof window.BulutTakip.setTeacherKod === 'function') {
+    window.BulutTakip.setTeacherKod(pin);
+  }
   updateTeacherButtonUI();
   openTeacherModal();
 }
@@ -3211,6 +3326,9 @@ function lockTeacherPanel() {
     sessionStorage.removeItem(TEACHER_PANEL_KEY);
     sessionStorage.removeItem(TEACHER_BYPASS_KEY);
   } catch (e) {}
+  if (window.BulutTakip && typeof window.BulutTakip.setTeacherKod === 'function') {
+    window.BulutTakip.setTeacherKod('');
+  }
   closeTeacherModal();
   updateTeacherButtonUI();
   if (activeProfile) renderAll();
@@ -3686,8 +3804,15 @@ window.addEventListener('beforeunload', function() {
   if (activeProfile) captureLiveWorkspaceIntoProfile(activeProfile);
 });
 
+window.__bulutSetActiveProfile = function(prof) {
+  activeProfile = prof;
+};
+
 function initPortal() {
   initLoginUI();
+  if (window.BulutTakip && typeof window.BulutTakip.init === 'function') {
+    window.BulutTakip.init();
+  }
 
   // Önceki oturumdan (çıkış yapılmadan kapanan sekme) kalan canlı çalışma alanı varsa güvenle kendi profiline kaydet
   let prevActiveId = null;
